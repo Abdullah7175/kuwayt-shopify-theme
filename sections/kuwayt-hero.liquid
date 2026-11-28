@@ -1,3 +1,13 @@
+
+{% unless section.settings.show_shop_now %}
+  <style>
+    #shopify-section-{{ section.id }} .kuwayt-banner-btn,
+    #shopify-section-{{ section.id }} .kuwayt-hero__button,
+    #shopify-section-{{ section.id }} .kuwayt-hero__copy a.button {
+      display: none !important;
+    }
+  </style>
+{% endunless %}
 <div class="kuwayt-home-banner">
   <div class="kuwayt-banner-grid">
     <kuwayt-hero
@@ -142,6 +152,12 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+  "type": "checkbox",
+  "id": "show_shop_now",
+  "label": "Show Shop Now buttons",
+  "default": true
+},
   {
     "type": "url",
     "id": "side_banner_link",
