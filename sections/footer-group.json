@@ -11,6 +11,41 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "kuwayt_popup_studio_aPNaUC": {
+      "type": "kuwayt-popup-studio",
+      "name": "KUWAYT Popup Studio",
+      "settings": {
+        "enabled": true,
+        "desktop": true,
+        "mobile": true,
+        "home_only": true,
+        "skip_cart": true,
+        "delay": 1,
+        "frequency": "session",
+        "campaign": "new-year-2027",
+        "outside_close": true,
+        "layout": "image",
+        "image_alt": "",
+        "image_link": "",
+        "eyebrow": "KUWAYT EXCLUSIVE",
+        "heading": "New Year Sale Coming Soon",
+        "description": "<p>Get ready for a fresh start and exciting offers at KUWAYT.</p>",
+        "button_label": "Explore products",
+        "button_link": "shopify://collections/all",
+        "dismiss_label": "Continue shopping",
+        "background": "#002E35",
+        "text_color": "#FFFFFF",
+        "accent": "#FFD126",
+        "button_color": "#FFD126",
+        "button_text_color": "#002E35",
+        "popup_width": 640,
+        "mobile_width": 92,
+        "radius": 20,
+        "overlay_opacity": 55,
+        "heading_size": 36,
+        "mobile_heading_size": 26
+      }
+    },
     "kuwayt_cart_studio_8kGR8d": {
       "type": "kuwayt-cart-studio",
       "name": "KUWAYT Cart Studio",
@@ -408,6 +443,7 @@
     }
   },
   "order": [
+    "kuwayt_popup_studio_aPNaUC",
     "kuwayt_cart_studio_8kGR8d",
     "kuwayt_footer_wmwnN7",
     "footer",
