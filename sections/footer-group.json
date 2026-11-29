@@ -11,6 +11,106 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "kuwayt_mobile_studio_mPNKy9": {
+      "type": "kuwayt-mobile-studio",
+      "blocks": {
+        "tab_TYhaYM": {
+          "type": "tab",
+          "settings": {
+            "label": "Home",
+            "action": "home",
+            "icon": "home",
+            "link": ""
+          }
+        },
+        "tab_w4ix9n": {
+          "type": "tab",
+          "settings": {
+            "label": "Categories",
+            "action": "categories",
+            "icon": "grid",
+            "link": ""
+          }
+        },
+        "tab_MNUz76": {
+          "type": "tab",
+          "settings": {
+            "label": "Search",
+            "action": "search",
+            "icon": "search",
+            "link": ""
+          }
+        },
+        "tab_8UkjpB": {
+          "type": "tab",
+          "settings": {
+            "label": "Cart",
+            "action": "cart",
+            "icon": "cart",
+            "link": ""
+          }
+        },
+        "tab_nVz3GR": {
+          "type": "tab",
+          "settings": {
+            "label": "Account",
+            "action": "account",
+            "icon": "account",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "tab_TYhaYM",
+        "tab_w4ix9n",
+        "tab_MNUz76",
+        "tab_8UkjpB",
+        "tab_nVz3GR"
+      ],
+      "name": "KUWAYT Mobile Studio",
+      "settings": {
+        "enabled": true,
+        "header": true,
+        "home": true,
+        "catalog": true,
+        "product": true,
+        "drawers": true,
+        "footer": true,
+        "popup": true,
+        "sticky": true,
+        "navigation": true,
+        "whatsapp": false,
+        "whatsapp_number": "",
+        "whatsapp_message": "Hi KUWAYT, I need help with my order.",
+        "brand": "#008C95",
+        "dark": "#002E35",
+        "gold": "#FFD126",
+        "bg": "#F4F8F8",
+        "card": "#FFFFFF",
+        "radius": 14,
+        "gap": 10,
+        "logo_width": 145,
+        "search_height": 44,
+        "announcement_size": 12,
+        "category_columns": 3,
+        "category_font": 12,
+        "product_columns": "2",
+        "card_padding": 7,
+        "image_fit": "contain",
+        "card_title": 13,
+        "card_price": 16,
+        "details_padding": 14,
+        "product_title": 22,
+        "product_price": 26,
+        "description_size": 14,
+        "button_height": 48,
+        "button_radius": 14,
+        "nav_bg": "#FFFFFF",
+        "nav_text": "#002E35",
+        "nav_height": 62,
+        "nav_font": 11
+      }
+    },
     "kuwayt_popup_studio_aPNaUC": {
       "type": "kuwayt-popup-studio",
       "name": "KUWAYT Popup Studio",
@@ -33,11 +133,11 @@
         "button_label": "Explore products",
         "button_link": "shopify://collections/all",
         "dismiss_label": "Continue shopping",
-        "background": "#002E35",
-        "text_color": "#FFFFFF",
-        "accent": "#FFD126",
-        "button_color": "#FFD126",
-        "button_text_color": "#002E35",
+        "background": "#002e35",
+        "text_color": "#ffffff",
+        "accent": "#ffd126",
+        "button_color": "#ffd126",
+        "button_text_color": "#002e35",
         "popup_width": 640,
         "mobile_width": 92,
         "radius": 20,
@@ -443,6 +543,7 @@
     }
   },
   "order": [
+    "kuwayt_mobile_studio_mPNKy9",
     "kuwayt_popup_studio_aPNaUC",
     "kuwayt_cart_studio_8kGR8d",
     "kuwayt_footer_wmwnN7",
