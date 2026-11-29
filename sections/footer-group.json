@@ -79,14 +79,14 @@
           "type": "menu",
           "settings": {
             "title": "Quick Links",
-            "menu": ""
+            "menu": "kuwayt-quick-links-footer"
           }
         },
         "menu_CkgVCK": {
           "type": "menu",
           "settings": {
             "title": "Customer Support",
-            "menu": ""
+            "menu": "customer-support-menu"
           }
         }
       },
