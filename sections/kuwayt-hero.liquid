@@ -269,7 +269,79 @@
 
 }
 </style>
+<style>
+/* KUWAYT Premium Carousel Dots */
 
+#shopify-section-{{ section.id }} .kuwayt-hero {
+  position: relative !important;
+}
+
+#shopify-section-{{ section.id }} .kuwayt-hero__arrow {
+  display: none !important;
+}
+
+#shopify-section-{{ section.id }} .kuwayt-hero__controls {
+  position: absolute !important;
+  inset: auto 0 10px 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  display: flex !important;
+  justify-content: center !important;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#shopify-section-{{ section.id }} .kuwayt-hero__dots {
+  position: static !important;
+  transform: none !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 12px !important;
+  background: rgba(0, 46, 53, 0.55);
+  border-radius: 30px;
+  pointer-events: auto;
+}
+
+#shopify-section-{{ section.id }} .kuwayt-hero__dot {
+  width: 9px !important;
+  height: 9px !important;
+  min-width: 9px !important;
+  min-height: 9px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background: rgba(255,255,255,0.55) !important;
+  transition: background .3s ease;
+  cursor: pointer;
+}
+
+#shopify-section-{{ section.id }} .kuwayt-hero__dot.is-active {
+  background: #FFD126 !important;
+}
+
+@media screen and (max-width: 749px) {
+  #shopify-section-{{ section.id }} .kuwayt-hero__controls {
+    bottom: 4px !important;
+  }
+
+  #shopify-section-{{ section.id }} .kuwayt-hero__dots {
+    gap: 6px !important;
+    padding: 4px 9px !important;
+  }
+
+  #shopify-section-{{ section.id }} .kuwayt-hero__dot {
+    width: 6px !important;
+    height: 6px !important;
+    min-width: 6px !important;
+    min-height: 6px !important;
+  }
+}
+</style>
 {% schema %}
 {
   "name": "KUWAYT hero",
