@@ -3134,3 +3134,57 @@ form:has(input[type="search"]) {
 }
 
 /* END KUWAYT PREMIUM CATEGORIES */
+/* KUWAYT PREMIUM CATEGORY ARROWS */
+
+@media screen and (min-width: 750px) {
+
+  #header-group .header__row--bottom
+  .menu-list__link svg,
+  #header-group .header__row--bottom
+  .menu-list__link .svg-wrapper {
+    color: #FFD126 !important;
+  }
+
+  /* Remove individual category icons */
+
+  #header-group .menu-list__submenu
+  .mega-menu__link::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Restore right-side arrows */
+
+  #header-group .menu-list__submenu
+  .mega-menu__link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  #header-group .menu-list__submenu
+  .mega-menu__link::after {
+    content: "" !important;
+    display: block !important;
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    margin-left: auto;
+    border-top: 2px solid #008C95;
+    border-right: 2px solid #008C95;
+    transform: rotate(45deg);
+    transition: transform .25s ease;
+    opacity: 1;
+  }
+
+  @media (hover: hover) and
+  (prefers-reduced-motion: no-preference) {
+
+    #header-group .menu-list__submenu
+    .mega-menu__link:hover::after {
+      transform: translateX(3px) rotate(45deg);
+    }
+  }
+}
+
+/* END KUWAYT PREMIUM CATEGORY ARROWS */
