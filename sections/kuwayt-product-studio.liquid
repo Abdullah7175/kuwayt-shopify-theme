@@ -146,7 +146,318 @@
   #MainContent .product-information__media media-gallery { padding: 8px; }
   #MainContent .product-information__grid .add-to-cart-button { font-size: 14px !important; }
 }
+/* ========================================
+   KUWAYT ROYAL PREMIUM FINAL FINISH
+======================================== */
 
+@media screen and (min-width: 990px) {
+
+  /* Balanced professional layout */
+
+  #MainContent .product-information__grid {
+    max-width: {{ section.settings.marketplace_width }}px;
+    margin-inline: auto;
+    column-gap: {{ section.settings.desktop_gap }}px !important;
+    align-items: start;
+    box-sizing: border-box;
+  }
+
+  #MainContent .product-information__grid.product-information--media-left:not(.product-information__grid--half):not(:has(.media-gallery--extend)),
+  #MainContent .product-information__grid.product-information--media-right:not(.product-information__grid--half):not(:has(.media-gallery--extend)) {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr) !important;
+  }
+
+  /* Luxury product cards */
+
+  #MainContent .product-information__media media-gallery,
+  #MainContent .product-information__grid
+  .product-details > .group-block {
+
+    background: linear-gradient(
+      145deg,
+      var(--kw-card),
+      color-mix(in srgb, var(--kw-card), var(--kw-color) 2%)
+    ) !important;
+
+    border: 1px solid var(--kw-border);
+    border-radius: var(--kw-radius);
+
+    box-shadow: var(--kw-shadow);
+  }
+
+  /* Product title */
+
+  #MainContent .product-information__grid
+  .product-details h1 {
+
+    font-size: var(--kw-title) !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -.6px;
+    color: var(--kw-text) !important;
+  }
+
+  /* Premium price panel */
+
+  #MainContent .product-information__grid
+  .product-details product-price {
+
+    {% if section.settings.show_price_panel %}
+
+    background: linear-gradient(
+      110deg,
+      {{ section.settings.price_bg }},
+      color-mix(in srgb, {{ section.settings.price_bg }}, white 40%)
+    ) !important;
+
+    border: 1px solid var(--kw-border);
+    border-inline-start: 3px solid var(--kw-color);
+    border-radius: 14px;
+    padding: 12px 16px;
+
+    {% endif %}
+  }
+
+  #MainContent .product-details
+  product-price .price {
+
+    font-size: var(--kw-price) !important;
+    font-weight: 800 !important;
+    color: var(--kw-color) !important;
+    letter-spacing: -.7px;
+  }
+
+  /* Luxury gallery navigation */
+
+  #MainContent .product-information__media
+  :is(slideshow-arrows, .slideshow-arrows)
+  :is(button, .slideshow-control) {
+
+    background: linear-gradient(
+      135deg,
+      var(--kw-text),
+      var(--kw-color)
+    ) !important;
+
+    color: var(--kw-gold) !important;
+    border: 1px solid var(--kw-gold);
+    border-radius: 50% !important;
+    width: 40px;
+    height: 40px;
+
+    box-shadow: 0 4px 14px rgba(0,46,53,.15);
+  }
+
+  #MainContent .product-information__media
+  :is(slideshow-arrows, .slideshow-arrows)
+  svg {
+    color: var(--kw-gold) !important;
+  }
+
+  /* Premium thumbnails */
+
+  #MainContent .product-information__media
+  .slideshow-controls__thumbnail {
+
+    border-radius: 12px !important;
+    border: 1px solid var(--kw-border);
+    background: var(--kw-card);
+    transition: transform .3s ease,
+                box-shadow .3s ease;
+  }
+
+  #MainContent .product-information__media
+  .slideshow-controls__thumbnail:is(
+    [aria-selected="true"],
+    [aria-current="true"]
+  ) {
+
+    outline: 2px solid var(--kw-gold);
+    outline-offset: -2px;
+
+    box-shadow:
+      0 3px 10px rgba(0,46,53,.12);
+  }
+
+  /* Luxury quantity selector */
+
+  #MainContent .product-details
+  :is(quantity-selector, .quantity-selector) {
+
+    background: linear-gradient(
+      145deg, #FFFFFF, #F0F7F7
+    );
+
+    border: 1px solid var(--kw-border);
+    border-radius: var(--kw-button-radius) !important;
+    min-height: var(--kw-button-height);
+  }
+
+  #MainContent .product-details
+  :is(quantity-selector, .quantity-selector)
+  button {
+
+    color: var(--kw-text);
+    border-radius: 50%;
+    transition: transform .25s ease;
+  }
+
+  /* Add to cart premium gradient */
+
+  #MainContent .product-information__grid
+  .product-details
+  .add-to-cart-button:not(:disabled):not([aria-disabled="true"]) {
+
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--kw-color), white 10%),
+      var(--kw-color),
+      color-mix(in srgb, var(--kw-color), black 24%)
+    ) !important;
+
+    color: #FFFFFF !important;
+
+    border-radius:
+      var(--kw-button-radius) !important;
+
+    min-height: var(--kw-button-height);
+    font-size: 15px !important;
+    font-weight: 750 !important;
+  }
+
+  /* Royal golden Buy Now */
+
+  #MainContent .product-information__grid
+  .product-details
+  .shopify-payment-button__button--unbranded {
+
+    background: linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--kw-gold), white 45%),
+      var(--kw-gold),
+      color-mix(in srgb, var(--kw-gold), #FF9900 20%)
+    ) !important;
+
+    color: var(--kw-text) !important;
+
+    border-radius:
+      var(--kw-button-radius) !important;
+
+    min-height: var(--kw-button-height);
+    font-weight: 800 !important;
+    letter-spacing: .3px;
+  }
+
+  /* Product description */
+
+  {% if section.settings.style_description %}
+
+  #MainContent .product-information__grid
+  .product-details .rte {
+
+    font-size: {{ section.settings.description_size }}px;
+    color: #53686D;
+    line-height: 1.8;
+  }
+
+  #MainContent .product-details .rte
+  :is(h2,h3,h4) {
+
+    color: var(--kw-text);
+    font-weight: 750;
+    margin-bottom: 12px;
+  }
+
+  {% endif %}
+
+  /* Related product cards */
+
+  {% if section.settings.style_recommendations %}
+
+  #MainContent product-recommendations
+  .product-card {
+
+    background: var(--kw-card);
+    border: 1px solid var(--kw-border);
+    border-radius: var(--kw-radius);
+    box-shadow: var(--kw-shadow);
+  }
+
+  {% endif %}
+
+  /* Premium hover motion */
+
+  {% if section.settings.enable_hover %}
+
+  @media (hover: hover) and (pointer: fine)
+  and (prefers-reduced-motion: no-preference) {
+
+    #MainContent .product-details
+    .add-to-cart-button,
+
+    #MainContent .product-details
+    .shopify-payment-button__button--unbranded {
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        filter .3s ease;
+    }
+
+    #MainContent .product-details
+    .add-to-cart-button:not(:disabled):not([aria-disabled="true"]):hover,
+
+    #MainContent .product-details
+    .shopify-payment-button__button--unbranded:not(:disabled):hover {
+
+      transform: translateY(-2px) scale(1.015);
+      filter: brightness(1.04);
+
+      box-shadow:
+        0 10px 24px rgba(0,46,53,.16);
+    }
+
+    #MainContent .product-information__media
+    .slideshow-controls__thumbnail:hover {
+
+      transform: scale(1.04);
+      box-shadow:
+        0 5px 14px rgba(0,46,53,.12);
+    }
+
+    #MainContent .product-details
+    quantity-selector button:hover {
+
+      transform: scale(1.10);
+    }
+
+    {% if section.settings.style_recommendations %}
+
+    #MainContent product-recommendations
+    .product-card {
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+    }
+
+    #MainContent product-recommendations
+    .product-card:hover {
+
+      transform: translateY(-4px);
+      box-shadow:
+        0 10px 25px rgba(0,46,53,.12);
+    }
+
+    {% endif %}
+  }
+
+  {% endif %}
+}
+
+/* END KUWAYT ROYAL PREMIUM FINISH */
 </style>
 {% endif %}
 
