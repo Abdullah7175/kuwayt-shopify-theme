@@ -1,355 +1,198 @@
 {% if section.settings.enable_design %}
 <style>
-
-#MainContent .product-information__grid {
+#MainContent:has(> #shopify-section-{{ section.id }}),
+#MainContent:has(#shopify-section-{{ section.id }}) {
   --kw-title: {{ section.settings.title_size }}px;
   --kw-price: {{ section.settings.price_size }}px;
   --kw-color: {{ section.settings.brand_color }};
   --kw-gold: {{ section.settings.gold_color }};
   --kw-text: {{ section.settings.title_color }};
   --kw-card: {{ section.settings.card_color }};
+  --kw-border: {{ section.settings.border_color }};
   --kw-radius: {{ section.settings.card_radius }}px;
   --kw-button-radius: {{ section.settings.button_radius }}px;
-
+  --kw-button-height: {{ section.settings.button_height }}px;
+  --kw-card-padding: {{ section.settings.card_padding }}px;
+  --kw-shadow: {% if section.settings.show_shadow %}0 10px 36px rgba(0,46,53,.09){% else %}none{% endif %};
+}
+#MainContent .product-information__grid {
   padding-block: {{ section.settings.page_spacing }}px;
   box-sizing: border-box;
 }
-
-/* Balanced desktop layout */
-
+#MainContent .shopify-section:has(> .product-information),
+#MainContent .product-information {
+  background-color: {{ section.settings.page_bg }};
+}
 @media (min-width: 990px) {
-
   #MainContent .product-information__grid.product-information--media-left:not(.product-information__grid--half):not(:has(.media-gallery--extend)) {
-    grid-template-columns:
-      minmax(0, 1.1fr)
-      minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) !important;
   }
-
   #MainContent .product-information__grid.product-information--media-right:not(.product-information__grid--half):not(:has(.media-gallery--extend)) {
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(0, 1.1fr) !important;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.1fr) !important;
   }
-
+  #MainContent .product-information__grid { column-gap: {{ section.settings.desktop_gap }}px; }
 }
-
-/* Luxury gallery */
-
-#MainContent .product-information__media {
-  min-width: 0;
-  width: 100%;
-}
-
-#MainContent .product-information__media media-gallery {
-  border-radius: var(--kw-radius);
-  background: var(--kw-card);
-  padding: 12px;
-  box-sizing: border-box;
-  border: 1px solid #DCE8E9;
-
-  {% if section.settings.show_shadow %}
-  box-shadow: 0 8px 30px rgba(0,46,53,.08);
-  {% endif %}
-}
-
-#MainContent .product-information__media
-.product-media-container {
-  border-radius: var(--kw-radius);
-}
-
-/* Product information card */
-
-#MainContent .product-information__grid
-.product-details > .group-block {
+#MainContent .product-information__media { min-width: 0; width: 100%; }
+#MainContent .product-information__media media-gallery,
+#MainContent .product-information__grid .product-details > .group-block {
   background: var(--kw-card) !important;
-  border: 1px solid #DCE8E9;
+  border: 1px solid var(--kw-border);
   border-radius: var(--kw-radius);
-  padding: {{ section.settings.card_padding }}px !important;
   box-sizing: border-box;
-
-  {% if section.settings.show_shadow %}
-  box-shadow: 0 8px 30px rgba(0,46,53,.08);
+  box-shadow: var(--kw-shadow);
+}
+#MainContent .product-information__media media-gallery { padding: {{ section.settings.gallery_padding }}px; }
+#MainContent .product-information__media .product-media-container { border-radius: var(--kw-radius); }
+#MainContent .product-information__media .slideshow-controls__thumbnail {
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--kw-border);
+}
+#MainContent .product-information__media .slideshow-controls__thumbnail:is([aria-selected="true"],[aria-current="true"]) {
+  outline: 2px solid var(--kw-gold); outline-offset: -2px;
+}
+#MainContent .product-information__media slideshow-arrows .slideshow-control {
+  background: var(--kw-card); color: var(--kw-text); border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0,46,53,.13);
+}
+#MainContent .product-information__grid .product-details { min-width: 0; }
+#MainContent .product-information__grid .product-details > .group-block { padding: var(--kw-card-padding) !important; }
+#MainContent .product-information__grid .product-details h1 {
+  font-size: var(--kw-title) !important; color: var(--kw-text) !important;
+  font-weight: 750 !important; line-height: 1.3 !important; letter-spacing: -.4px; overflow-wrap: anywhere;
+  {% if section.settings.show_gold_detail %}
+  border-inline-start: 3px solid var(--kw-gold); padding-inline-start: 12px;
   {% endif %}
 }
-
-/* Product title */
-
-#MainContent .product-information__grid
-.product-details h1 {
-  font-size: var(--kw-title) !important;
-  color: var(--kw-text) !important;
-  font-weight: 750 !important;
-  line-height: 1.3 !important;
-  letter-spacing: -.5px;
-  overflow-wrap: anywhere;
+#MainContent .product-information__grid .product-details product-price .price {
+  font-size: var(--kw-price) !important; color: var(--kw-color) !important; font-weight: 800 !important; line-height: 1.3;
 }
-
-/* Product price */
-
-#MainContent .product-information__grid
-.product-details product-price .price {
-  font-size: var(--kw-price) !important;
-  color: var(--kw-color) !important;
-  font-weight: 800 !important;
+#MainContent .product-information__grid .product-details .compare-at-price {
+  color: #66777B; font-size: 18px !important; text-decoration: line-through;
 }
-
-#MainContent .product-information__grid
-.product-details .compare-at-price {
-  color: #697D81;
-  font-size: 18px !important;
-  text-decoration: line-through;
+{% if section.settings.show_price_panel %}
+#MainContent .product-information__grid .product-details product-price {
+  display: block; padding: 12px 16px; border-radius: 14px;
+  border: 1px solid var(--kw-border); background: {{ section.settings.price_bg }};
+  box-sizing: border-box;
 }
-
-/* Quantity selector */
-
-#MainContent .product-information__grid
-.product-details quantity-selector {
-  border: 1px solid #DCE8E9;
-  border-radius: 12px;
-  min-height: 50px;
-}
-
-/* Premium Add to Cart */
-
-#MainContent .product-information__grid
-.product-details .add-to-cart-button:not(:disabled) {
-
-  background: linear-gradient(
-    135deg,
-    var(--kw-color),
-    color-mix(in srgb, var(--kw-color), #000 18%)
-  ) !important;
-
-  color: #FFFFFF !important;
-  border: none !important;
-  border-radius: var(--kw-button-radius) !important;
-  min-height: 54px;
-  font-size: 15px !important;
-  font-weight: 750 !important;
-
-  box-shadow: 0 5px 18px rgba(0,46,53,.15);
-
-  transition:
-    transform .3s ease,
-    box-shadow .3s ease;
-}
-
-/* Buy Now */
-
-#MainContent .product-information__grid
-.product-details .shopify-payment-button__button--unbranded {
-
-  background: linear-gradient(
-    135deg,#FFF09B,var(--kw-gold)
-  ) !important;
-
-  color: #002E35 !important;
-  border-radius: var(--kw-button-radius) !important;
-  min-height: 54px;
-  font-weight: 800 !important;
-}
-
-/* Shopify checkout styling */
-
-#MainContent .product-information__grid
-shopify-accelerated-checkout {
-  --shopify-accelerated-checkout-button-border-radius:
-    var(--kw-button-radius);
-  --shopify-accelerated-checkout-button-block-size: 54px;
-  --shopify-accelerated-checkout-button-box-shadow:
-    0 5px 16px rgba(0,46,53,.10);
-}
-
-/* Description */
-
-#MainContent .product-information__grid
-.product-details .rte {
-  font-size: {{ section.settings.description_size }}px;
-  line-height: 1.8;
-  color: #536B70;
-  overflow-wrap: anywhere;
-}
-
-/* Luxury hover animations */
-
-{% if section.settings.enable_hover %}
-
-@media (hover: hover) and (pointer: fine)
-and (prefers-reduced-motion: no-preference) {
-
-  #MainContent .product-information__grid
-  .add-to-cart-button:not(:disabled):hover {
-
-    transform: translateY(-3px) scale(1.015);
-    box-shadow: 0 10px 25px rgba(0,46,53,.22);
-  }
-
-  #MainContent .product-information__grid
-  .slideshow-controls__thumbnail {
-    transition: transform .3s ease;
-  }
-
-  #MainContent .product-information__grid
-  .slideshow-controls__thumbnail:hover {
-    transform: scale(1.05);
-  }
-
-}
-
 {% endif %}
-
-/* Mobile responsive design */
-
-@media (max-width: 749px) {
-
-  #MainContent .product-information__grid {
-    --kw-title: {{ section.settings.mobile_title }}px;
-    --kw-price: {{ section.settings.mobile_price }}px;
-
-    padding-block: 10px;
-  }
-
-  #MainContent .product-information__grid
-  .product-details > .group-block {
-    padding: 16px !important;
-  }
-
-  #MainContent .product-information__media media-gallery {
-    padding: 8px;
-  }
-
-  #MainContent .product-information__grid
-  .add-to-cart-button {
-    font-size: 14px !important;
-    min-height: 50px;
-  }
+#MainContent .product-information__grid .product-details quantity-selector {
+  background: var(--kw-card); border: 1px solid var(--kw-border); border-radius: 14px; min-height: 50px;
 }
-
+#MainContent .product-information__grid .product-details .add-to-cart-button:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(135deg,var(--kw-color),color-mix(in srgb,var(--kw-color),#000 18%)) !important;
+  color: white !important; border: none !important; border-radius: var(--kw-button-radius) !important;
+  min-height: var(--kw-button-height); font-size: 15px !important; font-weight: 750 !important;
+  box-shadow: 0 5px 18px rgba(0,46,53,.14);
+}
+#MainContent .product-information__grid .product-details .shopify-payment-button__button--unbranded {
+  background: linear-gradient(135deg,color-mix(in srgb,var(--kw-gold),white 44%),var(--kw-gold)) !important;
+  color: #002E35 !important; border-radius: var(--kw-button-radius) !important;
+  min-height: var(--kw-button-height); font-weight: 800 !important;
+}
+#MainContent .product-information__grid shopify-accelerated-checkout {
+  --shopify-accelerated-checkout-button-border-radius: var(--kw-button-radius);
+  --shopify-accelerated-checkout-button-block-size: var(--kw-button-height);
+  --shopify-accelerated-checkout-button-box-shadow: 0 5px 16px rgba(0,46,53,.10);
+}
+#MainContent .product-information__grid .product-details .rte {
+  font-size: {{ section.settings.description_size }}px; line-height: 1.8; color: #536B70; overflow-wrap: anywhere;
+}
+{% if section.settings.style_description %}
+#MainContent .product-information__grid .product-details .rte:not(product-price):has(> :is(p,ul,ol)) {
+  border-inline-start: 2px solid var(--kw-border); padding-inline-start: 12px;
+}
+#MainContent .product-information__grid .product-details .rte :is(h2,h3,h4) { color: var(--kw-text); }
+#MainContent .product-information__grid .product-details .rte img { max-width: 100%; height: auto; border-radius: 10px; }
+{% endif %}
+#MainContent .product-information__grid .product-details :is(button,a,input):focus-visible,
+#MainContent .product-information__media button:focus-visible { outline: 2px solid var(--kw-color); outline-offset: 2px; }
+{% if section.settings.style_recommendations %}
+#MainContent product-recommendations .product-card {
+  background: var(--kw-card); border: 1px solid var(--kw-border); border-radius: var(--kw-radius); box-shadow: var(--kw-shadow);
+}
+#MainContent product-recommendations .product-card__content { padding: 10px; box-sizing: border-box; }
+#MainContent product-recommendations .card-gallery { border-radius: 12px; }
+#MainContent product-recommendations product-price .price { color: var(--kw-color); font-weight: 750; }
+{% endif %}
+{% if section.settings.enable_hover %}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #MainContent .product-information__grid .add-to-cart-button,
+  #MainContent .product-information__grid .shopify-payment-button__button--unbranded,
+  #MainContent .product-information__media .slideshow-controls__thumbnail,
+  #MainContent product-recommendations .product-card { transition: transform .25s ease, box-shadow .25s ease; }
+  #MainContent .product-information__grid .add-to-cart-button:not(:disabled):not([aria-disabled="true"]):hover,
+  #MainContent .product-information__grid .shopify-payment-button__button--unbranded:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,46,53,.19); }
+  #MainContent .product-information__media .slideshow-controls__thumbnail:hover { transform: scale(1.04); }
+  {% if section.settings.style_recommendations %}
+  #MainContent product-recommendations .product-card:hover { box-shadow: 0 12px 28px rgba(0,46,53,.13); }
+  {% endif %}
+}
+{% endif %}
+@media (max-width: 749px) {
+  #MainContent:has(#shopify-section-{{ section.id }}) { --kw-title: {{ section.settings.mobile_title }}px; --kw-price: {{ section.settings.mobile_price }}px; --kw-card-padding: 16px; --kw-button-height: 50px; }
+  #MainContent .product-information__grid { padding-block: 10px; }
+  #MainContent .product-information__media media-gallery { padding: 8px; }
+  #MainContent .product-information__grid .add-to-cart-button { font-size: 14px !important; }
+}
 </style>
 {% endif %}
-
 
 {% if section.settings.show_trust %}
-
-<div class="kw-product-trust">
-
-  <div class="kw-product-trust-card">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M2 3h13v14H2zM15 8h4l3 4v5h-7"/>
-      <circle cx="6" cy="18" r="2"/>
-      <circle cx="18" cy="18" r="2"/>
-    </svg>
-    <strong>{{ section.settings.trust_one | escape }}</strong>
-    <span>{{ section.settings.trust_one_text | escape }}</span>
-  </div>
-
-  <div class="kw-product-trust-card">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6z"/>
-      <path d="m8 12 3 3 5-6"/>
-    </svg>
-    <strong>{{ section.settings.trust_two | escape }}</strong>
-    <span>{{ section.settings.trust_two_text | escape }}</span>
-  </div>
-
-  <div class="kw-product-trust-card">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 3v6h6M3 9a9 9 0 1 1 0 7"/>
-    </svg>
-    <strong>{{ section.settings.trust_three | escape }}</strong>
-    <span>{{ section.settings.trust_three_text | escape }}</span>
-  </div>
-
-</div>
-
-<style>
-
-#shopify-section-{{ section.id }} .kw-product-trust {
-  max-width: 1280px;
-  margin: 18px auto;
-  padding: 0 16px;
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 12px;
-}
-
-#shopify-section-{{ section.id }} .kw-product-trust-card {
-  background: linear-gradient(145deg,#FFFFFF,#F0F8F8);
-  border: 1px solid #DCE8E9;
-  border-radius: {{ section.settings.card_radius }}px;
-  text-align: center;
-  padding: 20px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-}
-
-#shopify-section-{{ section.id }} .kw-product-trust-card svg {
-  width: 48px;
-  height: 48px;
-  padding: 11px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  background: #FFF3C7;
-  color: {{ section.settings.brand_color }};
-}
-
-#shopify-section-{{ section.id }} .kw-product-trust-card strong {
-  color: {{ section.settings.title_color }};
-  font-size: 14px;
-}
-
-#shopify-section-{{ section.id }} .kw-product-trust-card span {
-  font-size: 12px;
-  color: #60767B;
-}
-
-@media (max-width: 749px) {
-
-  #shopify-section-{{ section.id }} .kw-product-trust {
-    gap: 6px;
-    padding-inline: 10px;
-  }
-
-  #shopify-section-{{ section.id }} .kw-product-trust-card {
-    padding: 12px 5px;
-  }
-
-  #shopify-section-{{ section.id }} .kw-product-trust-card strong {
-    font-size: 11px;
-  }
-
-  #shopify-section-{{ section.id }} .kw-product-trust-card span {
-    font-size: 10px;
-  }
-}
-
-</style>
-
-{% elsif request.design_mode %}
-
-<div style="padding:16px;text-align:center;background:#F0F8F8;color:#002E35;">
-  KUWAYT Product Studio — Edit your premium design settings here.
-</div>
-
-{% else %}
-
-<style>
-#shopify-section-{{ section.id }} {
-  display: none !important;
-}
-</style>
-
+<div class="kw-studio-trust">
+  {% if section.settings.trust_heading != blank %}<h2>{{ section.settings.trust_heading | escape }}</h2>{% endif %}
+  <div class="kw-studio-trust-grid">
+    <div class="kw-studio-trust-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M2 3h13v14H2zM15 8h4l3 4v5h-7'/><circle cx='6' cy='18' r='2'/><circle cx='18' cy='18' r='2'/></svg>
+      <div><strong>{{ section.settings.trust_one | escape }}</strong><span>{{ section.settings.trust_one_text | escape }}</span></div>
+    </div>
+    <div class="kw-studio-trust-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6zM8 12l3 3 5-6'/></svg>
+      <div><strong>{{ section.settings.trust_two | escape }}</strong><span>{{ section.settings.trust_two_text | escape }}</span></div>
+    </div>
+    <div class="kw-studio-trust-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 3v6h6M3 9a9 9 0 1 1 0 7'/></svg>
+      <div><strong>{{ section.settings.trust_three | escape }}</strong><span>{{ section.settings.trust_three_text | escape }}</span></div>
+    </div>
+{% if section.settings.show_fourth %}
+    <div class="kw-studio-trust-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 14v-3a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-5'/><rect x='2' y='11' width='5' height='7' rx='2'/><rect x='17' y='11' width='5' height='7' rx='2'/></svg>
+      <div><strong>{{ section.settings.trust_four | escape }}</strong><span>{{ section.settings.trust_four_text | escape }}</span></div>
+    </div>
 {% endif %}
-
+  </div>
+</div>
+<style>
+#shopify-section-{{ section.id }} .kw-studio-trust { max-width: 1280px; margin: 16px auto 24px; padding: 0 16px; box-sizing: border-box; }
+#shopify-section-{{ section.id }} .kw-studio-trust h2 { color: {{ section.settings.title_color }}; font-size: 22px; font-weight: 750; margin: 0 0 14px; }
+#shopify-section-{{ section.id }} .kw-studio-trust-grid { display: grid; grid-template-columns: repeat({% if section.settings.show_fourth %}4{% else %}3{% endif %},minmax(0,1fr)); gap: 12px; }
+#shopify-section-{{ section.id }} .kw-studio-trust-card { display: flex; align-items: center; gap: 12px; padding: 18px 14px; min-width: 0; border: 1px solid {{ section.settings.border_color }}; border-radius: {{ section.settings.card_radius }}px; background: linear-gradient(135deg,{{ section.settings.card_color }},{{ section.settings.price_bg }}); {% if section.settings.show_shadow %}box-shadow: 0 6px 20px rgba(0,46,53,.06);{% endif %} }
+#shopify-section-{{ section.id }} .kw-studio-trust-card svg { flex: 0 0 44px; width: 44px; height: 44px; padding: 10px; box-sizing: border-box; border-radius: 50%; color: {{ section.settings.brand_color }}; background: color-mix(in srgb,{{ section.settings.gold_color }},white 74%); }
+#shopify-section-{{ section.id }} .kw-studio-trust-card strong { display:block; font-size: 14px; color: {{ section.settings.title_color }}; }
+#shopify-section-{{ section.id }} .kw-studio-trust-card span { display:block; font-size: 12px; color:#536B70; margin-top: 4px; overflow-wrap:anywhere; }
+{% if section.settings.enable_hover %}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #shopify-section-{{ section.id }} .kw-studio-trust-card { transition: transform .25s ease, box-shadow .25s ease; }
+  #shopify-section-{{ section.id }} .kw-studio-trust-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,46,53,.10); }
+}
+{% endif %}
+@media (max-width: 989px) { #shopify-section-{{ section.id }} .kw-studio-trust-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 749px) { #shopify-section-{{ section.id }} .kw-studio-trust-card { padding: 12px 8px; gap: 7px; } #shopify-section-{{ section.id }} .kw-studio-trust-card svg { flex-basis:34px;width:34px;height:34px;padding:7px; } }
+</style>
+{% elsif request.design_mode %}
+<div style="padding:12px;text-align:center;">KUWAYT Product Studio — edit your design here.</div>
+{% else %}
+<style>#shopify-section-{{ section.id }} { display:none; }</style>
+{% endif %}
 
 {% schema %}
 {
   "name": "KUWAYT Product Studio",
   "limit": 1,
   "enabled_on": {
-    "templates": ["product"]
+    "templates": [
+      "product"
+    ]
   },
   "settings": [
     {
@@ -387,6 +230,24 @@ and (prefers-reduced-motion: no-preference) {
       "default": "#FFFFFF"
     },
     {
+      "type": "color",
+      "id": "price_bg",
+      "label": "Price panel background",
+      "default": "#EFF8F8"
+    },
+    {
+      "type": "color",
+      "id": "page_bg",
+      "label": "Product area background",
+      "default": "#F5F9F9"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Card border color",
+      "default": "#DCE8E9"
+    },
+    {
       "type": "header",
       "content": "Desktop typography"
     },
@@ -418,7 +279,7 @@ and (prefers-reduced-motion: no-preference) {
       "max": 20,
       "step": 1,
       "unit": "px",
-      "default": 14
+      "default": 15
     },
     {
       "type": "header",
@@ -446,7 +307,7 @@ and (prefers-reduced-motion: no-preference) {
     },
     {
       "type": "header",
-      "content": "Premium card design"
+      "content": "Luxury layout"
     },
     {
       "type": "range",
@@ -476,7 +337,7 @@ and (prefers-reduced-motion: no-preference) {
       "max": 40,
       "step": 2,
       "unit": "px",
-      "default": 20
+      "default": 24
     },
     {
       "type": "range",
@@ -487,6 +348,36 @@ and (prefers-reduced-motion: no-preference) {
       "step": 1,
       "unit": "px",
       "default": 50
+    },
+    {
+      "type": "range",
+      "id": "button_height",
+      "label": "Purchase button height",
+      "min": 44,
+      "max": 68,
+      "step": 2,
+      "unit": "px",
+      "default": 54
+    },
+    {
+      "type": "range",
+      "id": "gallery_padding",
+      "label": "Gallery padding",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "desktop_gap",
+      "label": "Desktop space between cards",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 32
     },
     {
       "type": "checkbox",
@@ -501,6 +392,30 @@ and (prefers-reduced-motion: no-preference) {
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "show_price_panel",
+      "label": "Highlight price panel",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gold_detail",
+      "label": "Show golden title accent",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "style_description",
+      "label": "Style rich text description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "style_recommendations",
+      "label": "Style related product cards",
+      "default": true
+    },
+    {
       "type": "header",
       "content": "Trust cards"
     },
@@ -509,6 +424,12 @@ and (prefers-reduced-motion: no-preference) {
       "id": "show_trust",
       "label": "Show trust cards",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_heading",
+      "label": "Trust heading",
+      "default": "Shop with confidence"
     },
     {
       "type": "text",
@@ -538,13 +459,31 @@ and (prefers-reduced-motion: no-preference) {
       "type": "text",
       "id": "trust_three",
       "label": "Third card heading",
-      "default": "Easy Returns"
+      "default": "Returns"
     },
     {
       "type": "text",
       "id": "trust_three_text",
       "label": "Third card description",
       "default": "As per return policy"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_fourth",
+      "label": "Show support card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_four",
+      "label": "Fourth card heading",
+      "default": "Customer Support"
+    },
+    {
+      "type": "text",
+      "id": "trust_four_text",
+      "label": "Fourth card description",
+      "default": "Contact us for assistance"
     }
   ],
   "presets": [
