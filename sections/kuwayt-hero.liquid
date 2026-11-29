@@ -215,6 +215,60 @@
 
 }
 </style>
+<style>
+@media screen and (max-width: 749px) {
+
+  #shopify-section-{{ section.id }} .kuwayt-hero {
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  #shopify-section-{{ section.id }} .kuwayt-hero__controls {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .kuwayt-hero__arrow {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    min-height: 26px !important;
+    padding: 0 !important;
+    font-size: 16px !important;
+    border-radius: 50% !important;
+    pointer-events: auto;
+    z-index: 5;
+  }
+
+  #shopify-section-{{ section.id }} [data-dir="-1"] {
+    left: 5px !important;
+    right: auto !important;
+  }
+
+  #shopify-section-{{ section.id }} [data-dir="1"] {
+    right: 5px !important;
+    left: auto !important;
+  }
+
+  #shopify-section-{{ section.id }} .kuwayt-hero__dots {
+    position: absolute !important;
+    bottom: 5px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    pointer-events: auto;
+  }
+
+}
+</style>
 
 {% schema %}
 {
