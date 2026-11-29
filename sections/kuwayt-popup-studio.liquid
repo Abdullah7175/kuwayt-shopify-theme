@@ -1,0 +1,171 @@
+{% liquid
+  assign s = section.settings
+  assign eligible = true
+  if s.home_only and request.page_type != 'index'
+    assign eligible = false
+  endif
+  if s.skip_cart and request.page_type == 'cart'
+    assign eligible = false
+  endif
+  if request.design_mode
+    assign eligible = true
+  endif
+  assign image = s.desktop_image
+  if image == blank
+    assign image = s.mobile_image
+  endif
+  assign mode = s.layout
+  if image == blank
+    assign mode = 'text'
+  endif
+  assign image_alt = s.image_alt | default: image.alt | default: s.heading | default: 'KUWAYT promotion'
+%}
+{% if eligible %}
+<kuwayt-popup id="kw-popup-{{ section.id }}" data-enabled="{{ s.enabled }}" data-editor="{{ request.design_mode }}" data-delay="{{ s.delay }}" data-frequency="{{ s.frequency }}" data-campaign="{{ s.campaign | escape }}" data-desktop="{{ s.desktop }}" data-mobile="{{ s.mobile }}" data-outside="{{ s.outside_close }}" style="--kw-bg:{{ s.background }};--kw-ink:{{ s.text_color }};--kw-accent:{{ s.accent }};--kw-button:{{ s.button_color }};--kw-btn-ink:{{ s.button_text_color }};--kw-width:{{ s.popup_width }}px;--kw-mobile:{{ s.mobile_width }}vw;--kw-radius:{{ s.radius }}px;--kw-shade:{{ s.overlay_opacity | divided_by: 100.0 }};--kw-heading:{{ s.heading_size }}px;--kw-mobile-heading:{{ s.mobile_heading_size }}px;">
+  {% if request.design_mode %}
+    <div class="kw-popup-editor"><strong>KUWAYT Popup Studio</strong> — {{ s.enabled | default: false }}<button type="button" data-kw-preview>Preview popup</button></div>
+  {% endif %}
+  <dialog class="kw-popup-dialog kw-popup-layout-{{ mode }}" aria-label="{{ s.heading | default: 'KUWAYT promotion' | escape }}">
+    <div class="kw-popup-panel">
+      <button type="button" class="kw-popup-close" data-kw-close aria-label="Close promotion" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      {% if image != blank and mode != 'text' %}
+        {% if s.image_link != blank %}<a class="kw-popup-media" href="{{ s.image_link }}">{% else %}<div class="kw-popup-media">{% endif %}
+          <picture>
+            {% if s.mobile_image != blank %}<source media="(max-width: 749px)" srcset="{{ s.mobile_image | image_url: width: 600 }} 600w, {{ s.mobile_image | image_url: width: 900 }} 900w" sizes="{{ s.mobile_width }}vw">{% endif %}
+            {{ image | image_url: width: 1200 | image_tag: widths: '400,600,800,1000,1200', sizes: '(max-width: 749px) 92vw, 760px', alt: image_alt, loading: 'lazy', class: 'kw-popup-image' }}
+          </picture>
+        {% if s.image_link != blank %}</a>{% else %}</div>{% endif %}
+      {% endif %}
+      {% unless mode == 'image' %}
+        <div class="kw-popup-copy">
+          {% if s.eyebrow != blank %}<span class="kw-popup-eyebrow">{{ s.eyebrow | escape }}</span>{% endif %}
+          {% if s.heading != blank %}<h2>{{ s.heading | escape }}</h2>{% endif %}
+          {% if s.description != blank %}<div class="kw-popup-description">{{ s.description }}</div>{% endif %}
+          {% if s.button_label != blank and s.button_link != blank %}<a class="kw-popup-cta" href="{{ s.button_link }}">{{ s.button_label | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+          {% if s.dismiss_label != blank %}<button type="button" class="kw-popup-dismiss" data-kw-close>{{ s.dismiss_label | escape }}</button>{% endif %}
+        </div>
+      {% endunless %}
+    </div>
+  </dialog>
+</kuwayt-popup>
+<style>
+  kuwayt-popup{display:block;height:0;}
+  kuwayt-popup:has(.kw-popup-editor){height:auto}
+  kuwayt-popup .kw-popup-editor{margin:8px auto;padding:12px;text-align:center;border:1px dashed #008c95;color:#002e35;background:#f4f8f8;font-size:13px}
+  kuwayt-popup .kw-popup-editor button{margin-left:10px;padding:6px 12px;border:1px solid #008c95;border-radius:8px;background:#fff;color:#002e35;cursor:pointer}
+  kuwayt-popup .kw-popup-dialog{position:fixed;inset:0;margin:auto;padding:0;border:0;width:min(var(--kw-width),calc(100% - 32px));max-width:none;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:var(--kw-radius);background:var(--kw-bg);color:var(--kw-ink);box-shadow:0 24px 90px #0005;overscroll-behavior:contain;box-sizing:border-box}
+  kuwayt-popup .kw-popup-dialog:not([open]){display:none}
+  kuwayt-popup .kw-popup-dialog::backdrop{background:rgba(0,25,30,var(--kw-shade));backdrop-filter:blur(5px)}
+  kuwayt-popup .kw-popup-panel{position:relative;isolation:isolate;display:flex;flex-direction:column}
+  kuwayt-popup .kw-popup-layout-side .kw-popup-panel{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  kuwayt-popup .kw-popup-close{position:absolute;z-index:2;top:12px;right:12px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid #ffffff70;border-radius:50%;background:#002e35;color:#fff;box-shadow:0 3px 12px #0003;cursor:pointer}
+  kuwayt-popup .kw-popup-close svg{width:20px;height:20px}
+  kuwayt-popup .kw-popup-media{display:block;min-width:0;line-height:0;background:var(--kw-bg);text-decoration:none}
+  kuwayt-popup picture{display:block}
+  kuwayt-popup .kw-popup-image{display:block;width:100%;height:auto;max-height:48vh;object-fit:contain;margin:auto}
+  kuwayt-popup .kw-popup-dialog.kw-popup-layout-image img{max-height:86vh;max-height:86dvh}
+  kuwayt-popup .kw-popup-copy{padding:36px 24px 26px;text-align:center;min-width:0;overflow-wrap:anywhere}
+  kuwayt-popup .kw-popup-eyebrow{display:inline-block;border:1px solid var(--kw-accent);border-radius:99px;padding:5px 12px;color:var(--kw-accent);font-size:11px;letter-spacing:1.4px;font-weight:700;text-transform:uppercase}
+  kuwayt-popup h2{font-size:var(--kw-heading);line-height:1.1;margin:16px 0 10px;color:var(--kw-ink);font-weight:750;letter-spacing:-.02em}
+  kuwayt-popup .kw-popup-description{font-size:15px;line-height:1.55;color:var(--kw-ink);opacity:.88}
+  kuwayt-popup .kw-popup-description p{margin:0 0 8px;color:inherit}
+  kuwayt-popup .kw-popup-description a{color:inherit;text-decoration:underline}
+  kuwayt-popup .kw-popup-cta{display:block;margin:20px auto 0;padding:14px 18px;max-width:360px;border-radius:99px;background:var(--kw-button);color:var(--kw-btn-ink);text-align:center;text-decoration:none;font-size:15px;font-weight:750}
+  kuwayt-popup .kw-popup-dismiss{background:none;color:var(--kw-ink);opacity:.8;border:0;text-decoration:underline;cursor:pointer;padding:12px 8px 0;font-size:13px}
+  kuwayt-popup :is(button,a):focus-visible{outline:2px solid var(--kw-accent);outline-offset:3px}
+  body:has(kuwayt-popup dialog[open]){overflow:hidden}
+  @media(max-width:749px){kuwayt-popup .kw-popup-dialog{width:min(var(--kw-mobile),calc(100% - 20px));max-height:88dvh}kuwayt-popup .kw-popup-layout-side .kw-popup-panel{display:flex}kuwayt-popup .kw-popup-copy{padding:26px 18px 22px}kuwayt-popup h2{font-size:var(--kw-mobile-heading)}kuwayt-popup .kw-popup-close{width:36px;height:36px;top:8px;right:8px}kuwayt-popup .kw-popup-image{max-height:40dvh}}
+  @media(prefers-reduced-motion:no-preference){kuwayt-popup .kw-popup-dialog[open]{animation:kw-popup-enter .25s ease-out} @keyframes kw-popup-enter{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}}
+</style>
+<script>
+  if (!customElements.get('kuwayt-popup')) {
+    customElements.define('kuwayt-popup', class extends HTMLElement {
+      connectedCallback() {
+        this.dialog = this.querySelector('dialog');
+        if (!this.dialog || this.controller) return;
+        this.controller = new AbortController();
+        const options = {signal:this.controller.signal};
+        this.addEventListener('click', e => {
+          if (e.target.closest('[data-kw-preview]')) this.openPopup(true);
+          if (e.target.closest('[data-kw-close]')) this.dialog.close();
+        }, options);
+        this.dialog.addEventListener('click', e => {
+          if (e.target === this.dialog && this.dataset.outside === 'true') {
+            const r = this.dialog.getBoundingClientRect();
+            if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) this.dialog.close();
+          }
+        }, options);
+        if (this.dataset.editor === 'true' || this.dataset.enabled !== 'true') return;
+        this.timer = setTimeout(() => this.openPopup(false), Number(this.dataset.delay)*1000);
+      }
+      disconnectedCallback() { clearTimeout(this.timer); this.controller?.abort(); this.controller = null; if(this.dialog?.open) this.dialog.close(); }
+      openPopup(preview) {
+        if (!this.dialog || this.dialog.open || typeof this.dialog.showModal !== 'function') return;
+        const key = 'kuwayt-promo:' + this.id + ':' + this.dataset.campaign;
+        const frequency = this.dataset.frequency;
+        if (!preview) {
+          if (this.dataset.enabled !== 'true') return;
+          const mobile = matchMedia('(max-width:749px)').matches;
+          if (mobile ? this.dataset.mobile !== 'true' : this.dataset.desktop !== 'true') return;
+          if (document.querySelector('dialog[open]')) return;
+          try {
+            if (frequency === 'session' && sessionStorage.getItem(key)) return;
+            if (frequency === 'daily' && Date.now() - Number(localStorage.getItem(key)||0) < 86400000) return;
+            if (frequency === 'once' && localStorage.getItem(key)) return;
+          } catch(e) {}
+        }
+        try { this.dialog.showModal(); } catch(e) { return; }
+        if (!preview) try {
+          if (frequency === 'session') sessionStorage.setItem(key,'1');
+          if (frequency === 'daily' || frequency === 'once') localStorage.setItem(key,String(Date.now()));
+        } catch(e) {}
+      }
+    });
+  }
+</script>
+{% endif %}
+{% schema %}
+{
+  "name": "KUWAYT Popup Studio",
+  "limit": 1,
+  "enabled_on": {"groups": ["footer"]},
+  "settings": [
+    {"type":"header","content":"Display controls"},
+    {"type":"checkbox","id":"enabled","label":"Enable popup","default":false},
+    {"type":"checkbox","id":"desktop","label":"Show on desktop","default":true},
+    {"type":"checkbox","id":"mobile","label":"Show on mobile","default":true},
+    {"type":"checkbox","id":"home_only","label":"Homepage only","default":false},
+    {"type":"checkbox","id":"skip_cart","label":"Skip cart page","default":true},
+    {"type":"range","id":"delay","label":"Delay before showing","min":0,"max":15,"step":1,"unit":"s","default":1},
+    {"type":"select","id":"frequency","label":"Show frequency","default":"session","options":[{"value":"session","label":"Once per browser session"},{"value":"daily","label":"Once every 24 hours"},{"value":"once","label":"Once per browser and campaign"},{"value":"always","label":"Every page load"}]},
+    {"type":"text","id":"campaign","label":"Campaign ID","default":"new-year-2027","info":"Change this for a new campaign to reset previous display history."},
+    {"type":"checkbox","id":"outside_close","label":"Close when clicking outside","default":true},
+    {"type":"header","content":"Banner images and layout"},
+    {"type":"select","id":"layout","label":"Popup layout","default":"image","options":[{"value":"image","label":"Image only"},{"value":"stack","label":"Image above text"},{"value":"side","label":"Image beside text"},{"value":"text","label":"Text only"}]},
+    {"type":"image_picker","id":"desktop_image","label":"Popup banner image"},
+    {"type":"image_picker","id":"mobile_image","label":"Optional mobile banner"},
+    {"type":"text","id":"image_alt","label":"Image description (alt text)"},
+    {"type":"url","id":"image_link","label":"Banner click link"},
+    {"type":"header","content":"Promotion content"},
+    {"type":"text","id":"eyebrow","label":"Small label","default":"KUWAYT EXCLUSIVE"},
+    {"type":"text","id":"heading","label":"Heading","default":"New Year Sale Coming Soon"},
+    {"type":"richtext","id":"description","label":"Description","default":"<p>Get ready for a fresh start and exciting offers at KUWAYT.</p>"},
+    {"type":"text","id":"button_label","label":"Button label","default":"Explore products"},
+    {"type":"url","id":"button_link","label":"Button link","default":"/collections/all"},
+    {"type":"text","id":"dismiss_label","label":"Dismiss text","default":"Continue shopping"},
+    {"type":"header","content":"Premium design"},
+    {"type":"color","id":"background","label":"Popup background","default":"#002E35"},
+    {"type":"color","id":"text_color","label":"Text color","default":"#FFFFFF"},
+    {"type":"color","id":"accent","label":"Accent color","default":"#FFD126"},
+    {"type":"color","id":"button_color","label":"Button background","default":"#FFD126"},
+    {"type":"color","id":"button_text_color","label":"Button text","default":"#002E35"},
+    {"type":"range","id":"popup_width","label":"Desktop popup width","min":320,"max":1000,"step":20,"unit":"px","default":640},
+    {"type":"range","id":"mobile_width","label":"Mobile width","min":75,"max":95,"step":1,"unit":"%","default":92},
+    {"type":"range","id":"radius","label":"Corner radius","min":0,"max":32,"step":2,"unit":"px","default":20},
+    {"type":"range","id":"overlay_opacity","label":"Background darkness","min":0,"max":90,"step":5,"unit":"%","default":55},
+    {"type":"range","id":"heading_size","label":"Desktop heading size","min":20,"max":56,"step":2,"unit":"px","default":36},
+    {"type":"range","id":"mobile_heading_size","label":"Mobile heading size","min":18,"max":36,"step":2,"unit":"px","default":26}
+  ],
+  "presets": [{"name":"KUWAYT Popup Studio"}]
+}
+{% endschema %}
