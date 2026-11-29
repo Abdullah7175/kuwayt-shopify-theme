@@ -145,11 +145,125 @@
   }
   {% endif %}
 }
+
+/* KUWAYT Cart Studio V2 — Signature finishing */
+@media screen and (min-width: 750px) {
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-drawer__content {
+    scrollbar-width: thin;
+    scrollbar-color: var(--kwcart-border) transparent;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-drawer__items {
+    padding-block: 12px !important;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-items__table tbody .cart-items__table-row {
+    padding: 12px !important;
+    margin-block-end: 10px !important;
+    column-gap: 12px;
+    align-items: start;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-items__title {
+    line-height: 1.35 !important;
+    letter-spacing: -.15px;
+    {% if section.settings.compact_title %}
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: {{ section.settings.title_lines }};
+    overflow: hidden;
+    {% endif %}
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-items__title:focus-visible {
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-items__media-container {
+    border: 1px solid var(--kwcart-border);
+    background: var(--kwcart-card);
+    overflow: hidden;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-items__quantity {
+    margin-block-start: 6px;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-drawer__summary {
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    flex-shrink: 0;
+    gap: 10px !important;
+    padding: clamp(12px, 2vh, var(--kwcart-padding)) var(--kwcart-padding) !important;
+    border-top: 1px solid var(--kwcart-border);
+    box-shadow: 0 -8px 25px rgba(0,46,53,.06);
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-drawer__summary :is(.cart-totals,.cart__summary-totals) {
+    gap: 10px !important;
+    padding-block-start: 0;
+    margin-block-start: 0;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-drawer__summary :is(.cart-actions,.cart-discount) {
+    border-radius: 10px;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-drawer__summary .cart-actions summary {
+    padding-block: 8px;
+    font-weight: 600;
+  }
+  {% if section.settings.total_panel %}
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-totals__container {
+    background: color-mix(in srgb,var(--kwcart-brand) 5%,var(--kwcart-card));
+    border: 1px solid var(--kwcart-border);
+    border-inline-start: 3px solid var(--kwcart-brand);
+    border-radius: 12px;
+    padding: 12px;
+    gap: 6px;
+    box-sizing: border-box;
+  }
+  {% endif %}
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-totals__total {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-totals__total-value {
+    letter-spacing: -.5px;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart-totals__tax-note {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) .cart__ctas {
+    gap: 8px !important;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) :is(.cart__checkout-button,button[name="checkout"]):not(:disabled):not([aria-disabled="true"]) {
+    {% if section.settings.gold_checkout %}
+    background: linear-gradient(110deg,color-mix(in srgb,var(--kwcart-gold),white 18%),var(--kwcart-gold)) !important;
+    color: var(--kwcart-dark) !important;
+    {% endif %}
+    box-shadow: 0 4px 14px rgba(0,46,53,.12);
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) :is(.cart__checkout-button,button[name="checkout"]) .button-text {
+    color: inherit;
+  }
+  {% if section.settings.hover %}
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :is(cart-drawer-component, .cart-drawer__dialog) :is(.cart-drawer__close-button,.theme-drawer__close-button) {
+      transition: transform .2s ease, background-color .2s ease;
+    }
+    :is(cart-drawer-component, .cart-drawer__dialog) :is(.cart-drawer__close-button,.theme-drawer__close-button):hover {
+      transform: rotate(8deg);
+      background-color: rgba(128,128,128,.12) !important;
+    }
+  }
+  {% endif %}
+  :is(cart-drawer-component, .cart-drawer__dialog) :is(a,button,input,summary):focus-visible {
+    outline: 2px solid var(--kwcart-brand);
+    outline-offset: 2px;
+  }
+  :is(cart-drawer-component, .cart-drawer__dialog) :is(.cart-drawer__header,.theme-drawer__header) button:focus-visible {
+    outline-color: currentColor;
+  }
+}
+
 </style>
 {% endif %}
 {% if request.design_mode %}
   <div style="padding:10px;text-align:center;font-size:12px;border:1px dashed #008C95;color:#002E35;background:#F4F8F8;">
-    KUWAYT Cart Studio — open the cart drawer to preview desktop styling. This notice is editor-only.
+    KUWAYT Cart Studio V2 — open the cart drawer to preview desktop styling. This notice is editor-only.
   </div>
 {% else %}
   <style>#shopify-section-{{ section.id }}{display:none!important;}</style>
@@ -316,6 +430,27 @@
       "type": "checkbox",
       "id": "hover",
       "label": "Smooth hover animation",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "compact_title",
+      "label": "Compact product titles",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "title_lines",
+      "label": "Visible title lines",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "total_panel",
+      "label": "Highlight order total",
       "default": true
     }
   ],
