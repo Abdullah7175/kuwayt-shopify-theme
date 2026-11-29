@@ -268,7 +268,7 @@
       grid.querySelectorAll(':scope > .resource-list__item')
     );
 
-    if (products.length <= 8) return;
+   if (!products.length) return;
 
     grid.dataset.kuwaytReady = 'true';
 
@@ -277,9 +277,20 @@
     );
 
     function getBatchSize() {
-      return mobile.matches ? 8 : 12;
-    }
+  const desktopCount = Number(
+    {{ settings.kw_desktop_products | default: 36 | json }}
+  );
 
+  const mobileCount = Number(
+    {{ settings.kw_mobile_products | default: 24 | json }}
+  );
+
+  const count = mobile.matches
+    ? mobileCount
+    : desktopCount;
+
+  return Math.max(1, Math.floor(count) || 1);
+}
     let visible = getBatchSize();
 
     const wrapper = document.createElement('div');
