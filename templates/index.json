@@ -32,15 +32,29 @@
             "text": "",
             "button_label": "Shop now",
             "button_link": "shopify://collections/all",
-            "image": "shopify://shop_images/Kuwayt_200W_Car_Heater_Banner.png",
-            "mobile_image": "shopify://shop_images/Kuwayt_200W_Car_Heater_Banner.png",
+            "image": "shopify://shop_images/KUWAYT_New_Year_Sale_Celebration.png",
+            "mobile_image": "shopify://shop_images/KUWAYT_New_Year_Sale_Celebration.png",
+            "alt": ""
+          }
+        },
+        "slide_HFz6Wh": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "",
+            "heading": "",
+            "text": "",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections/all",
+            "image": "shopify://shop_images/KUWAYT_Electronics_Showcase_Banner_32ee7668-fd5d-4435-8948-2be772f50d0f.png",
+            "mobile_image": "shopify://shop_images/KUWAYT_New_Year_Sale_Celebration.png",
             "alt": ""
           }
         }
       },
       "block_order": [
         "slide_one",
-        "slide_two"
+        "slide_two",
+        "slide_HFz6Wh"
       ],
       "custom_css": [],
       "settings": {
