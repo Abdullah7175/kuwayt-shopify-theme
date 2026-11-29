@@ -3364,3 +3364,51 @@ shopify-account {
     animation: none;
   }
 }
+/* KUWAYT Mobile Bottom Banner Fix */
+
+@media screen and (max-width: 749px) {
+
+  .kuwayt-bottom-banner .kw-bottom-sale {
+    aspect-ratio: 4.5 / 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 80px !important;
+  }
+
+  .kuwayt-bottom-banner .kw-bottom-sale > img {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: left center;
+    border-radius: 10px;
+  }
+
+  .kw-sale-overlay {
+    left: 47% !important;
+    top: 50% !important;
+    width: 45% !important;
+    gap: 3px;
+  }
+
+  .kw-sale-year {
+    font-size: 12px !important;
+  }
+
+  .kw-sale-pop {
+    font-size: 26px !important;
+  }
+
+  .kw-sale-soon {
+    font-size: 10px !important;
+  }
+
+  .kw-sale-shop {
+    font-size: 10px !important;
+    padding: 9px 11px !important;
+    right: 3% !important;
+  }
+
+}
