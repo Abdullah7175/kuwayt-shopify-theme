@@ -3242,3 +3242,125 @@ shopify-account {
     animation: none;
   }
 }
+/* KUWAYT Premium Bottom Sale Animation */
+
+.kuwayt-bottom-banner {
+  overflow: visible !important;
+}
+
+.kuwayt-bottom-banner .kw-bottom-sale {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 1;
+  isolation: isolate;
+  text-decoration: none;
+  overflow: visible;
+}
+
+.kw-bottom-sale > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.kw-sale-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.kw-sale-year {
+  color: #fff;
+  font-size: clamp(13px, 2.2vw, 36px);
+  font-weight: 900;
+}
+
+.kw-sale-pop {
+  display: inline-block;
+  color: #FFD126;
+  font-size: clamp(25px, 4.5vw, 76px);
+  font-weight: 1000;
+  font-style: italic;
+  text-shadow: 0 4px 0 #987000,
+               0 0 20px #FFD12680;
+  animation: kwSalePop 2s ease-in-out infinite;
+}
+
+.kw-sale-soon {
+  color: white;
+  font-size: clamp(10px, 1.3vw, 22px);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.kw-sale-shop {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  translate: 0 -50%;
+  background: #FFD126;
+  color: #002E35;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-size: clamp(12px, 1.5vw, 24px);
+  font-weight: 900;
+  white-space: nowrap;
+  z-index: 3;
+  animation: kwSaleButton 1.6s infinite;
+}
+
+@keyframes kwSalePop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@keyframes kwSaleButton {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 5px #FFD126;
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 22px #FFD126;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .kuwayt-bottom-banner .kw-bottom-sale {
+    aspect-ratio: 4 / 1;
+  }
+
+  .kw-sale-overlay {
+    left: 45%;
+    width: 48%;
+  }
+
+  .kw-sale-shop {
+    font-size: 10px;
+    padding: 7px 9px;
+    right: 2%;
+  }
+
+  .kw-bottom-sale > img {
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-sale-pop,
+  .kw-sale-shop {
+    animation: none;
+  }
+}
