@@ -98,10 +98,12 @@
         "announcement_Wpjd8B"
       ],
       "custom_css": [
-        ".announcement-bar {background-image: linear-gradient( 110deg, #ffffff40, transparent 50%, #0000000a ); box-shadow: inset 0 -1px 0 #002e3526;}",
-        ".announcement-bar__text {letter-spacing: 0.4px; line-height: 1.4; font-weight: 700;}",
-        ".slideshow-control {border-radius: 50%; transition: background 0.25s ease;}",
-        ".slideshow-control:hover {background: #002e3515;}"
+        ".announcement-bar{background-image:linear-gradient(110deg,#ffffff40,transparent,#0000000a)}",
+        ".announcement-bar__slider{width:100%;margin:auto;justify-content:center}",
+        ".announcement-bar__slides{margin:auto!important;text-align:center;width:calc(100% - 100px)}",
+        ".announcement-bar__text{font-weight:700;letter-spacing:.4px;text-align:center}",
+        ".slideshow-control--next{transform:translateX(-36px)!important}",
+        ".slideshow-control--previous{transform:translateX(36px)!important}"
       ],
       "name": "t:names.announcement_bar",
       "settings": {
