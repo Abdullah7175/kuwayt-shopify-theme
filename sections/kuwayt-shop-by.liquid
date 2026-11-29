@@ -1,3 +1,12 @@
+{% style %}
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .kuwayt-shop-by__row {
+      display: grid;
+      grid-template-columns: repeat({{ section.settings.categories_per_row }}, minmax(0, 1fr)) !important;
+    }
+  }
+{% endstyle %}
+
 {%- liquid
   assign visible_tiles = 0
   for block in section.blocks
@@ -94,6 +103,15 @@
       "id": "heading",
       "label": "Heading",
       "default": "Shop by department"
+    },
+    {
+      "type": "range",
+      "id": "categories_per_row",
+      "label": "Desktop categories per row",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 8
     }
   ],
   "blocks": [
