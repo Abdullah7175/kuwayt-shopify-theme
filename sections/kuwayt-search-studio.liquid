@@ -233,6 +233,80 @@
 }
 
 /* END KUWAYT SEARCH PREMIUM FINISH */
+/* KUWAYT SEARCH ELITE COMPACT ROW */
+
+@media screen and (min-width: 990px) {
+
+  #MainContent:has(.kw-search-studio-marker)
+  > .shopify-section[id$="__search"]
+  :is(.section-content-wrapper, .layout-panel-flex)
+  :not(input) {
+    scroll-margin-top: 12px;
+  }
+
+  #MainContent:has(.kw-search-studio-marker)
+  > .shopify-section[id$="__search"]
+  :is(.section-content-wrapper, .layout-panel-flex)
+  :is(h1, h2, .h1, .h2) {
+    margin: 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  #MainContent:has(.kw-search-studio-marker)
+  > .shopify-section[id$="__search"]
+  :is(.section-content-wrapper, .layout-panel-flex)
+  :is(.text-block) {
+    padding-block: 0 !important;
+  }
+
+  #MainContent:has(.kw-search-studio-marker)
+  > .shopify-section[id$="__search"]
+  :is(.section-content-wrapper, .layout-panel-flex):has(input[name="q"]):has(> :is(h1,h2,.h1,.h2,.text-block)) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 24px !important;
+    padding-block: 8px !important;
+  }
+
+  #MainContent:has(.kw-search-studio-marker)
+  > .shopify-section[id$="__search"]
+  :is(.section-content-wrapper, .layout-panel-flex)
+  > :has(input[name="q"]) {
+    flex: 1 1 450px !important;
+    min-width: 0 !important;
+    background: transparent !important;
+  }
+
+  #MainContent:has(.kw-search-studio-marker)
+  > .shopify-section[id$="__search"]
+  :is(form, predictive-search-component, .search-input)
+  :not(input):has(> input[name="q"]) {
+    background: transparent !important;
+    border-radius: 50px !important;
+  }
+
+  #MainContent:has(.kw-search-studio-marker)
+  > .shopify-section[id$="__search"]
+  input[name="q"] {
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 50px !important;
+    border: 1px solid var(--kws-brand) !important;
+    background: var(--kws-card) !important;
+  }
+
+  #MainContent:has(.kw-search-studio-marker)
+  .collection-wrapper
+  > .facets-controls-wrapper:not(.facets-mobile-wrapper) {
+    padding: 4px 14px !important;
+    min-height: 44px !important;
+  }
+
+}
+
+/* END KUWAYT SEARCH ELITE COMPACT ROW */
   </style>
   <span class="kw-search-studio-marker" hidden aria-hidden="true"></span>
 {% endif %}
