@@ -271,10 +271,56 @@
         "padding-block-start": 0,
         "padding-block-end": 32
       }
+    },
+    "kuwayt_collection_studio_YRnRtb": {
+      "type": "kuwayt-collection-studio",
+      "name": "KUWAYT Collection Studio",
+      "settings": {
+        "enable_design": true,
+        "accent": "#008C95",
+        "gold": "#FFD126",
+        "ink": "#002E35",
+        "price": "#007D85",
+        "surface": "#F6F8F8",
+        "card": "#FFFFFF",
+        "border": "#DCE8E9",
+        "heading_size": 28,
+        "title_size": 14,
+        "price_size": 19,
+        "filter_size": 14,
+        "gold_heading": true,
+        "gap": 12,
+        "radius": 12,
+        "image_radius": 10,
+        "card_padding": 8,
+        "min_card": 190,
+        "custom_grid": true,
+        "shadow": true,
+        "hover": true,
+        "filter_style": true,
+        "filter_padding": 12,
+        "filter_radius": 14,
+        "badge_style": true,
+        "badge_bg": "#007D85",
+        "badge_text": "#FFFFFF",
+        "badge_radius": 8,
+        "show_categories": true,
+        "category_menu": "",
+        "category_heading": "Categories",
+        "category_size": 14,
+        "category_spacing": 6,
+        "category_arrows": true,
+        "compact_toolbar": true,
+        "desktop_width": 1240,
+        "sidebar_width": 220,
+        "sidebar_gap": 20,
+        "center_layout": true
+      }
     }
   },
   "order": [
     "section",
-    "main"
+    "main",
+    "kuwayt_collection_studio_YRnRtb"
   ]
 }
