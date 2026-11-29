@@ -24,6 +24,18 @@
             "alt": ""
           }
         },
+        "slide_mWVr8U": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "",
+            "heading": "One store. Every department.",
+            "text": "Shop tech, accessories, beauty and clothing from one catalog.",
+            "button_label": "Shop now",
+            "button_link": "",
+            "alt": ""
+          }
+        },
         "slide_two": {
           "type": "slide",
           "settings": {
@@ -49,12 +61,41 @@
             "mobile_image": "shopify://shop_images/KUWAYT_New_Year_Sale_Celebration.png",
             "alt": ""
           }
+        },
+        "slide_Yf7h4J": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "",
+            "heading": "",
+            "text": "",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections/all",
+            "image": "shopify://shop_images/KUWAYT_Fashion_Collection_Showcase.png",
+            "mobile_image": "shopify://shop_images/KUWAYT_Fashion_Collection_Showcase.png",
+            "alt": ""
+          }
+        },
+        "slide_KDW8e4": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "",
+            "heading": "",
+            "text": "",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections/all",
+            "image": "shopify://shop_images/KUWAYT_App_Launching_Soon.png",
+            "mobile_image": "shopify://shop_images/KUWAYT_App_Launching_Soon.png",
+            "alt": ""
+          }
         }
       },
       "block_order": [
         "slide_one",
+        "slide_mWVr8U",
         "slide_two",
-        "slide_HFz6Wh"
+        "slide_HFz6Wh",
+        "slide_Yf7h4J",
+        "slide_KDW8e4"
       ],
       "custom_css": [],
       "settings": {
