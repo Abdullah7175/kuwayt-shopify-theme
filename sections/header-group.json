@@ -97,7 +97,14 @@
         "announcement_jhUBXg",
         "announcement_Wpjd8B"
       ],
-      "custom_css": [],
+      "custom_css": [
+        ".announcement-bar{background-image:linear-gradient(110deg,#fff4,transparent,#0001)}",
+        ".announcement-bar__slider{grid-column:1/-1!important;width:100%!important;max-width:none!important}",
+        ".announcement-bar__slides{width:100%!important;max-width:none!important;padding-inline:80px}",
+        ".announcement-bar__slide{justify-content:center!important}",
+        ".announcement-bar__text{width:100%!important;text-align:center!important;font-weight:700}",
+        ".slideshow-control--next{transform:translateX(-36px)!important}"
+      ],
       "name": "t:names.announcement_bar",
       "settings": {
         "speed": 5,
