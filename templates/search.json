@@ -74,14 +74,14 @@
         "gap": 20,
         "columns": 4,
         "card_gap": 14,
-        "heading": 30,
+        "heading": 26,
         "title": 14,
         "price": 19,
         "radius": 14,
         "image_radius": 10,
         "padding": 8,
         "search_width": 600,
-        "space": 16,
+        "space": 8,
         "accent": true,
         "shadow": true,
         "hover": true,
@@ -218,8 +218,8 @@
         "padding-inline-start": 0,
         "padding-inline-end": 0,
         "background_color": "",
-        "padding-block-start": 40,
-        "padding-block-end": 40
+        "padding-block-start": 12,
+        "padding-block-end": 0
       }
     }
   },
