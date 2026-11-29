@@ -175,6 +175,41 @@
   body:has(dialog[open],details.menu-drawer-container[open],.menu-drawer-container.menu-open) :is(.kwm-nav,.kwm-whatsapp) {visibility:hidden;pointer-events:none}
   body:has(#header-component input:focus) :is(.kwm-nav,.kwm-whatsapp) {visibility:hidden;pointer-events:none}
 }
+/* KUWAYT Desktop WhatsApp */
+@media screen and (min-width:750px) {
+  .kwm-studio:has(.kwm-whatsapp) {
+    display:contents;
+  }
+  .kwm-studio .kwm-nav {
+    display:none!important;
+  }
+  .kwm-whatsapp {
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:58px;
+    height:58px;
+    display:grid;
+    place-items:center;
+    background:#128C4A;
+    color:#fff!important;
+    border-radius:50%;
+    z-index:20;
+    box-shadow:0 6px 24px #002e3530;
+    transition:transform .25s ease;
+  }
+  .kwm-whatsapp svg {
+    width:30px;
+    height:30px;
+  }
+  .kwm-whatsapp:hover {
+    transform:translateY(-4px);
+  }
+  body:has(dialog[open]) .kwm-whatsapp {
+    visibility:hidden;
+    pointer-events:none;
+  }
+}
 </style>
 <script>
   if (!customElements.get('kw-mobile-studio')) {
