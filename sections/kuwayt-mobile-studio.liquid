@@ -1,0 +1,673 @@
+{% comment %} KUWAYT Mobile Studio V1 — add once to global Footer group. Mobile-only CSS; no product/cart/checkout replacement. {% endcomment %}
+{% assign s = section.settings %}
+{% if s.enabled %}
+<kw-mobile-studio id="kw-mobile-{{ section.id }}" class="kwm-studio" data-nav="{{ s.navigation }}">
+  {% if s.navigation %}
+  <nav class="kwm-nav" aria-label="Mobile shopping navigation">
+    {% for block in section.blocks %}
+      {% liquid
+        assign target = block.settings.link
+        assign action = block.settings.action
+        assign active = false
+        if target == blank
+          case action
+            when 'home'
+              assign target = routes.root_url
+              if request.page_type == 'index'
+                assign active = true
+              endif
+            when 'categories'
+              assign target = routes.collections_url
+              if request.page_type == 'collection' or request.page_type == 'list-collections'
+                assign active = true
+              endif
+            when 'search'
+              assign target = routes.search_url
+              if request.page_type == 'search'
+                assign active = true
+              endif
+            when 'cart'
+              assign target = routes.cart_url
+              if request.page_type == 'cart'
+                assign active = true
+              endif
+            when 'account'
+              assign target = routes.account_url
+            else
+              assign target = routes.all_products_collection_url
+          endcase
+        elsif target == request.path
+          assign active = true
+        endif
+      %}
+      <a href="{{ target | escape }}" class="kwm-tab{% if active %} is-active{% endif %}" {% if active %}aria-current="page"{% endif %} {% if block.settings.link == blank %}data-kw-action="{{ action }}"{% endif %} {{ block.shopify_attributes }}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          {% case block.settings.icon %}
+            {% when 'home' %}<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>
+            {% when 'grid' %}<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            {% when 'search' %}<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>
+            {% when 'cart' %}<path d="M4 8h16l1 13H3zM8 8V6a4 4 0 0 1 8 0v2"/>
+            {% when 'account' %}<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+            {% else %}<path d="M4 12h16m-6-6 6 6-6 6"/>
+          {% endcase %}
+        </svg><span>{{ block.settings.label | escape }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  {% assign phone = s.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' %}
+  {% if s.whatsapp and phone != blank %}
+    <a class="kwm-whatsapp" href="https://wa.me/{{ phone | escape }}?text={{ s.whatsapp_message | url_encode }}" aria-label="Chat with KUWAYT on WhatsApp" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.4L3 20l1.3-4.5a8.5 8.5 0 1 1 16.2-4z"/><path d="M8 8c0 4.4 3.6 8 8 8l1-2.1-3-1.4-1.2 1.1a7 7 0 0 1-3-3l1.1-1.2L9.5 6.5 8 8z"/></svg>
+    </a>
+  {% endif %}
+</kw-mobile-studio>
+<style>
+.kwm-studio {display:none}
+@media screen and (max-width:749px) {
+  body:has(#kw-mobile-{{ section.id }}) {
+    --kwm-brand:{{ s.brand }}; --kwm-dark:{{ s.dark }}; --kwm-gold:{{ s.gold }};
+    --kwm-bg:{{ s.bg }}; --kwm-card:{{ s.card }}; --kwm-border:#dce8e9;
+    --kwm-radius:{{ s.radius }}px; --kwm-gap:{{ s.gap }}px;
+    --kwm-nav-space:0px; --kwm-sticky-space:0px;
+  }
+  body:has(#kw-mobile-{{ section.id }} .kwm-tab) {--kwm-nav-space:calc({{ s.nav_height }}px + env(safe-area-inset-bottom,0px));padding-bottom:var(--kwm-nav-space)}
+  .kwm-studio {display:contents}
+  {% if s.header %}
+  #header-component .header__columns:has(.kuwayt-header-search) {row-gap:6px!important;padding-block-end:8px!important;min-width:0}
+  #header-component :is(.header-logo img,.header-logo__image) {max-width:{{ s.logo_width }}px!important;height:auto;object-fit:contain}
+  #header-component .kuwayt-header-search {width:100%;min-width:0}
+  #header-component .kuwayt-header-search__bar {border-radius:999px!important;background:#fff;border-color:var(--kwm-brand)!important}
+  #header-component .kuwayt-header-search input {font-size:16px!important;min-height:{{ s.search_height }}px!important;min-width:0}
+  #header-component .kuwayt-header-search button {min-width:44px}
+  .announcement-bar .announcement-bar__text {font-size:{{ s.announcement_size }}px!important;line-height:1.3!important;overflow-wrap:anywhere;text-align:center}
+  .announcement-bar .announcement-bar__slides {padding-inline:40px!important;box-sizing:border-box}
+  {% endif %}
+  {% if s.home %}
+  #MainContent :is(.kuwayt-home-banner,.kuwayt-categories,.kuwayt-department,.kuwayt-shop-by) {width:calc(100% - 2 * var(--kwm-gap));max-width:100%;box-sizing:border-box}
+  #MainContent :is(.kuwayt-banner-grid,.kuwayt-side-banners) {gap:var(--kwm-gap)}
+  #MainContent :is(.kuwayt-banner-grid .kuwayt-hero,.kuwayt-bottom-banner a,.kuwayt-side-banners a) {border-radius:var(--kwm-radius)}
+  #MainContent .kuwayt-bottom-banner img {width:100%;height:auto;display:block}
+  #MainContent .kuwayt-categories__grid {grid-template-columns:repeat({{ s.category_columns }},minmax(0,1fr))!important;gap:var(--kwm-gap)!important}
+  #MainContent .kuwayt-categories .kuwayt-category {min-width:0;padding:8px!important;border-radius:var(--kwm-radius)!important;border:1px solid var(--kwm-border);background:var(--kwm-card)}
+  #MainContent .kuwayt-category__media {aspect-ratio:1;max-height:none}
+  #MainContent .kuwayt-category__image {object-fit:contain}
+  #MainContent .kuwayt-category__label {font-size:{{ s.category_font }}px!important;line-height:1.3;overflow-wrap:anywhere}
+  #MainContent .kuwayt-categories__heading {color:var(--kwm-dark);font-size:22px!important}
+  #MainContent .kuwayt-trust__item {padding:12px 8px!important;border-radius:var(--kwm-radius)!important;min-width:0}
+  {% endif %}
+  {% if s.catalog %}
+  #MainContent :is(.product-grid,.resource-list__grid):not([product-grid-view="zoom-out"]) {--product-grid-columns-mobile:repeat({{ s.product_columns }},minmax(0,1fr));--product-grid-gap:var(--kwm-gap);gap:var(--kwm-gap)}
+  #MainContent .product-grid:not([product-grid-view="zoom-out"]):not(.product-grid--organic) {grid-template-columns:repeat({{ s.product_columns }},minmax(0,1fr))!important}
+  #MainContent .product-grid__item {min-width:0;max-width:100%}
+  #MainContent .product-card {min-width:0}
+  #MainContent .product-card > .product-grid__card {height:100%;box-sizing:border-box;border:1px solid var(--kwm-border)!important;border-radius:var(--kwm-radius)!important;background:var(--kwm-card);padding:{{ s.card_padding }}px!important;box-shadow:0 3px 10px #002e3509}
+  #MainContent .product-card .card-gallery {border-radius:calc(var(--kwm-radius) - 3px)!important;overflow:hidden}
+  #MainContent .product-card .card-gallery img {object-fit:{{ s.image_fit }}!important}
+  #MainContent .product-card :is(product-title,.product-title) :is(a,p,h3),#MainContent .product-card .product-title {font-size:{{ s.card_title }}px!important;line-height:1.35!important;color:var(--kwm-dark)!important;overflow-wrap:anywhere}
+  #MainContent .product-card product-price .price {font-size:{{ s.card_price }}px!important;font-weight:750!important;color:var(--kwm-brand)!important}
+  #MainContent :is(.facets__summary,.facets__filter-button,.facets-mobile-wrapper button) {border-radius:10px;color:var(--kwm-dark);min-height:40px}
+  #MainContent :is(.facets-mobile-wrapper,.facets-controls-wrapper) {max-width:100%;min-width:0}
+  #MainContent :is(.pagination__item,.pagination a) {border-radius:8px;min-height:38px}
+  {% endif %}
+  {% if s.product %}
+  #MainContent .product-information__grid {min-width:0;max-width:100%;gap:var(--kwm-gap)!important}
+  #MainContent .product-information__media media-gallery {border-radius:var(--kwm-radius)!important;padding:6px!important;max-width:100%;box-sizing:border-box}
+  #MainContent .product-information__media .product-media-container {border-radius:var(--kwm-radius)!important}
+  #MainContent .product-information__grid .product-details > .group-block {padding:{{ s.details_padding }}px!important;border-radius:var(--kwm-radius)!important;min-width:0;box-sizing:border-box}
+  #MainContent .product-information__grid .product-details h1 {font-size:{{ s.product_title }}px!important;line-height:1.3!important;color:var(--kwm-dark)!important;overflow-wrap:anywhere}
+  #MainContent .product-information__grid .product-details product-price .price {font-size:{{ s.product_price }}px!important;color:var(--kwm-brand)!important;font-weight:800!important}
+  #MainContent .product-information__grid .product-details :is(.add-to-cart-button,quantity-selector,.shopify-payment-button__button--unbranded) {min-height:{{ s.button_height }}px!important;border-radius:{{ s.button_radius }}px!important}
+  #MainContent .product-details .add-to-cart-button:not(:disabled):not([aria-disabled="true"]) {background:var(--kwm-dark)!important;color:white!important}
+  #MainContent .product-details .shopify-payment-button__button--unbranded:not(:disabled) {background:var(--kwm-gold)!important;color:var(--kwm-dark)!important}
+  #MainContent .product-details shopify-accelerated-checkout {--shopify-accelerated-checkout-button-block-size:{{ s.button_height }}px;--shopify-accelerated-checkout-button-border-radius:{{ s.button_radius }}px}
+  #MainContent .product-details .rte {font-size:{{ s.description_size }}px!important;line-height:1.65;overflow-wrap:anywhere;max-width:100%}
+  #MainContent .product-details .rte :is(img,video,iframe) {max-width:100%;border-radius:8px}
+  {% endif %}
+  {% if s.drawers %}
+  :is(cart-drawer-component,.cart-drawer__dialog) :is(.cart-drawer__header,.theme-drawer__header) {background:var(--kwm-dark)!important;color:var(--kwm-gold)!important;border-bottom:2px solid var(--kwm-gold);padding:12px!important}
+  :is(cart-drawer-component,.cart-drawer__dialog) :is(.cart-drawer__header,.theme-drawer__header) :is(h1,h2,h3,button) {color:inherit!important}
+  :is(cart-drawer-component,.cart-drawer__dialog) .cart-drawer__content {background:var(--kwm-bg)!important}
+  :is(cart-drawer-component,.cart-drawer__dialog) .cart-drawer__items {padding-inline:12px!important}
+  :is(cart-drawer-component,.cart-drawer__dialog) .cart-items__title {color:var(--kwm-dark)!important;font-size:14px!important;line-height:1.4!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  :is(cart-drawer-component,.cart-drawer__dialog) .cart-items__price {color:var(--kwm-brand)!important;font-weight:700}
+  :is(cart-drawer-component,.cart-drawer__dialog) .cart-drawer__summary {background:var(--kwm-card)!important;padding-inline:14px!important;border-top:1px solid var(--kwm-border)}
+  :is(cart-drawer-component,.cart-drawer__dialog) :is(.cart__checkout-button,button[name="checkout"]):not(:disabled):not([aria-disabled="true"]) {background:var(--kwm-gold)!important;color:var(--kwm-dark)!important;border-radius:{{ s.button_radius }}px!important;min-height:48px;font-weight:750}
+  :is(cart-drawer-component,.cart-drawer__dialog) .cart-totals__total-value {font-weight:800;color:var(--kwm-brand)!important}
+  #header-group .menu-drawer {background:var(--kwm-card)!important;color:var(--kwm-dark)!important}
+  #header-group .menu-drawer__menu-item {color:var(--kwm-dark)!important;min-height:44px;padding-block:10px!important;font-size:15px!important;border-bottom:1px solid var(--kwm-border)}
+  #header-group .menu-drawer__menu-item--active {color:var(--kwm-brand)!important;font-weight:700}
+  {% endif %}
+  {% if s.footer %}
+  .shopify-section:has([class*="kw-footer"]),.shopify-section:has([class*="kuwayt-footer"]) {overflow-wrap:anywhere}
+  :is(.kw-footer,.kuwayt-footer) :is(a,p) {line-height:1.6}
+  {% endif %}
+  {% if s.popup %}
+  kuwayt-popup .kw-popup-dialog {max-width:calc(100% - 24px)!important;max-height:85dvh}
+  kuwayt-popup .kw-popup-copy {padding:24px 16px 18px!important}
+  kuwayt-popup .kw-popup-close {min-width:44px;min-height:44px}
+  {% endif %}
+  .kwm-nav {position:fixed;inset:auto 0 0;z-index:var(--layer-sticky,10);display:flex;align-items:stretch;background:{{ s.nav_bg }};border-top:2px solid var(--kwm-gold);box-shadow:0 -4px 20px #002e3517;min-height:var(--kwm-nav-space);padding:0 4px env(safe-area-inset-bottom,0px);box-sizing:border-box}
+  .kwm-nav:empty {display:none}
+  .kwm-tab {flex:1 1 0;min-width:0;min-height:{{ s.nav_height }}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ s.nav_text }}!important;text-decoration:none!important;text-align:center;font-size:{{ s.nav_font }}px;font-weight:650;line-height:1.15;padding:5px 1px;box-sizing:border-box}
+  .kwm-tab svg {width:23px;height:23px;flex-shrink:0}
+  .kwm-tab span {max-width:100%;overflow-wrap:anywhere}
+  .kwm-tab.is-active {color:var(--kwm-brand)!important;background:color-mix(in srgb,var(--kwm-brand) 9%,transparent);box-shadow:inset 0 2px var(--kwm-brand)}
+  .kwm-tab:focus-visible,.kwm-whatsapp:focus-visible {outline:2px solid var(--kwm-brand);outline-offset:-3px}
+  .kwm-whatsapp {position:fixed;right:12px;bottom:calc(var(--kwm-nav-space) + var(--kwm-sticky-space) + 12px);z-index:var(--layer-sticky,10);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#087a48;color:white!important;box-shadow:0 4px 14px #002e3530}
+  .kwm-whatsapp svg {width:27px;height:27px}
+  body:has(.kwm-tab) .sticky-add-to-cart__bar {bottom:var(--kwm-nav-space)!important}
+  {% unless s.sticky %}
+  .sticky-add-to-cart__bar {display:none!important}
+  {% endunless %}
+  body:has(.sticky-add-to-cart__bar[data-stuck="true"]):has(sticky-add-to-cart[data-variant-available="true"]) {--kwm-sticky-space:80px}
+  body:has(dialog[open],details.menu-drawer-container[open],.menu-drawer-container.menu-open) :is(.kwm-nav,.kwm-whatsapp) {visibility:hidden;pointer-events:none}
+  body:has(#header-component input:focus) :is(.kwm-nav,.kwm-whatsapp) {visibility:hidden;pointer-events:none}
+}
+</style>
+<script>
+  if (!customElements.get('kw-mobile-studio')) {
+    customElements.define('kw-mobile-studio', class extends HTMLElement {
+      connectedCallback() {
+        if (this.bound) return;
+        this.bound = true;
+        this.addEventListener('click', this.handleClick);
+      }
+      handleClick(event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest('a[data-kw-action]');
+        if (!link || !matchMedia('(max-width:749px)').matches) return;
+        const visible = el => el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
+        const firstVisible = selector => [...document.querySelectorAll(selector)].find(visible);
+        if (link.dataset.kwAction === 'categories') {
+          const menu = firstVisible('#header-group .menu-drawer-container > summary, #header-component .menu-drawer-container > summary');
+          if (menu) { event.preventDefault(); menu.click(); }
+        } else if (link.dataset.kwAction === 'search') {
+          const input = firstVisible('#header-component .kuwayt-header-search input[name="q"], .kuwayt-header-search input[name="q"]');
+          if (input) { event.preventDefault(); input.scrollIntoView({block:'nearest'}); input.focus(); }
+        } else if (link.dataset.kwAction === 'cart') {
+          const opener = firstVisible('#header-group button[on\\:click*="cart-drawer/open"], #header-component button[on\\:click*="cart-drawer/open"], #header-group cart-drawer-component > button');
+          if (opener && !opener.disabled) { event.preventDefault(); opener.click(); }
+        }
+      }
+    });
+  }
+</script>
+{% endif %}
+{% if request.design_mode %}<div style="padding:10px;text-align:center;border:1px dashed #008c95;color:#002e35;font-size:12px;background:#f4f8f8">KUWAYT Mobile Studio — changes apply below 750px. Preview in mobile mode. This notice is editor-only.</div>{% endif %}
+{% schema %}
+{
+  "name": "KUWAYT Mobile Studio",
+  "tag": "section",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable mobile studio",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "header",
+      "label": "Style header and announcement",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "home",
+      "label": "Style homepage and categories",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "catalog",
+      "label": "Style collection and search cards",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "product",
+      "label": "Style product details",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "drawers",
+      "label": "Style cart and category drawers",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "footer",
+      "label": "Footer text polish",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "popup",
+      "label": "Polish promotional popup",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Keep native sticky add to cart",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "navigation",
+      "label": "Show bottom navigation",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "whatsapp",
+      "label": "Show floating WhatsApp",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp number",
+      "info": "Country code and digits only, e.g. 923001234567. Use your real business number."
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_message",
+      "label": "WhatsApp message",
+      "default": "Hi KUWAYT, I need help with my order."
+    },
+    {
+      "type": "color",
+      "id": "brand",
+      "label": "Teal accent",
+      "default": "#008C95"
+    },
+    {
+      "type": "color",
+      "id": "dark",
+      "label": "Dark teal",
+      "default": "#002E35"
+    },
+    {
+      "type": "color",
+      "id": "gold",
+      "label": "Gold",
+      "default": "#FFD126"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Drawer background",
+      "default": "#F4F8F8"
+    },
+    {
+      "type": "color",
+      "id": "card",
+      "label": "Card background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Card radius",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Mobile spacing",
+      "min": 6,
+      "max": 18,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Header logo maximum width",
+      "min": 85,
+      "max": 180,
+      "step": 5,
+      "default": 130,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "search_height",
+      "label": "Search input height",
+      "min": 40,
+      "max": 54,
+      "step": 1,
+      "default": 44,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "announcement_size",
+      "label": "Announcement font size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "category_columns",
+      "label": "Categories per row",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "category_font",
+      "label": "Category label size",
+      "min": 10,
+      "max": 15,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "product_columns",
+      "label": "Catalog products per row",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 product"
+        },
+        {
+          "value": "2",
+          "label": "2 products"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "label": "Product card padding",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 7,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Product image fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Show entire image"
+        },
+        {
+          "value": "cover",
+          "label": "Fill image frame"
+        }
+      ],
+      "default": "contain"
+    },
+    {
+      "type": "range",
+      "id": "card_title",
+      "label": "Card title size",
+      "min": 11,
+      "max": 17,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_price",
+      "label": "Card price size",
+      "min": 13,
+      "max": 22,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "details_padding",
+      "label": "Product details padding",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "product_title",
+      "label": "Product heading size",
+      "min": 18,
+      "max": 30,
+      "step": 1,
+      "default": 22,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "product_price",
+      "label": "Product price size",
+      "min": 20,
+      "max": 36,
+      "step": 1,
+      "default": 26,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description font size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_height",
+      "label": "Product button height",
+      "min": 44,
+      "max": 60,
+      "step": 1,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button corner radius",
+      "min": 8,
+      "max": 30,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "nav_bg",
+      "label": "Navigation background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "nav_text",
+      "label": "Navigation text",
+      "default": "#002E35"
+    },
+    {
+      "type": "range",
+      "id": "nav_height",
+      "label": "Navigation height",
+      "min": 54,
+      "max": 74,
+      "step": 2,
+      "default": 62,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "nav_font",
+      "label": "Navigation label size",
+      "min": 10,
+      "max": 14,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Navigation item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shop"
+        },
+        {
+          "type": "select",
+          "id": "action",
+          "label": "Default destination",
+          "options": [
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "categories",
+              "label": "Categories"
+            },
+            {
+              "value": "search",
+              "label": "Search"
+            },
+            {
+              "value": "cart",
+              "label": "Cart"
+            },
+            {
+              "value": "account",
+              "label": "Account"
+            },
+            {
+              "value": "custom",
+              "label": "All products / custom link"
+            }
+          ],
+          "default": "home"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "grid",
+              "label": "Categories"
+            },
+            {
+              "value": "search",
+              "label": "Search"
+            },
+            {
+              "value": "cart",
+              "label": "Cart"
+            },
+            {
+              "value": "account",
+              "label": "Account"
+            },
+            {
+              "value": "arrow",
+              "label": "Arrow"
+            }
+          ],
+          "default": "home"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Optional custom link",
+          "info": "Overrides the default destination."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KUWAYT Mobile Studio",
+      "blocks": [
+        {
+          "type": "tab",
+          "settings": {
+            "label": "Home",
+            "action": "home",
+            "icon": "home"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "label": "Categories",
+            "action": "categories",
+            "icon": "grid"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "label": "Search",
+            "action": "search",
+            "icon": "search"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "label": "Cart",
+            "action": "cart",
+            "icon": "cart"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "label": "Account",
+            "action": "account",
+            "icon": "account"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
