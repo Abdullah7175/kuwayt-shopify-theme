@@ -97,14 +97,7 @@
         "announcement_jhUBXg",
         "announcement_Wpjd8B"
       ],
-      "custom_css": [
-        ".announcement-bar {background-image: linear-gradient(110deg, #ffffff40, transparent, #0000000a);}",
-        ".announcement-bar__slider {width: 100%; margin: auto; justify-content: center;}",
-        ".announcement-bar__slides {margin: auto !important; text-align: center; width: calc(100% - 100px);}",
-        ".announcement-bar__text {font-weight: 700; letter-spacing: 0.4px; text-align: center;}",
-        ".slideshow-control--next {transform: translateX(-36px) !important;}",
-        ".slideshow-control--previous {transform: translateX(36px) !important;}"
-      ],
+      "custom_css": [],
       "name": "t:names.announcement_bar",
       "settings": {
         "speed": 5,
@@ -112,8 +105,8 @@
         "background_color": "#FFD126",
         "divider_width": 0,
         "divider_color": "",
-        "padding-block-start": 2,
-        "padding-block-end": 2
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "header_section": {
