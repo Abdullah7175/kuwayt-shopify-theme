@@ -40,7 +40,7 @@
           "static": true,
           "settings": {
             "width": "custom",
-            "custom_width": 50,
+            "custom_width": 100,
             "input_style": "default",
             "input_background_color": "{{ settings.color_palette.background }}",
             "input_text_color": "{{ settings.color_palette.foreground }}",
