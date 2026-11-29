@@ -303,7 +303,8 @@
       "custom_css": [],
       "name": "Categories",
       "settings": {
-        "heading": "Categories"
+        "heading": "Categories",
+        "categories_per_row": 6
       }
     },
     "product_list_UUxXMX": {
@@ -526,7 +527,8 @@
       ],
       "disabled": true,
       "settings": {
-        "heading": "Just For You"
+        "heading": "Just For You",
+        "categories_per_row": 8
       }
     },
     "shop_by_need": {
@@ -559,7 +561,8 @@
       ],
       "disabled": true,
       "settings": {
-        "heading": "Shop by need"
+        "heading": "Shop by need",
+        "categories_per_row": 8
       }
     },
     "kuwayt_featured_departments": {
