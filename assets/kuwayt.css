@@ -3212,3 +3212,33 @@ shopify-account {
 }
 
 /* END KUWAYT PREMIUM ACCOUNT DESIGN */
+/* KUWAYT Animated Sale Banner */
+
+.kuwayt-bottom-banner {
+  overflow: visible !important;
+}
+
+.kuwayt-bottom-banner .kuwayt-banner-btn {
+  background: #FFD126 !important;
+  color: #002E35 !important;
+  font-weight: 800;
+  border-radius: 50px;
+  animation: kwShopPulse 1.6s infinite ease-in-out;
+}
+
+@keyframes kwShopPulse {
+  0%, 100% {
+    scale: 1;
+    box-shadow: 0 0 5px #FFD126;
+  }
+  50% {
+    scale: 1.10;
+    box-shadow: 0 0 22px #FFD126;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kuwayt-bottom-banner .kuwayt-banner-btn {
+    animation: none;
+  }
+}
