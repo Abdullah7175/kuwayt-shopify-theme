@@ -3412,3 +3412,13 @@ shopify-account {
   }
 
 }
+@media screen and (max-width: 749px) {
+  .kuwayt-hero__arrow {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    padding: 0 !important;
+    font-size: 18px !important;
+  }
+}
