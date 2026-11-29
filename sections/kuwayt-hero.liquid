@@ -92,17 +92,31 @@
 
 </div>
 </div>
-
 <div class="kuwayt-bottom-banner">
   {% if section.settings.bottom_banner != blank %}
-<a href="{{ section.settings.bottom_banner_link | default: routes.all_products_collection_url }}">
-        {{ section.settings.bottom_banner | image_url: width: 1800 | image_tag }}
-    <span class="kuwayt-banner-btn">Shop Now</span>
-</a>
+    <a class="kw-bottom-sale"
+       href="{{ section.settings.bottom_banner_link | default: routes.all_products_collection_url }}">
+
+      {{ section.settings.bottom_banner
+        | image_url: width: 2000
+        | image_tag }}
+
+      <div class="kw-sale-overlay">
+        <span class="kw-sale-year">NEW YEAR 2027</span>
+        <span class="kw-sale-pop">SALE</span>
+        <span class="kw-sale-soon">COMING SOON</span>
+      </div>
+
+      <span class="kw-sale-shop">
+        SHOP NOW ❯
+      </span>
+
+    </a>
   {% endif %}
 </div>
 
 </div>
+
 {% javascript %}
   if (!customElements.get('kuwayt-hero')) {
     class KuwaytHero extends HTMLElement {
