@@ -307,7 +307,7 @@
               "type": "text",
               "name": "Shipping and returns",
               "settings": {
-                "text": "<p>Shipping and returns follow the policies published for this store. Those policies appear in the footer after they are added in Shopify admin.</p>",
+                "text": "<p>Shop with confidence at KUWAYT. Delivery options are available at checkout. Returns are subject to our store's return policy.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -375,11 +375,11 @@
         "desktop_media_position": "left",
         "equal_columns": false,
         "limit_details_width": false,
-        "gap": 48,
+        "gap": 24,
         "enable_sticky_add_to_cart": true,
         "background_color": "",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 16,
+        "padding-block-end": 16
       }
     },
     "kuwayt_product_studio_npQRB7": {
@@ -387,6 +387,9 @@
       "name": "KUWAYT Product Studio",
       "settings": {
         "enable_design": true,
+        "marketplace_width": 1240,
+        "show_policy_links": true,
+        "support_link": "",
         "brand_color": "#008c95",
         "gold_color": "#ffd126",
         "title_color": "#002e35",
@@ -413,6 +416,7 @@
         "style_description": true,
         "style_recommendations": true,
         "show_trust": true,
+        "show_trust_heading": false,
         "trust_heading": "Shop with confidence",
         "trust_one": "Delivery",
         "trust_one_text": "Options at checkout",
