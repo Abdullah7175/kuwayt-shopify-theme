@@ -2116,4 +2116,22 @@
       }
     ]
   }
+  ,
+{
+  "name": "KUWAYT Load More Studio",
+  "settings": [
+    {
+      "type": "number",
+      "id": "kw_desktop_products",
+      "label": "Desktop initial products",
+      "default": 36
+    },
+    {
+      "type": "number",
+      "id": "kw_mobile_products",
+      "label": "Mobile initial products",
+      "default": 24
+    }
+  ]
+}
 ]
