@@ -1,4 +1,4 @@
-{% comment %} KUWAYT Mobile Studio V1 — add once to global Footer group. Mobile-only CSS; no product/cart/checkout replacement. {% endcomment %}
+{% comment %} KUWAYT Mobile Studio V2 — add once to global Footer group. Mobile-only CSS; no product/cart/checkout replacement. {% endcomment %}
 {% assign s = section.settings %}
 {% if s.enabled %}
 <kw-mobile-studio id="kw-mobile-{{ section.id }}" class="kwm-studio" data-nav="{{ s.navigation }}">
@@ -40,7 +40,7 @@
           assign active = true
         endif
       %}
-      <a href="{{ target | escape }}" class="kwm-tab{% if active %} is-active{% endif %}" {% if active %}aria-current="page"{% endif %} {% if block.settings.link == blank %}data-kw-action="{{ action }}"{% endif %} {{ block.shopify_attributes }}>
+      <a href="{{ target | escape }}" class="kwm-tab{% if active %} is-active{% endif %}" {% if active %}aria-current="page"{% endif %} {% if block.settings.link == blank %}data-kw-action="{{ action }}"{% if block.settings.hide_header_icon %} data-kw-hide="true"{% endif %}{% if block.settings.expand_categories %} data-kw-expand="true"{% endif %}{% endif %} {{ block.shopify_attributes }}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           {% case block.settings.icon %}
             {% when 'home' %}<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>
@@ -76,6 +76,12 @@
   {% if s.header %}
   #header-component .header__columns:has(.kuwayt-header-search) {row-gap:6px!important;padding-block-end:8px!important;min-width:0}
   #header-component :is(.header-logo img,.header-logo__image) {max-width:{{ s.logo_width }}px!important;height:auto;object-fit:contain}
+  /* Hide duplicate triggers only if the corresponding standard bottom tab exists. */
+  body:has(.kwm-tab[data-kw-action="categories"][data-kw-hide]) #header-component .menu-drawer-container > summary {visibility:hidden!important;pointer-events:none!important}
+  body:has(.kwm-tab[data-kw-action="account"][data-kw-hide]) #header-component :is(header-actions shopify-account,header-actions .account-button) {display:none!important}
+  body:has(.kwm-tab[data-kw-action="cart"][data-kw-hide]) #header-component :is(button[aria-controls="cart-drawer"],button[data-testid="cart-drawer-trigger"],button[on\:click*="cart-drawer/open"],button[on\:click*="cart-drawer/toggle"],cart-drawer-component > button,a.action__cart) {visibility:hidden!important;pointer-events:none!important}
+  #header-component .header__columns:has(.kuwayt-header-search):has(.header-logo) {grid-template-columns:44px 44px minmax(0,1fr) 44px 44px!important;column-gap:0!important}
+  #header-component .header__columns:has(.kuwayt-header-search) .header-logo {grid-area:center;justify-self:center;max-width:100%;min-width:0}
   #header-component .kuwayt-header-search {width:100%;min-width:0}
   #header-component .kuwayt-header-search__bar {border-radius:999px!important;background:#fff;border-color:var(--kwm-brand)!important}
   #header-component .kuwayt-header-search input {font-size:16px!important;min-height:{{ s.search_height }}px!important;min-width:0}
@@ -137,6 +143,11 @@
   #header-group .menu-drawer {background:var(--kwm-card)!important;color:var(--kwm-dark)!important}
   #header-group .menu-drawer__menu-item {color:var(--kwm-dark)!important;min-height:44px;padding-block:10px!important;font-size:15px!important;border-bottom:1px solid var(--kwm-border)}
   #header-group .menu-drawer__menu-item--active {color:var(--kwm-brand)!important;font-weight:700}
+  #header-group .menu-drawer__close-button {background:var(--kwm-dark)!important;color:var(--kwm-gold)!important;border-radius:50%;min-width:44px;min-height:44px}
+  #header-group .menu-drawer__menu-item--mainlist {font-weight:700!important}
+  #header-group .menu-drawer__menu-item--child {padding-inline:10px!important}
+  #header-group .menu-drawer__menu-item:hover {background:var(--kwm-bg)}
+
   {% endif %}
   {% if s.footer %}
   .shopify-section:has([class*="kw-footer"]),.shopify-section:has([class*="kuwayt-footer"]) {overflow-wrap:anywhere}
@@ -177,24 +188,52 @@
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const link = event.target.closest('a[data-kw-action]');
         if (!link || !matchMedia('(max-width:749px)').matches) return;
-        const visible = el => el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
+        const laidOut = el => !!(el && el.getClientRects().length);
+        const visible = el => laidOut(el) && getComputedStyle(el).visibility !== 'hidden';
         const firstVisible = selector => [...document.querySelectorAll(selector)].find(visible);
+        const firstTrigger = selector => [...document.querySelectorAll(selector)].find(laidOut);
         if (link.dataset.kwAction === 'categories') {
-          const menu = firstVisible('#header-group .menu-drawer-container > summary, #header-component .menu-drawer-container > summary');
-          if (menu) { event.preventDefault(); menu.click(); }
+          const menu = firstTrigger('#header-component .menu-drawer-container > summary, #header-group .menu-drawer-container > summary');
+          if (!menu) return; // Use the normal collections URL if the native drawer is absent.
+          const root = menu.closest('details');
+          if (!root) return;
+          event.preventDefault();
+          if (!root.open) menu.click();
+          // Expand only the Categories group, not every nested submenu.
+          if (link.dataset.kwExpand === 'true') {
+            let tries = 0;
+            const expand = () => {
+              if (!root.open) { if (++tries < 15) setTimeout(expand, 60); return; }
+              const category = [...root.querySelectorAll('.menu-drawer__navigation details > summary')].find(el => {
+                const label = el.querySelector('.menu-drawer__menu-item-text');
+                return (label || el).textContent.trim().toLowerCase() === 'categories';
+              });
+              if (category && !category.parentElement.open) category.click();
+            };
+            setTimeout(expand, 350);
+          }
+          // Restore keyboard focus to the visible bottom tab after native close.
+          const observer = new MutationObserver(() => {
+            if (!root.open) { observer.disconnect(); requestAnimationFrame(() => link.focus({preventScroll:true})); }
+          });
+          observer.observe(root, {attributes:true,attributeFilter:['open']});
+          setTimeout(() => { if (!root.open) observer.disconnect(); }, 1500);
         } else if (link.dataset.kwAction === 'search') {
           const input = firstVisible('#header-component .kuwayt-header-search input[name="q"], .kuwayt-header-search input[name="q"]');
           if (input) { event.preventDefault(); input.scrollIntoView({block:'nearest'}); input.focus(); }
         } else if (link.dataset.kwAction === 'cart') {
-          const opener = firstVisible('#header-group button[on\\:click*="cart-drawer/open"], #header-component button[on\\:click*="cart-drawer/open"], #header-group cart-drawer-component > button');
-          if (opener && !opener.disabled) { event.preventDefault(); opener.click(); }
+          const opener = firstTrigger('#header-component button[aria-controls="cart-drawer"], #header-component button[data-testid="cart-drawer-trigger"], #header-group button[on\\:click*="cart-drawer/open"], #header-group button[on\\:click*="cart-drawer/toggle"], #header-group cart-drawer-component > button');
+          if (opener && !opener.disabled && opener.getAttribute('aria-disabled') !== 'true') {
+            event.preventDefault(); opener.click();
+          }
+          // Otherwise the existing cart-page link remains functional.
         }
       }
     });
   }
 </script>
 {% endif %}
-{% if request.design_mode %}<div style="padding:10px;text-align:center;border:1px dashed #008c95;color:#002e35;font-size:12px;background:#f4f8f8">KUWAYT Mobile Studio — changes apply below 750px. Preview in mobile mode. This notice is editor-only.</div>{% endif %}
+{% if request.design_mode %}<div style="padding:10px;text-align:center;border:1px dashed #008c95;color:#002e35;font-size:12px;background:#f4f8f8">KUWAYT Mobile Studio V2 — mobile only. Open each bottom navigation block to control its matching header icon. This notice is editor-only.</div>{% endif %}
 {% schema %}
 {
   "name": "KUWAYT Mobile Studio",
@@ -618,6 +657,20 @@
           "id": "link",
           "label": "Optional custom link",
           "info": "Overrides the default destination."
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_header_icon",
+          "label": "Hide matching top header icon",
+          "default": true,
+          "info": "Categories, Cart or Account only. Applies when mobile header styling and the default destination are enabled."
+        },
+        {
+          "type": "checkbox",
+          "id": "expand_categories",
+          "label": "Auto-expand Categories in drawer",
+          "default": true,
+          "info": "Categories tab only. Opens the existing Categories group if present."
         }
       ]
     }
