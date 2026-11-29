@@ -456,6 +456,35 @@
 
   {% endif %}
 }
+/* KUWAYT ROYAL GALLERY ARROWS FIX */
+
+@media screen and (min-width: 990px) {
+
+  #MainContent .product-information__media
+  :is(slideshow-arrows, .slideshow-arrows) {
+    mix-blend-mode: normal !important;
+  }
+
+  #MainContent .product-information__media
+  :is(slideshow-arrows, .slideshow-arrows)
+  .slideshow-control {
+    mix-blend-mode: normal !important;
+    background: var(--kw-text) !important;
+    color: var(--kw-gold) !important;
+    border: 1px solid var(--kw-gold) !important;
+    border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    box-shadow: 0 4px 14px rgba(0,46,53,.15);
+  }
+
+  #MainContent .product-information__media
+  slideshow-arrows svg {
+    mix-blend-mode: normal !important;
+    color: var(--kw-gold) !important;
+  }
+}
 
 /* END KUWAYT ROYAL PREMIUM FINISH */
 </style>
