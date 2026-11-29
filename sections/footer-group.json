@@ -11,6 +11,32 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "kuwayt_cart_studio_8kGR8d": {
+      "type": "kuwayt-cart-studio",
+      "name": "KUWAYT Cart Studio",
+      "settings": {
+        "enabled": true,
+        "brand": "#008C95",
+        "dark": "#002E35",
+        "gold": "#FFD126",
+        "bg": "#F4F8F8",
+        "card": "#FFFFFF",
+        "text": "#002E35",
+        "border": "#DCE8E9",
+        "width": 480,
+        "title_size": 24,
+        "product_size": 15,
+        "price_size": 22,
+        "radius": 16,
+        "button_radius": 14,
+        "padding": 20,
+        "button_height": 50,
+        "dark_header": true,
+        "gold_checkout": true,
+        "shadow": true,
+        "hover": true
+      }
+    },
     "kuwayt_footer_wmwnN7": {
       "type": "kuwayt-footer",
       "blocks": {
@@ -379,6 +405,7 @@
     }
   },
   "order": [
+    "kuwayt_cart_studio_8kGR8d",
     "kuwayt_footer_wmwnN7",
     "footer",
     "utilities"
