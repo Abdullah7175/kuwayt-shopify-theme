@@ -80,7 +80,7 @@
         "radius": 14,
         "image_radius": 10,
         "padding": 8,
-        "search_width": 700,
+        "search_width": 900,
         "space": 8,
         "accent": true,
         "shadow": true,
