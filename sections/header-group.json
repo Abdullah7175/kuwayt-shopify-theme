@@ -14,11 +14,71 @@
     "header_announcements_9jGBFp": {
       "type": "header-announcements",
       "blocks": {
+        "announcement_78b9mt": {
+          "type": "_announcement",
+          "name": "t:names.announcement",
+          "settings": {
+            "text": "Help & Customer Support",
+            "link": "",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "text_color": ""
+          },
+          "blocks": {}
+        },
+        "announcement_QwrgLx": {
+          "type": "_announcement",
+          "name": "t:names.announcement",
+          "settings": {
+            "text": "Discover Exclusive Deals & New Arrivals",
+            "link": "",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "text_color": ""
+          },
+          "blocks": {}
+        },
+        "announcement_iHMpHh": {
+          "type": "_announcement",
+          "name": "t:names.announcement",
+          "settings": {
+            "text": "Blessed Friday Sale – Shop Now",
+            "link": "",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "text_color": ""
+          },
+          "blocks": {}
+        },
+        "announcement_jhUBXg": {
+          "type": "_announcement",
+          "name": "t:names.announcement",
+          "settings": {
+            "text": "Nationwide Delivery Across Pakistan",
+            "link": "",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "text_color": ""
+          },
+          "blocks": {}
+        },
         "announcement_Wpjd8B": {
           "type": "_announcement",
           "name": "t:names.announcement",
           "settings": {
-            "text": "<strong>&nbsp;HELP & SUPPORT</strong>&nbsp;",
+            "text": "Cash on Delivery Available",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
@@ -31,21 +91,27 @@
         }
       },
       "block_order": [
+        "announcement_78b9mt",
+        "announcement_QwrgLx",
+        "announcement_iHMpHh",
+        "announcement_jhUBXg",
         "announcement_Wpjd8B"
       ],
-      "disabled": true,
       "custom_css": [
-        "p.announcement-bar__text {--text-align: right !important; text-align: right !important; display: block !important; width: 100% !important; padding-right: 25px !important; box-sizing: border-box !important;}"
+        ".announcement-bar {background-image: linear-gradient( 110deg, #ffffff40, transparent 50%, #0000000a ); box-shadow: inset 0 -1px 0 #002e3526;}",
+        ".announcement-bar__text {letter-spacing: 0.4px; line-height: 1.4; font-weight: 700;}",
+        ".slideshow-control {border-radius: 50%; transition: background 0.25s ease;}",
+        ".slideshow-control:hover {background: #002e3515;}"
       ],
       "name": "t:names.announcement_bar",
       "settings": {
-        "speed": 2,
-        "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.background }}",
+        "speed": 5,
+        "section_width": "full-width",
+        "background_color": "#FFD126",
         "divider_width": 0,
         "divider_color": "",
-        "padding-block-start": 4,
-        "padding-block-end": 4
+        "padding-block-start": 5,
+        "padding-block-end": 5
       }
     },
     "header_section": {
