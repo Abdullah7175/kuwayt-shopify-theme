@@ -3188,3 +3188,27 @@ form:has(input[type="search"]) {
 }
 
 /* END KUWAYT PREMIUM CATEGORY ARROWS */
+/* KUWAYT PREMIUM ACCOUNT DESIGN */
+
+shopify-account {
+  --shopify-account-color-accent: #008C95 !important;
+  --shopify-account-color-accent-hover: #006D75 !important;
+  --shopify-account-color-accent-text: #FFFFFF !important;
+
+  --shopify-account-color-background: #FFFFFF !important;
+  --shopify-account-color-text: #002E35 !important;
+  --shopify-account-color-text-subdued: #657A80 !important;
+
+  --shopify-account-color-border: #DCE8E9 !important;
+  --shopify-account-color-background-subdued: #F4F8F8 !important;
+  --shopify-account-color-control-background: #F4F8F8 !important;
+
+  --shopify-account-radius-base: 14px !important;
+  --shopify-account-radius-dialog: 22px !important;
+  --shopify-account-radius-input: 12px !important;
+
+  --shopify-account-signed-in-avatar-color-background: #FFD126 !important;
+  --shopify-account-signed-in-avatar-color-text: #002E35 !important;
+}
+
+/* END KUWAYT PREMIUM ACCOUNT DESIGN */
