@@ -285,16 +285,17 @@
           grid-template-columns: minmax(0, min(var(--kwc-sidebar-width), 30%)) minmax(0,1fr) !important;
           column-gap: var(--kwc-sidebar-gap) !important;
           row-gap: 14px;
+          grid-template-rows: auto 1fr;
           align-items: start;
         }
         #MainContent .collection-wrapper:has(> .facets-block-wrapper--vertical:not(.hidden):not(#filters-drawer)) > .facets-controls-wrapper:not(.facets-mobile-wrapper) {
-          grid-column: 1 / -1 !important;
+          grid-column: 2 !important;
           grid-row: 1;
           min-width: 0;
         }
         #MainContent .collection-wrapper > .facets-block-wrapper--vertical:not(.hidden):not(#filters-drawer) {
           grid-column: 1 !important;
-          grid-row: 2;
+          grid-row: 1 / span 2;
           width: 100%;
           min-width: 0;
           margin: 0;
@@ -358,51 +359,103 @@
           {% endif %}
         }
       }
+
+      /* V4: compact sidebar groups, native filter controls remain in place. */
+      @media screen and (min-width: 750px) {
+        #MainContent .kwc-sidebar-group + .kwc-sidebar-group {
+          margin-top: 16px;
+          padding-top: 14px;
+          border-top: 1px solid var(--kwc-border);
+        }
+        #MainContent .kwc-category-nav__heading {
+          font-size: 15px;
+          font-weight: 700;
+          border-bottom: 0;
+          border-inline-start: 3px solid var(--kwc-gold);
+          padding: 2px 0 2px 9px;
+          margin: 0 0 9px;
+        }
+        #MainContent .kwc-category-nav__link {
+          min-height: 30px;
+          font-weight: 500;
+        }
+        #MainContent .collection-wrapper .kwc-category-nav {
+          border-top: 1px solid var(--kwc-border);
+        }
+        {% if section.settings.filter_style %}
+        #MainContent .collection-wrapper .facets--vertical .facets__summary {
+          font-weight: 700;
+          color: var(--kwc-ink);
+        }
+        #MainContent .collection-wrapper .facets--vertical :is(.facets__label, .facets__summary) {
+          overflow-wrap: anywhere;
+        }
+        {% endif %}
+      }
     </style>
   {% endif %}
 
 
   {% if section.settings.enable_design and section.settings.show_categories %}
-    <kw-collection-navigation-v3 data-owner="{{ section.id }}" style="display:none" hidden>
+    <kw-collection-navigation-v4 data-owner="{{ section.id }}" style="display:none" hidden>
       <template>
         <nav class="kwc-category-nav" aria-label="{{ section.settings.category_heading | escape }}" data-kwc-owner="{{ section.id }}">
-          <h2 class="kwc-category-nav__heading">{{ section.settings.category_heading | escape }}</h2>
-          <ul class="kwc-category-nav__list" role="list">
-            {% assign category_links = section.settings.category_menu.links %}
-            {% for menu_link in category_links %}
-              {% assign menu_name = menu_link.title | downcase | strip %}
-              {% if menu_name == 'categories' and menu_link.links != blank %}
-                {% assign category_links = menu_link.links %}
-                {% break %}
-              {% endif %}
-            {% endfor %}
-            {% if category_links != blank %}
-              {% for menu_link in category_links %}
-                <li>
-                  <a class="kwc-category-nav__link" href="{{ menu_link.url | escape }}"{% if menu_link.current %} aria-current="page"{% endif %}>{{ menu_link.title | escape }}</a>
-                  {% if menu_link.links != blank %}
-                    <ul class="kwc-category-nav__list kwc-category-nav__nested" role="list">
-                      {% for child_link in menu_link.links %}
-                        <li><a class="kwc-category-nav__link" href="{{ child_link.url | escape }}"{% if child_link.current %} aria-current="page"{% endif %}>{{ child_link.title | escape }}</a></li>
-                      {% endfor %}
-                    </ul>
-                  {% endif %}
-                </li>
-              {% endfor %}
-            {% else %}
-              {% for item in collections limit: 50 %}
-                <li><a class="kwc-category-nav__link" href="{{ item.url | escape }}"{% if item.handle == collection.handle %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
-              {% endfor %}
-            {% endif %}
-            {% for block in section.blocks %}
-              {% if block.type == 'extra_link' and block.settings.url != blank and block.settings.title != blank %}
+          {%- liquid
+            assign category_links = nil
+            for root_link in section.settings.category_menu.links
+              if root_link.type == 'collection_link' and root_link.object.handle == collection.handle
+                assign category_links = root_link.links
+                break
+              endif
+              for child_link in root_link.links
+                if child_link.type == 'collection_link' and child_link.object.handle == collection.handle
+                  assign category_links = child_link.links
+                  break
+                endif
+              endfor
+              if category_links != nil
+                break
+              endif
+            endfor
+          -%}
+          {%- capture subcategory_items -%}
+            {%- for child_link in category_links -%}
+              <li><a class="kwc-category-nav__link" href="{{ child_link.url | escape }}"{% if child_link.current %} aria-current="page"{% endif %}>{{ child_link.title | escape }}</a></li>
+            {%- endfor -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'subcategory_group' and block.settings.parent_collection.handle == collection.handle -%}
+                {%- for child_collection in block.settings.children -%}
+                  {%- unless child_collection.handle == collection.handle -%}
+                    <li><a class="kwc-category-nav__link" href="{{ child_collection.url | escape }}">{{ child_collection.title | escape }}</a></li>
+                  {%- endunless -%}
+                {%- endfor -%}
+              {%- elsif block.type == 'extra_link' and block.settings.parent_collection.handle == collection.handle and block.settings.url != blank and block.settings.title != blank -%}
                 <li {{ block.shopify_attributes }}><a class="kwc-category-nav__link" href="{{ block.settings.url | escape }}"{% if request.path == block.settings.url %} aria-current="page"{% endif %}>{{ block.settings.title | escape }}</a></li>
-              {% endif %}
-            {% endfor %}
-          </ul>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {% if subcategory_items != blank %}
+            <div class="kwc-sidebar-group">
+              <h2 class="kwc-category-nav__heading">{{ section.settings.category_heading | escape }}</h2>
+              <ul class="kwc-category-nav__list" role="list">{{ subcategory_items }}</ul>
+            </div>
+          {% endif %}
           {% for block in section.blocks %}
-            {% if block.type == 'sidebar_note' %}
-              <div class="kwc-category-nav__note" {{ block.shopify_attributes }}>
+            {% assign show_block = false %}
+            {% if block.settings.parent_collection == blank or block.settings.parent_collection.handle == collection.handle %}
+              {% assign show_block = true %}
+            {% endif %}
+            {% if show_block and block.type == 'link_group' and block.settings.menu.links != blank %}
+              <div class="kwc-sidebar-group" {{ block.shopify_attributes }}>
+                <h2 class="kwc-category-nav__heading">{{ block.settings.title | escape }}</h2>
+                <ul class="kwc-category-nav__list" role="list">
+                  {% for item in block.settings.menu.links %}
+                    <li><a class="kwc-category-nav__link" href="{{ item.url | escape }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% elsif show_block and block.type == 'sidebar_note' %}
+              <div class="kwc-category-nav__note kwc-sidebar-group" {{ block.shopify_attributes }}>
                 {% if block.settings.title != blank %}<h3>{{ block.settings.title | escape }}</h3>{% endif %}
                 {{ block.settings.text }}
                 {% if block.settings.url != blank and block.settings.link_label != blank %}<a href="{{ block.settings.url | escape }}">{{ block.settings.link_label | escape }}</a>{% endif %}
@@ -411,12 +464,12 @@
           {% endfor %}
         </nav>
       </template>
-    </kw-collection-navigation-v3>
+    </kw-collection-navigation-v4>
   {% endif %}
 
   {% if request.design_mode %}
     <div style="margin:12px auto;max-width:960px;padding:12px 16px;border:1px dashed #008C95;border-radius:10px;background:#F3F8F8;color:#002E35;text-align:center;font-size:13px;">
-      <strong>KUWAYT Collection Studio</strong> — V3 · Centered marketplace. Choose a menu, adjust width and spacing, or add Extra category link / Sidebar text card blocks. Keep the original vertical Filters block enabled. This panel is editor-only.
+      <strong>KUWAYT Collection Studio</strong> — V4 · Contextual subcategories. Add a Subcategories block, select its parent collection and child collections. Optional nested menu imports only the current collection’s children. Add custom link groups or text cards. Configure actual checkbox filters in Search & Discovery. Keep original vertical Filters enabled.
     </div>
   {% else %}
     <style>#shopify-section-{{ section.id }} { display:none !important; }</style>
@@ -426,8 +479,8 @@
 
 
 {% javascript %}
-if (!customElements.get('kw-collection-navigation-v3')) {
-  class KwCollectionNavigationV3 extends HTMLElement {
+if (!customElements.get('kw-collection-navigation-v4')) {
+  class KwCollectionNavigationV4 extends HTMLElement {
     connectedCallback() {
       this.main = this.closest('#MainContent');
       if (!this.main) return;
@@ -468,7 +521,7 @@ if (!customElements.get('kw-collection-navigation-v3')) {
       this.navigation = null;
     }
   }
-  customElements.define('kw-collection-navigation-v3', KwCollectionNavigationV3);
+  customElements.define('kw-collection-navigation-v4', KwCollectionNavigationV4);
 }
 {% endjavascript %}
 
@@ -701,19 +754,20 @@ if (!customElements.get('kw-collection-navigation-v3')) {
     {
       "type": "checkbox",
       "id": "show_categories",
-      "label": "Show category navigation above filters",
+      "label": "Show sidebar navigation and custom groups",
       "default": true
     },
     {
       "type": "link_list",
       "id": "category_menu",
-      "label": "Category navigation menu"
+      "label": "Optional nested subcategory menu",
+      "info": "Only children of the current collection appear. No main menu fallback."
     },
     {
       "type": "text",
       "id": "category_heading",
-      "label": "Category panel heading",
-      "default": "Categories"
+      "label": "Subcategory heading",
+      "default": "Category"
     },
     {
       "type": "range",
@@ -738,7 +792,7 @@ if (!customElements.get('kw-collection-navigation-v3')) {
     {
       "type": "checkbox",
       "id": "category_arrows",
-      "label": "Show category arrows",
+      "label": "Show arrows beside sidebar links",
       "default": true
     },
     {
@@ -789,12 +843,60 @@ if (!customElements.get('kw-collection-navigation-v3')) {
       "name": "KUWAYT Collection Studio"
     }
   ],
-  "max_blocks": 12,
+  "max_blocks": 50,
   "blocks": [
     {
-      "type": "extra_link",
-      "name": "Extra category link",
+      "type": "subcategory_group",
+      "name": "Subcategories",
       "settings": [
+        {
+          "type": "collection",
+          "id": "parent_collection",
+          "label": "Show on this collection",
+          "info": "Required: choose the parent collection."
+        },
+        {
+          "type": "collection_list",
+          "id": "children",
+          "label": "Child collections",
+          "limit": 50,
+          "info": "Select the actual child collections to show here."
+        }
+      ]
+    },
+    {
+      "type": "link_group",
+      "name": "Custom sidebar link group",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "parent_collection",
+          "label": "Show on this collection",
+          "info": "Leave blank to show on every collection using this template."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Section heading",
+          "default": "Explore more"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Choose links menu"
+        }
+      ]
+    },
+    {
+      "type": "extra_link",
+      "name": "Extra subcategory link",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "parent_collection",
+          "label": "Show on this collection",
+          "info": "Required: choose the parent collection."
+        },
         {
           "type": "text",
           "id": "title",
@@ -812,6 +914,12 @@ if (!customElements.get('kw-collection-navigation-v3')) {
       "type": "sidebar_note",
       "name": "Sidebar text card",
       "settings": [
+        {
+          "type": "collection",
+          "id": "parent_collection",
+          "label": "Show on this collection",
+          "info": "Leave blank to show on every collection using this template."
+        },
         {
           "type": "text",
           "id": "title",
