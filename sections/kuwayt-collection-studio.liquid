@@ -392,6 +392,92 @@
         }
         {% endif %}
       }
+      /* KUWAYT FULL WIDTH 4 PRODUCT GRID */
+
+@media screen and (min-width: 990px) {
+
+  /* Use available desktop space */
+
+  #MainContent .product-grid-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #MainContent .product-grid-container
+  > .collection-wrapper {
+    width: 100% !important;
+    max-width: var(--kwc-content-width, 1600px) !important;
+    margin-inline: auto !important;
+    padding-inline: 24px !important;
+    grid-column: 1 / -1 !important;
+    box-sizing: border-box;
+  }
+
+  /* Sidebar and product area */
+
+  #MainContent .collection-wrapper:has(
+    > .facets-block-wrapper--vertical:not(.hidden):not(#filters-drawer)
+  ) {
+    grid-template-columns:
+      var(--kwc-sidebar-width, 220px)
+      minmax(0, 1fr) !important;
+
+    column-gap: var(--kwc-sidebar-gap, 20px) !important;
+  }
+
+  /* Remove unnecessary empty space */
+
+  #MainContent .collection-wrapper
+  .main-collection-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding-inline: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #MainContent .main-collection-grid > div {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Exactly four products per row */
+
+  #MainContent .collection-wrapper
+  .product-grid:not([product-grid-view="zoom-out"]):not(.product-grid--organic) {
+
+    --product-grid-columns-desktop:
+      repeat(4, minmax(0, 1fr)) !important;
+
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr)) !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #MainContent .collection-wrapper
+  .product-grid__item {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Full width sorting toolbar */
+
+  #MainContent .collection-wrapper
+  > .facets-controls-wrapper:not(.facets-mobile-wrapper) {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+}
+
+/* END KUWAYT FULL WIDTH FIX */
     </style>
   {% endif %}
 
