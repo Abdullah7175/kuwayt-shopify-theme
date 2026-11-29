@@ -156,6 +156,65 @@
     customElements.define('kuwayt-hero', KuwaytHero);
   }
 {% endjavascript %}
+<style>
+@media screen and (max-width: 749px) {
+
+  #shopify-section-{{ section.id }} .kuwayt-bottom-banner {
+    height: auto !important;
+    min-height: 85px !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #shopify-section-{{ section.id }} .kw-bottom-sale {
+    position: relative !important;
+    display: block !important;
+    height: 85px !important;
+    min-height: 85px !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
+    border-radius: 10px !important;
+  }
+
+  #shopify-section-{{ section.id }} .kw-bottom-sale > img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: left center !important;
+  }
+
+  #shopify-section-{{ section.id }} .kw-sale-overlay {
+    left: 46% !important;
+    top: 50% !important;
+    width: 44% !important;
+    gap: 2px !important;
+    line-height: 1.1 !important;
+  }
+
+  #shopify-section-{{ section.id }} .kw-sale-year {
+    font-size: 11px !important;
+  }
+
+  #shopify-section-{{ section.id }} .kw-sale-pop {
+    font-size: 25px !important;
+  }
+
+  #shopify-section-{{ section.id }} .kw-sale-soon {
+    font-size: 10px !important;
+  }
+
+  #shopify-section-{{ section.id }} .kw-sale-shop {
+    font-size: 10px !important;
+    padding: 8px 10px !important;
+    right: 3% !important;
+  }
+
+}
+</style>
 
 {% schema %}
 {
