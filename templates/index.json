@@ -269,6 +269,7 @@
         "show_discount": true,
         "discount_source": "checkout",
         "checkout_discount_percent": 10,
+        "show_checkout_cut_price": true,
         "quick_add": true,
         "load_more": true,
         "load_label": "LOAD MORE DEALS",
