@@ -1,0 +1,530 @@
+{% liquid
+  assign sale_collection = section.settings.collection
+  assign desktop_count = section.settings.desktop_count | default: 12 | at_least: 1 | at_most: 50
+  assign mobile_count = section.settings.mobile_count | default: 8 | at_least: 1 | at_most: 50
+  assign page_size = desktop_count | at_least: mobile_count
+  assign has_schedule = false
+  if section.settings.start_at != blank or section.settings.end_at != blank
+    assign has_schedule = true
+  endif
+  assign show_section = section.settings.enabled
+  if sale_collection == blank or sale_collection.products_count == 0
+    assign show_section = false
+  endif
+%}
+{% if show_section or request.design_mode %}
+  <kw-flash-sale class="kwfs section section--page-width section-resource-list"
+    data-section-id="{{ section.id }}"
+    data-desktop="{{ desktop_count }}" data-mobile="{{ mobile_count }}"
+    data-enabled="{{ section.settings.enabled }}"
+    data-editor="{{ request.design_mode }}"
+    data-start="{{ section.settings.start_at | escape }}"
+    data-end="{{ section.settings.end_at | escape }}"
+    data-hide-expired="{{ section.settings.hide_expired }}"
+    data-load-more="{{ section.settings.load_more }}"
+    data-quick-add="{{ section.settings.quick_add }}"
+    style="--kwfs-header:{{ section.settings.header_color }};--kwfs-accent:{{ section.settings.accent_color }};--kwfs-text:{{ section.settings.header_text }};--kwfs-cols:{{ section.settings.columns }};--kwfs-mobile:{{ section.settings.mobile_columns }};--kwfs-tablet:{{ section.settings.columns | at_most: 4 }};--kwfs-gap:{{ section.settings.card_gap }}px;--kwfs-top:{{ section.settings.padding_top }}px;--kwfs-bottom:{{ section.settings.padding_bottom }}px;"
+    {% if has_schedule and request.design_mode == false %}hidden{% endif %}>
+    <div class="kwfs-head">
+      <div class="kwfs-heading">
+        <span class="kwfs-bolt" aria-hidden="true">⚡</span>
+        <h2>{{ section.settings.heading | escape }}</h2>
+        {% if section.settings.subtitle != blank %}<span class="kwfs-sub">{{ section.settings.subtitle | escape }}</span>{% endif %}
+      </div>
+      {% if section.settings.show_timer %}
+        <div class="kwfs-timer" hidden>
+          <span data-kwfs-timer-label>Ends in</span>
+          <div class="kwfs-clock" role="timer" aria-label="Time remaining">
+            <span data-kwfs-days>00</span><small>d</small>
+            <span data-kwfs-hours>00</span><small>h</small>
+            <span data-kwfs-minutes>00</span><small>m</small>
+            <span data-kwfs-seconds>00</span><small>s</small>
+          </div>
+        </div>
+      {% endif %}
+      {% if section.settings.show_view_all and sale_collection != blank %}
+        <a class="kwfs-all" href="{{ sale_collection.url }}">{{ section.settings.view_all_label | escape }} ›</a>
+      {% endif %}
+    </div>
+    <p class="kwfs-editor-note" data-kwfs-note hidden></p>
+    {% if sale_collection != blank and sale_collection.products_count > 0 %}
+      {% paginate section.settings.collection.products by page_size %}
+        <div class="resource-list resource-list--grid kwfs-grid" data-kwfs-grid>
+          {% for product in section.settings.collection.products %}
+            <div class="resource-list__item kwfs-item" data-kwfs-product="{{ product.id }}">
+              {% if section.settings.show_discount %}
+                {% liquid
+                  assign discount = 0
+                  for variant in product.variants
+                    if variant.available and variant.compare_at_price > variant.price
+                      assign percent = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price
+                      assign discount = discount | at_least: percent
+                    endif
+                  endfor
+                %}
+                {% if discount > 0 %}
+                  <span class="kwfs-discount">{% unless product.has_only_default_variant %}Up to {% endunless %}{{ discount }}% OFF</span>
+                {% endif %}
+              {% endif %}
+              {% content_for 'block', type: '_product-card', id: 'static-product-card', closest.product: product, product_view_context: 'collection' %}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="kwfs-more-wrap" {% unless section.settings.load_more %}hidden{% endunless %}>
+          <button type="button" class="kwfs-more" data-kwfs-more data-next="{{ paginate.next.url | escape }}" hidden>{{ section.settings.load_label | escape }} ↓</button>
+          <p class="kwfs-status" role="status" data-kwfs-status></p>
+        </div>
+      {% endpaginate %}
+    {% elsif request.design_mode %}
+      <p class="kwfs-editor-note">Choose a collection containing products. This section stays hidden on the storefront when empty.</p>
+    {% endif %}
+  </kw-flash-sale>
+{% endif %}
+
+{% stylesheet %}
+  kw-flash-sale.kwfs { display:grid; gap:14px; padding-block:var(--kwfs-top) var(--kwfs-bottom); }
+  .kwfs[hidden], .kwfs [hidden] { display:none!important; }
+  .kwfs .kwfs-head { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:15px 20px; border-radius:14px; background:var(--kwfs-header); color:var(--kwfs-text); }
+  .kwfs .kwfs-heading { display:flex; flex-wrap:wrap; align-items:center; gap:8px; flex:1 1 auto; min-width:0; }
+  .kwfs .kwfs-heading h2 { color:var(--kwfs-accent); font-size:clamp(19px,2.1vw,32px); font-weight:850; margin:0; line-height:1.1; }
+  .kwfs .kwfs-bolt { color:var(--kwfs-accent); font-size:26px; }
+  .kwfs .kwfs-sub { font-size:13px; color:var(--kwfs-text); }
+  .kwfs .kwfs-timer,.kwfs .kwfs-clock { display:flex; align-items:center; gap:5px; }
+  .kwfs .kwfs-timer { font-size:12px; gap:8px; flex-wrap:wrap; }
+  .kwfs .kwfs-clock span { background:var(--kwfs-accent); color:var(--kwfs-header); border-radius:6px; padding:6px 8px; font-weight:800; font-variant-numeric:tabular-nums; min-width:29px; text-align:center; }
+  .kwfs .kwfs-clock small { color:var(--kwfs-text); }
+  .kwfs .kwfs-all { background:var(--kwfs-accent); color:var(--kwfs-header); text-decoration:none; border-radius:25px; padding:9px 15px; font-size:13px; font-weight:800; white-space:nowrap; }
+  .kwfs .kwfs-grid { display:grid!important; grid-template-columns:repeat(var(--kwfs-cols),minmax(0,1fr))!important; gap:var(--kwfs-gap)!important; width:100%; }
+  .kwfs .kwfs-item { min-width:0; position:relative; }
+  .kwfs .kwfs-discount { position:absolute; z-index:4; top:10px; right:10px; background:var(--kwfs-accent); color:var(--kwfs-header); padding:4px 7px; font-size:11px; line-height:1.2; font-weight:800; border-radius:6px; pointer-events:none; }
+  .kwfs[data-quick-add="false"] :is(quick-add-component,.quick-add,.quick-add__button) { display:none!important; }
+  .kwfs .kw-wish-heart { display:none!important; }
+  .kwfs .kwfs-more-wrap { text-align:center; }
+  .kwfs .kwfs-more { cursor:pointer; border:1px solid var(--kwfs-accent); border-radius:999px; background:var(--kwfs-accent); color:var(--kwfs-header); font-weight:800; padding:13px 24px; width:min(100%,320px); }
+  .kwfs .kwfs-more:disabled { opacity:.65; cursor:wait; }
+  .kwfs .kwfs-status { margin:0; font-size:13px; }
+  .kwfs .kwfs-status:not(:empty) { margin-top:8px; }
+  .kwfs .kwfs-editor-note { background:#f4f8f8; border:1px dashed #008c95; color:#002e35; padding:12px; border-radius:8px; margin:0; font-size:13px; }
+  @media(max-width:989px) and (min-width:750px) { .kwfs .kwfs-grid { grid-template-columns:repeat(var(--kwfs-tablet),minmax(0,1fr))!important; } }
+  @media(max-width:749px) {
+    .kwfs .kwfs-grid { grid-template-columns:repeat(var(--kwfs-mobile),minmax(0,1fr))!important; }
+    .kwfs .kwfs-head { padding:11px; gap:8px; border-radius:10px; }
+    .kwfs .kwfs-heading { flex:1 1 100%; }
+    .kwfs .kwfs-bolt { font-size:20px; }
+    .kwfs .kwfs-clock span { padding:4px; min-width:24px; }
+    .kwfs .kwfs-all { padding:7px 9px; margin-left:auto; font-size:11px; }
+    .kwfs .kwfs-discount { font-size:10px; top:6px; right:6px; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('kw-flash-sale')) {
+    class KwFlashSale extends HTMLElement {
+      connectedCallback() {
+        if (this.initialized) return;
+        this.initialized = true;
+        this.grid = this.querySelector('[data-kwfs-grid]');
+        this.button = this.querySelector('[data-kwfs-more]');
+        this.status = this.querySelector('[data-kwfs-status]');
+        this.editor = this.dataset.editor === 'true';
+        this.media = window.matchMedia('(max-width: 749px)');
+        this.next = this.button?.dataset.next || '';
+        this.visible = this.batch();
+        this.resize = () => { this.visible = this.batch(); this.update(); };
+        this.media.addEventListener('change', this.resize);
+        this.clickMore = () => this.loadMore();
+        this.button?.addEventListener('click', this.clickMore);
+        this.update();
+        this.tick();
+        this.timer = setInterval(() => this.tick(), 1000);
+      }
+      disconnectedCallback() {
+        clearInterval(this.timer);
+        this.media?.removeEventListener('change', this.resize);
+        this.button?.removeEventListener('click', this.clickMore);
+        this.controller?.abort();
+        this.initialized = false;
+      }
+      batch() { return Math.max(1, Number(this.media?.matches ? this.dataset.mobile : this.dataset.desktop) || 1); }
+      cards() { return Array.from(this.grid?.children || []).filter(el => el.hasAttribute('data-kwfs-product')); }
+      update() {
+        const cards = this.cards();
+        cards.forEach((card, i) => { card.hidden = i >= this.visible; });
+        if (this.button) this.button.hidden = this.dataset.loadMore !== 'true' || (cards.length <= this.visible && !this.next);
+      }
+      parseDate(value) {
+        if (!value) return null;
+        const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})$/.exec(value.trim());
+        if (!m) return NaN;
+        const [,y,mo,d,h,mi] = m;
+        const iso = `${y}-${mo}-${d}T${h}:${mi}:00+05:00`;
+        const ms = Date.parse(iso);
+        if (!Number.isFinite(ms)) return NaN;
+        const pk = new Date(ms + 5 * 3600000).toISOString().slice(0,16);
+        return pk === `${y}-${mo}-${d}T${h}:${mi}` ? ms : NaN;
+      }
+      tick() {
+        const now = Date.now(), start = this.parseDate(this.dataset.start), end = this.parseDate(this.dataset.end);
+        const invalid = Number.isNaN(start) || Number.isNaN(end) || (start !== null && end !== null && end <= start);
+        const pending = !invalid && start !== null && now < start;
+        const ended = !invalid && end !== null && now >= end;
+        const disabled = this.dataset.enabled !== 'true';
+        this.hidden = !this.editor && (disabled || invalid || pending || (ended && this.dataset.hideExpired === 'true'));
+        const note = this.querySelector('[data-kwfs-note]');
+        if (note && this.editor) {
+          const msg = disabled ? 'Section is OFF — only visible in the editor.' : invalid ? 'Check sale dates. Use YYYY-MM-DD HH:MM (Pakistan time); end must be later than start.' : pending ? 'Scheduled — storefront section is hidden until start time.' : ended ? 'Sale ended. Check the expiry setting.' : '';
+          note.hidden = !msg;
+          if (note.textContent !== msg) note.textContent = msg;
+        }
+        const timer = this.querySelector('.kwfs-timer');
+        if (!timer) return;
+        timer.hidden = invalid || end === null || pending || disabled;
+        if (timer.hidden) return;
+        const left = Math.max(0, Math.ceil((end-now)/1000));
+        this.querySelector('[data-kwfs-timer-label]').textContent = ended ? 'Sale ended' : 'Ends in';
+        const vals = {days:Math.floor(left/86400),hours:Math.floor(left/3600)%24,minutes:Math.floor(left/60)%60,seconds:left%60};
+        for (const [key,value] of Object.entries(vals)) this.querySelector(`[data-kwfs-${key}]`).textContent = String(value).padStart(2,'0');
+      }
+      async loadMore() {
+        if (!this.grid || !this.button || this.loading) return;
+        const target = this.visible + this.batch();
+        this.loading = true;
+        this.button.disabled = true;
+        this.status.textContent = 'Loading products…';
+        try {
+          while (this.cards().length < target && this.next) {
+            const current = this.next;
+            const url = new URL(current, location.href);
+            if (url.origin !== location.origin) throw new Error('Invalid page');
+            url.searchParams.delete('sections');
+            url.searchParams.set('section_id', this.dataset.sectionId);
+            this.controller = new AbortController();
+            const response = await fetch(url, {signal:this.controller.signal, credentials:'same-origin'});
+            if (!response.ok) throw new Error('Request failed');
+            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const incoming = Array.from(doc.querySelectorAll('kw-flash-sale')).find(el => el.dataset.sectionId === this.dataset.sectionId);
+            if (!incoming) throw new Error('Section missing');
+            const next = incoming.querySelector('[data-kwfs-more]')?.dataset.next || '';
+            const items = incoming.querySelectorAll('[data-kwfs-grid] > [data-kwfs-product]');
+            const known = new Set(this.cards().map(el => el.dataset.kwfsProduct));
+            let added = 0;
+            items.forEach(item => {
+              if (known.has(item.dataset.kwfsProduct)) return;
+              known.add(item.dataset.kwfsProduct);
+              const el = document.importNode(item,true);
+              el.hidden = true;
+              this.grid.append(el);
+              added++;
+            });
+            if (!added && next) throw new Error('No new products returned');
+            this.next = next === current ? '' : next;
+          }
+          this.visible = target;
+          this.status.textContent = '';
+        } catch (error) {
+          if (error.name !== 'AbortError') {
+            this.visible = Math.min(target,this.cards().length);
+            this.status.textContent = 'Could not load more products. Please try again or use Shop All Deals.';
+          }
+        } finally {
+          this.loading = false;
+          this.button.disabled = false;
+          this.update();
+        }
+      }
+    }
+    customElements.define('kw-flash-sale', KwFlashSale);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "KUWAYT Flash Sale Studio",
+  "tag": "section",
+  "class": "kuwayt-flash-sale-section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable Flash Sale",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "FLASH SALE"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Limited-time deals"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Sale collection"
+    },
+    {
+      "type": "header",
+      "content": "Schedule — Pakistan time (PKT)"
+    },
+    {
+      "type": "text",
+      "id": "start_at",
+      "label": "Start date and time",
+      "info": "YYYY-MM-DD HH:MM. Leave blank to start immediately."
+    },
+    {
+      "type": "text",
+      "id": "end_at",
+      "label": "End date and time",
+      "info": "YYYY-MM-DD HH:MM. Leave blank for no expiry or countdown."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_timer",
+      "label": "Show countdown timer",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_expired",
+      "label": "Hide section after sale ends",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Products and layout"
+    },
+    {
+      "type": "number",
+      "id": "desktop_count",
+      "label": "Desktop products per batch",
+      "default": 12,
+      "info": "1–50 per batch. More pages can load until the collection is exhausted."
+    },
+    {
+      "type": "number",
+      "id": "mobile_count",
+      "label": "Mobile products per batch",
+      "default": 8,
+      "info": "1–50 per batch. Also controls initial products."
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Product spacing",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "checkbox",
+      "id": "show_discount",
+      "label": "Show actual discount badges",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "quick_add",
+      "label": "Show Quick Add (uses theme settings)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "load_more",
+      "label": "Enable dynamic Load More",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "load_label",
+      "label": "Load More button text",
+      "default": "LOAD MORE DEALS"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show Shop All Deals link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "Shop All Deals label",
+      "default": "SHOP ALL DEALS"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color",
+      "id": "header_color",
+      "label": "Header background",
+      "default": "#002E35"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent and buttons",
+      "default": "#FFD126"
+    },
+    {
+      "type": "color",
+      "id": "header_text",
+      "label": "Header text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "KUWAYT Flash Sale Studio",
+      "blocks": {
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product-card-gallery": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "product_title": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "paragraph",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "price": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            }
+          },
+          "block_order": [
+            "product-card-gallery",
+            "product_title",
+            "price"
+          ]
+        }
+      },
+      "block_order": []
+    }
+  ]
+}
+{% endschema %}
