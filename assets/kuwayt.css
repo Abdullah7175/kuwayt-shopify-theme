@@ -3436,3 +3436,17 @@ shopify-account {
   border-radius: 50% !important;
   z-index: 10;
 }
+/* KUWAYT Hide Product Card Wishlist */
+
+.kw-wish-heart {
+  display: none !important;
+}
+/* KUWAYT Remove Product Card Wishlist */
+
+product-card .kw-wish-heart,
+.resource-list__item .kw-wish-heart,
+.product-card .kw-wish-heart {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
