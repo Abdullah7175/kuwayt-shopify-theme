@@ -17,6 +17,12 @@
     data-section-id="{{ section.id }}"
     data-desktop="{{ desktop_count }}" data-mobile="{{ mobile_count }}"
     data-enabled="{{ section.settings.enabled }}"
+    data-kw-campaign-collection="{{ sale_collection.handle | escape }}"
+    data-kw-campaign-source="{{ section.settings.discount_source | escape }}"
+    data-kw-campaign-percent="{{ section.settings.checkout_discount_percent | default: 0 | at_least: 0 | at_most: 100 }}"
+    data-kw-campaign-cut="{{ section.settings.show_checkout_cut_price }}"
+    data-kw-campaign-badge="{{ section.settings.show_discount }}"
+    data-kw-campaign-product="{{ section.settings.show_product_cut_price }}"
     data-editor="{{ request.design_mode }}"
     data-immediate="{{ section.settings.show_immediately }}"
     data-start="{{ section.settings.start_at | escape }}"
@@ -139,7 +145,12 @@
   .kwfs .kwfs-cut-price { display:none; min-width:0; text-align:left; margin-block:3px; }
   .kwfs[data-campaign-active="true"] .kwfs-cut-price { display:block; }
   .kwfs[data-campaign-active="true"] .kwfs-cut-price + product-price { display:none!important; }
-  .kwfs .kwfs-cut-values { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 8px; }
+  .kwfs .kwfs-cut-values { display:grid; gap:3px; align-items:start; }
+  .kwfs .kwfs-item .kwfs-cut-price { margin-block:6px 2px; }
+  .kwfs .kwfs-item .kwfs-cut-price .kwfs-final-price { line-height:1.25; overflow-wrap:anywhere; }
+  .kwfs .kwfs-item .product-card > .product-grid__card { height:100%; }
+  .kwfs .kwfs-item .product-card a[ref='productTitleLink'] .text-block :is(p,h1,h2,h3,h4) { line-height:1.35; min-height:2.7em; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+
   .kwfs .kwfs-original-price { color:#58666a; font-size:12px; font-weight:500; text-decoration:line-through; }
   .kwfs .kwfs-final-price { color:#008C95; font-size:clamp(15px,1.25vw,20px); font-weight:850; }
   .kwfs .kwfs-cut-caption { display:block; color:#58666a; font-size:10px; line-height:1.3; margin-top:3px; }
@@ -469,6 +480,14 @@
     },
     {
       "type": "checkbox",
+      "id": "show_product_cut_price",
+      "label": "Show sale price on product detail pages",
+      "default": true,
+      "info": "Requires the KUWAYT product price patch in theme.liquid. Uses this collection and schedule. Enable only while the matching automatic discount is active.",
+      "visible_if": "{{ section.settings.discount_source == 'checkout' }}"
+    },
+    {
+      "type": "checkbox",
       "id": "quick_add",
       "label": "Show Quick Add (uses theme settings)",
       "default": true
@@ -564,7 +583,7 @@
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
