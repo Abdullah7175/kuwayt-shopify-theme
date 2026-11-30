@@ -18,13 +18,14 @@
     data-desktop="{{ desktop_count }}" data-mobile="{{ mobile_count }}"
     data-enabled="{{ section.settings.enabled }}"
     data-editor="{{ request.design_mode }}"
+    data-immediate="{{ section.settings.show_immediately }}"
     data-start="{{ section.settings.start_at | escape }}"
     data-end="{{ section.settings.end_at | escape }}"
     data-hide-expired="{{ section.settings.hide_expired }}"
     data-load-more="{{ section.settings.load_more }}"
     data-quick-add="{{ section.settings.quick_add }}"
     style="--kwfs-header:{{ section.settings.header_color }};--kwfs-accent:{{ section.settings.accent_color }};--kwfs-text:{{ section.settings.header_text }};--kwfs-cols:{{ section.settings.columns }};--kwfs-mobile:{{ section.settings.mobile_columns }};--kwfs-tablet:{{ section.settings.columns | at_most: 4 }};--kwfs-gap:{{ section.settings.card_gap }}px;--kwfs-top:{{ section.settings.padding_top }}px;--kwfs-bottom:{{ section.settings.padding_bottom }}px;"
-    {% if has_schedule and request.design_mode == false %}hidden{% endif %}>
+    {% if has_schedule and section.settings.show_immediately == false and request.design_mode == false %}hidden{% endif %}>
     <div class="kwfs-head">
       <div class="kwfs-heading">
         <span class="kwfs-bolt" aria-hidden="true">⚡</span>
@@ -47,16 +48,24 @@
       {% endif %}
     </div>
     <p class="kwfs-editor-note" data-kwfs-note hidden></p>
+    {% if section.settings.show_discount and section.settings.discount_source == 'checkout' %}
+      {% assign campaign_percent = section.settings.checkout_discount_percent | default: 0 | at_least: 0 | at_most: 100 %}
+    {% endif %}
     {% if sale_collection != blank and sale_collection.products_count > 0 %}
       {% paginate section.settings.collection.products by page_size %}
         <div class="resource-list resource-list--grid kwfs-grid" data-kwfs-grid>
           {% for product in section.settings.collection.products %}
             <div class="resource-list__item kwfs-item" data-kwfs-product="{{ product.id }}">
               {% if section.settings.show_discount %}
+                {% if section.settings.discount_source == 'checkout' %}
+                  {% if campaign_percent > 0 and product.available %}
+                    <span class="kwfs-discount kwfs-checkout-discount">{{ campaign_percent }}% OFF<small> at checkout</small></span>
+                  {% endif %}
+                {% else %}
                 {% liquid
                   assign discount = 0
                   for variant in product.variants
-                    if variant.available and variant.compare_at_price > variant.price
+                    if variant.available and variant.compare_at_price != blank and variant.compare_at_price > variant.price
                       assign percent = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price
                       assign discount = discount | at_least: percent
                     endif
@@ -64,6 +73,7 @@
                 %}
                 {% if discount > 0 %}
                   <span class="kwfs-discount">{% unless product.has_only_default_variant %}Up to {% endunless %}{{ discount }}% OFF</span>
+                {% endif %}
                 {% endif %}
               {% endif %}
               {% content_for 'block', type: '_product-card', id: 'static-product-card', closest.product: product, product_view_context: 'collection' %}
@@ -97,6 +107,9 @@
   .kwfs .kwfs-grid { display:grid!important; grid-template-columns:repeat(var(--kwfs-cols),minmax(0,1fr))!important; gap:var(--kwfs-gap)!important; width:100%; }
   .kwfs .kwfs-item { min-width:0; position:relative; }
   .kwfs .kwfs-discount { position:absolute; z-index:4; top:10px; right:10px; background:var(--kwfs-accent); color:var(--kwfs-header); padding:4px 7px; font-size:11px; line-height:1.2; font-weight:800; border-radius:6px; pointer-events:none; }
+  .kwfs .kwfs-checkout-discount { display:none; text-align:center; }
+  .kwfs[data-campaign-active="true"] .kwfs-checkout-discount { display:block; }
+  .kwfs .kwfs-checkout-discount small { display:block; font-size:9px; font-weight:700; }
   .kwfs[data-quick-add="false"] :is(quick-add-component,.quick-add,.quick-add__button) { display:none!important; }
   .kwfs .kw-wish-heart { display:none!important; }
   .kwfs .kwfs-more-wrap { text-align:center; }
@@ -145,34 +158,42 @@
         this.controller?.abort();
         this.initialized = false;
       }
-      batch() { return Math.max(1, Number(this.media?.matches ? this.dataset.mobile : this.dataset.desktop) || 1); }
+      batch() { return Math.min(50, Math.max(1, Math.floor(Number(this.media?.matches ? this.dataset.mobile : this.dataset.desktop)) || 1)); }
       cards() { return Array.from(this.grid?.children || []).filter(el => el.hasAttribute('data-kwfs-product')); }
       update() {
         const cards = this.cards();
         cards.forEach((card, i) => { card.hidden = i >= this.visible; });
         if (this.button) this.button.hidden = this.dataset.loadMore !== 'true' || (cards.length <= this.visible && !this.next);
       }
-      parseDate(value) {
-        if (!value) return null;
-        const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})$/.exec(value.trim());
+      parseDate(value, isEnd = false) {
+        const text = (value || '').trim();
+        if (!text) return null;
+        // Accept YYYY-MM-DD, YYYY-MM-DD HH:MM, or ISO with Pakistan offset.
+        const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?(?:\+05:00)?)?$/.exec(text);
         if (!m) return NaN;
-        const [,y,mo,d,h,mi] = m;
-        const iso = `${y}-${mo}-${d}T${h}:${mi}:00+05:00`;
-        const ms = Date.parse(iso);
+        const [, y, mo, d, hh, mm, ss] = m;
+        const h = hh ?? (isEnd ? '23' : '00');
+        const mi = mm ?? (isEnd ? '59' : '00');
+        const sec = ss ?? (isEnd ? '59' : '00');
+        const local = `${y}-${mo}-${d}T${h}:${mi}:${sec}`;
+        const ms = Date.parse(`${local}+05:00`);
         if (!Number.isFinite(ms)) return NaN;
-        const pk = new Date(ms + 5 * 3600000).toISOString().slice(0,16);
-        return pk === `${y}-${mo}-${d}T${h}:${mi}` ? ms : NaN;
+        return new Date(ms + 5 * 3600000).toISOString().slice(0,19) === local ? ms : NaN;
       }
       tick() {
-        const now = Date.now(), start = this.parseDate(this.dataset.start), end = this.parseDate(this.dataset.end);
+        const now = Date.now();
+        const immediate = this.dataset.immediate === 'true';
+        const start = immediate ? null : this.parseDate(this.dataset.start);
+        const end = this.parseDate(this.dataset.end, true);
         const invalid = Number.isNaN(start) || Number.isNaN(end) || (start !== null && end !== null && end <= start);
         const pending = !invalid && start !== null && now < start;
         const ended = !invalid && end !== null && now >= end;
         const disabled = this.dataset.enabled !== 'true';
-        this.hidden = !this.editor && (disabled || invalid || pending || (ended && this.dataset.hideExpired === 'true'));
+        this.hidden = !this.editor && (disabled || (!immediate && (invalid || pending)) || (ended && this.dataset.hideExpired === 'true'));
+        this.dataset.campaignActive = String(!disabled && !invalid && !pending && !ended);
         const note = this.querySelector('[data-kwfs-note]');
         if (note && this.editor) {
-          const msg = disabled ? 'Section is OFF — only visible in the editor.' : invalid ? 'Check sale dates. Use YYYY-MM-DD HH:MM (Pakistan time); end must be later than start.' : pending ? 'Scheduled — storefront section is hidden until start time.' : ended ? 'Sale ended. Check the expiry setting.' : '';
+          const msg = disabled ? 'Section OFF — editor only.' : invalid ? (immediate ? 'Invalid end date — section visible without countdown. Correct the date before advertising a timed discount.' : 'Invalid schedule — check dates or enable Show immediately.') : pending ? 'Scheduled — hidden until start time. Turn on Show immediately for testing.' : ended ? 'Sale ended. Update the end date or turn off Hide section after sale ends.' : '';
           note.hidden = !msg;
           if (note.textContent !== msg) note.textContent = msg;
         }
@@ -277,16 +298,23 @@
       "content": "Schedule — Pakistan time (PKT)"
     },
     {
+      "type": "checkbox",
+      "id": "show_immediately",
+      "label": "Show immediately (ignore start date)",
+      "default": true,
+      "info": "ON for immediate display/testing. OFF to follow the scheduled start. End date and expiry setting still apply."
+    },
+    {
       "type": "text",
       "id": "start_at",
       "label": "Start date and time",
-      "info": "YYYY-MM-DD HH:MM. Leave blank to start immediately."
+      "info": "Pakistan time. YYYY-MM-DD HH:MM, YYYY-MM-DD, or ISO +05:00. Leave blank to start immediately."
     },
     {
       "type": "text",
       "id": "end_at",
       "label": "End date and time",
-      "info": "YYYY-MM-DD HH:MM. Leave blank for no expiry or countdown."
+      "info": "Pakistan time. YYYY-MM-DD HH:MM or YYYY-MM-DD. Date only ends at 23:59:59. Leave blank for no expiry/countdown."
     },
     {
       "type": "checkbox",
@@ -360,8 +388,33 @@
     {
       "type": "checkbox",
       "id": "show_discount",
-      "label": "Show actual discount badges",
+      "label": "Show discount badges",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "discount_source",
+      "label": "Discount badge source",
+      "options": [
+        {
+          "value": "compare",
+          "label": "Actual compare-at prices"
+        },
+        {
+          "value": "checkout",
+          "label": "Automatic discount at checkout"
+        }
+      ],
+      "default": "compare",
+      "info": "Checkout mode is display only. Configure the matching automatic product discount in Shopify admin first."
+    },
+    {
+      "type": "number",
+      "id": "checkout_discount_percent",
+      "label": "Automatic checkout discount (%)",
+      "default": 0,
+      "info": "Only enter the real percentage configured for this collection. 0 disables the badge. Does not change prices.",
+      "visible_if": "{{ section.settings.discount_source == 'checkout' }}"
     },
     {
       "type": "checkbox",
