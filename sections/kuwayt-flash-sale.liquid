@@ -48,7 +48,7 @@
       {% endif %}
     </div>
     <p class="kwfs-editor-note" data-kwfs-note hidden></p>
-    {% if section.settings.show_discount and section.settings.discount_source == 'checkout' %}
+    {% if section.settings.discount_source == 'checkout' %}
       {% assign campaign_percent = section.settings.checkout_discount_percent | default: 0 | at_least: 0 | at_most: 100 %}
     {% endif %}
     {% if sale_collection != blank and sale_collection.products_count > 0 %}
@@ -77,6 +77,33 @@
                 {% endif %}
               {% endif %}
               {% content_for 'block', type: '_product-card', id: 'static-product-card', closest.product: product, product_view_context: 'collection' %}
+              {% if section.settings.show_checkout_cut_price and section.settings.discount_source == 'checkout' and campaign_percent > 0 and product.available %}
+                {% liquid
+                  assign base_price = nil
+                  for variant in product.variants
+                    if variant.available
+                      if base_price == nil or variant.price < base_price
+                        assign base_price = variant.price
+                      endif
+                    endif
+                  endfor
+                  if base_price != nil
+                    assign discount_amount = base_price | times: campaign_percent | divided_by: 100.0 | round
+                    assign checkout_price = base_price | minus: discount_amount
+                  endif
+                %}
+                {% if base_price != nil and discount_amount > 0 %}
+                  <template data-kwfs-cut-template>
+                    <div class="kwfs-cut-price">
+                      <div class="kwfs-cut-values">
+                        <s class="kwfs-original-price">{% unless product.has_only_default_variant %}From {% endunless %}{{ base_price | money }}</s>
+                        <strong class="kwfs-final-price">{% unless product.has_only_default_variant %}From {% endunless %}{{ checkout_price | money }}</strong>
+                      </div>
+                      <small class="kwfs-cut-caption">Estimated price at checkout</small>
+                    </div>
+                  </template>
+                {% endif %}
+              {% endif %}
             </div>
           {% endfor %}
         </div>
@@ -107,6 +134,15 @@
   .kwfs .kwfs-grid { display:grid!important; grid-template-columns:repeat(var(--kwfs-cols),minmax(0,1fr))!important; gap:var(--kwfs-gap)!important; width:100%; }
   .kwfs .kwfs-item { min-width:0; position:relative; }
   .kwfs .kwfs-discount { position:absolute; z-index:4; top:10px; right:10px; background:var(--kwfs-accent); color:var(--kwfs-header); padding:4px 7px; font-size:11px; line-height:1.2; font-weight:800; border-radius:6px; pointer-events:none; }
+
+  /* Checkout price preview: native price is restored when campaign ends. */
+  .kwfs .kwfs-cut-price { display:none; min-width:0; text-align:left; margin-block:3px; }
+  .kwfs[data-campaign-active="true"] .kwfs-cut-price { display:block; }
+  .kwfs[data-campaign-active="true"] .kwfs-cut-price + product-price { display:none!important; }
+  .kwfs .kwfs-cut-values { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 8px; }
+  .kwfs .kwfs-original-price { color:#58666a; font-size:12px; font-weight:500; text-decoration:line-through; }
+  .kwfs .kwfs-final-price { color:#008C95; font-size:clamp(15px,1.25vw,20px); font-weight:850; }
+  .kwfs .kwfs-cut-caption { display:block; color:#58666a; font-size:10px; line-height:1.3; margin-top:3px; }
   .kwfs .kwfs-checkout-discount { display:none; text-align:center; }
   .kwfs[data-campaign-active="true"] .kwfs-checkout-discount { display:block; }
   .kwfs .kwfs-checkout-discount small { display:block; font-size:9px; font-weight:700; }
@@ -162,7 +198,14 @@
       cards() { return Array.from(this.grid?.children || []).filter(el => el.hasAttribute('data-kwfs-product')); }
       update() {
         const cards = this.cards();
-        cards.forEach((card, i) => { card.hidden = i >= this.visible; });
+        cards.forEach((card, i) => {
+          card.hidden = i >= this.visible;
+          const template = card.querySelector('template[data-kwfs-cut-template]');
+          const nativePrice = card.querySelector('product-price');
+          if (template && nativePrice && !card.querySelector('.kwfs-cut-price')) {
+            nativePrice.before(template.content.cloneNode(true));
+          }
+        });
         if (this.button) this.button.hidden = this.dataset.loadMore !== 'true' || (cards.length <= this.visible && !this.next);
       }
       parseDate(value, isEnd = false) {
@@ -414,6 +457,14 @@
       "label": "Automatic checkout discount (%)",
       "default": 0,
       "info": "Only enter the real percentage configured for this collection. 0 disables the badge. Does not change prices.",
+      "visible_if": "{{ section.settings.discount_source == 'checkout' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_checkout_cut_price",
+      "label": "Show automatic checkout cut price",
+      "default": false,
+      "info": "Display only. Enable after testing a matching unconditional percentage discount in Shopify checkout. Disable if the actual discount changes. Variant products show a From estimate.",
       "visible_if": "{{ section.settings.discount_source == 'checkout' }}"
     },
     {
