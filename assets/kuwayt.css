@@ -3450,3 +3450,29 @@ product-card .kw-wish-heart,
   visibility: hidden !important;
   pointer-events: none !important;
 }
+/* KUWAYT Flash Sale Equal Images */
+
+.kwfs .kwfs-item .card-gallery {
+  --gallery-aspect-ratio: 1 !important;
+  aspect-ratio: 1 / 1 !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+}
+
+.kwfs .kwfs-item .product-media-container {
+  aspect-ratio: 1 / 1 !important;
+  width: 100% !important;
+}
+
+.kwfs .kwfs-item .product-media__image {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  background: #FFFFFF;
+}
+
+.kwfs .kwfs-item .product-card {
+  height: 100% !important;
+}
