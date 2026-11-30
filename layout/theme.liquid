@@ -353,6 +353,73 @@
 
 })();
 </script>
+<!-- KUWAYT Wishlist Start -->
+<style>
+.kw-wish-host{position:relative}
+.kw-wish-heart{position:absolute;top:8px;right:8px;z-index:8;width:34px;height:34px;padding:0;border:1px solid #DCE8E9;border-radius:50%;background:#fff;color:#002E35;font-size:23px;line-height:1;cursor:pointer;box-shadow:0 3px 10px #0002}
+.kw-wish-heart.active{background:#002E35;color:#FFD126}
+#kw-wish-open{position:fixed;bottom:25px;left:15px;z-index:90;background:#002E35;color:#FFD126;border:2px solid #FFD126;border-radius:50px;padding:10px 16px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 5px 20px #0003}
+#kw-wish-panel{position:fixed;inset:0 0 0 auto;margin:0;width:min(380px,100%);height:100dvh;max-width:100%;max-height:100dvh;padding:0;border:0;background:#F4F8F8;color:#002E35;box-sizing:border-box;overflow:auto}
+#kw-wish-panel::backdrop{background:#0007}
+.kw-wish-header{display:flex;align-items:center;justify-content:space-between;padding:20px;background:#002E35;color:#FFD126;font-size:20px;font-weight:800}
+#kw-wish-close{background:transparent;color:white;border:0;font-size:28px;cursor:pointer}
+#kw-wish-list{padding:15px}
+.kw-wish-item{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px;border:1px solid #DCE8E9;border-radius:12px;background:white}
+.kw-wish-item a{flex:1;color:#002E35;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.kw-wish-item button{border:0;border-radius:8px;padding:9px;background:#F4F8F8;color:#C62828;cursor:pointer}
+#kw-wish-current{margin:15px;padding:12px;background:#FFD126;color:#002E35;border:0;border-radius:25px;font-weight:800;cursor:pointer}
+@media(max-width:749px){#kw-wish-open{bottom:calc(80px + env(safe-area-inset-bottom,0px));left:12px;font-size:12px}.kw-wish-heart{width:29px;height:29px;font-size:20px}}
+</style>
+<button id="kw-wish-open" type="button">♡ Wishlist (<span id="kw-wish-count">0</span>)</button>
+<dialog id="kw-wish-panel" aria-label="My wishlist">
+  <div class="kw-wish-header"><span>♡ My Wishlist</span><button id="kw-wish-close" type="button" aria-label="Close wishlist">×</button></div>
+  {% if request.page_type == 'product' %}<button id="kw-wish-current" type="button">♡ Save this product</button>{% endif %}
+  <div id="kw-wish-list"></div>
+</dialog>
+<script>
+(function(){
+  const key='kuwayt_wishlist_v1';
+  const saved=Object.create(null);
+  try{Object.assign(saved,JSON.parse(localStorage.getItem(key)||'{}')||{});}catch(e){}
+  const panel=document.getElementById('kw-wish-panel');
+  const list=document.getElementById('kw-wish-list');
+  const count=document.getElementById('kw-wish-count');
+  const current=document.getElementById('kw-wish-current');
+  function productPath(href){
+    try{const url=new URL(href,location.href);if(url.origin!==location.origin)return null;const match=url.pathname.match(/^(.*?)\/products\/([^/]+)\/?$/);if(!match)return null;const prefix=match[1].split('/collections/')[0];return prefix+'/products/'+match[2];}catch(e){return null;}
+  }
+  function state(button,url){const active=!!saved[url];button.classList.toggle('active',active);button.textContent=active?'♥':'♡';button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',active?'Remove from wishlist':'Add to wishlist');}
+  function render(){
+    const items=Object.values(saved).filter(item=>item&&typeof item.url==='string'&&productPath(item.url));count.textContent=items.length;list.replaceChildren();
+    if(!items.length)list.textContent='Your wishlist is empty. Save your favourite products!';
+    items.forEach(item=>{const row=document.createElement('div');row.className='kw-wish-item';const link=document.createElement('a');link.href=productPath(item.url);link.textContent=item.title;const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.onclick=()=>{delete saved[item.url];persist();};row.append(link,remove);list.appendChild(row);});
+    document.querySelectorAll('.kw-wish-heart').forEach(button=>state(button,button.dataset.product));
+    {% if request.page_type == 'product' %}
+      if(current){const active=!!saved[productPath({{ product.url | json }})];current.textContent=active?'♥ Remove this product':'♡ Save this product';current.setAttribute('aria-pressed',String(active));}
+    {% endif %}
+  }
+  function persist(){try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}render();}
+  function toggle(url,title){if(!url)return;if(saved[url])delete saved[url];else saved[url]={url,title};persist();}
+  function addHearts(){document.querySelectorAll('product-card, .resource-list__item').forEach(card=>{
+    if(card.matches('.resource-list__item')&&card.querySelector('product-card'))return;
+    if(card.querySelector('.kw-wish-heart'))return;
+    const link=Array.from(card.querySelectorAll('a[href]')).find(a=>productPath(a.href));if(!link)return;
+    const url=productPath(link.href);const title=card.querySelector('.product-card__title,h3,h4')?.textContent.trim()||link.textContent.trim()||url.split('/').pop().replace(/-/g,' ');
+    if(getComputedStyle(card).position==='static')card.classList.add('kw-wish-host');
+    const button=document.createElement('button');button.type='button';button.className='kw-wish-heart';button.dataset.product=url;state(button,url);
+    button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();toggle(url,title);});card.appendChild(button);
+  });}
+  document.getElementById('kw-wish-open').onclick=()=>{render();if(!panel.open)panel.showModal();};
+  document.getElementById('kw-wish-close').onclick=()=>panel.close();
+  {% if request.page_type == 'product' %}
+    if(current)current.onclick=()=>toggle(productPath({{ product.url | json }}),{{ product.title | json }});
+  {% endif %}
+  addHearts();render();let queued=false;
+  new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;addHearts();});}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<!-- KUWAYT Wishlist End -->
+
 
 </body>
 </html>
