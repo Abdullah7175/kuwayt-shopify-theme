@@ -3476,3 +3476,32 @@ product-card .kw-wish-heart,
 .kwfs .kwfs-item .product-card {
   height: 100% !important;
 }
+/* KUWAYT Flash Sale Mobile Alignment Fix */
+
+@media screen and (max-width: 749px) {
+
+  #MainContent kw-flash-sale.kwfs {
+    width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-inline: 0 !important;
+    box-sizing: border-box !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #MainContent .kwfs > * {
+    grid-column: 1 / -1 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  #MainContent .kwfs .kwfs-grid {
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    width: 100% !important;
+  }
+
+}
