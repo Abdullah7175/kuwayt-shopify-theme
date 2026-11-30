@@ -523,6 +523,150 @@ body.kw-j-product-ready #kw-wish-current {display:none!important;}
 })();
 </script>
 <!-- KUWAYT J-style Wishlist Integration End -->
+<!-- KUWAYT Product Sale Price Sync V1: paste once before </body> -->
+{% if request.page_type == 'product' and product != blank %}
+<style>
+  #MainContent .product-details product-price.kw-pdp-sale-active :is(.price,.compare-at-price,.unit-price):not(.kw-pdp-sale-preview *) {display:none!important;}
+  #MainContent .product-details product-price .kw-pdp-sale-preview {display:grid;gap:6px;margin-bottom:6px;}
+  .kw-pdp-sale-top {display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  .kw-pdp-sale-original {font-size:16px;color:#64757b;text-decoration:line-through;}
+  .kw-pdp-sale-badge {background:#FFD126;color:#002E35;border-radius:7px;padding:4px 9px;font-size:12px;font-weight:800;}
+  .kw-pdp-sale-final {font-size:var(--kw-price,32px);line-height:1.2;font-weight:850;color:var(--kw-color,#008C95);overflow-wrap:anywhere;}
+  .kw-pdp-sale-saving {font-size:13px;font-weight:650;color:#00727b;}
+  .kw-pdp-sale-caption {font-size:12px;color:#58666a;line-height:1.4;}
+  @media(max-width:749px) {.kw-pdp-sale-original {font-size:14px;} .kw-pdp-sale-final {font-size:var(--kw-price,26px);} }
+</style>
+<script type="application/json" id="kw-pdp-sale-data">
+{
+  "collections": {{ product.collections | map: 'handle' | json }},
+  "currency": {{ cart.currency.iso_code | default: shop.currency | json }},
+  "root": {{ routes.root_url | json }},
+  "singleVariant": {% if product.has_only_default_variant %}true{% else %}false{% endif %},
+  "initial": {{ product.selected_or_first_available_variant.id | json }},
+  "variants": [
+    {% for variant in product.variants %}
+      {"id": {{ variant.id | json }}, "price": {{ variant.price | json }}, "available": {{ variant.available | json }}}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+<script>
+(function () {
+  if (window.kuwaytProductSaleSync) return;
+  window.kuwaytProductSaleSync = true;
+  const dataEl = document.getElementById('kw-pdp-sale-data');
+  if (!dataEl) return;
+  let data;
+  try { data = JSON.parse(dataEl.textContent); } catch (_) { return; }
+  if (!Array.isArray(data.collections) || !data.collections.length) return;
+  const variants = new Map(data.variants.map(v => [String(v.id), v]));
+  let campaigns = [], requestNumber = 0, lastHost = null;
+
+  function parseDate(value, isEnd = false) {
+    const text = (value || '').trim();
+    if (!text) return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?(?:\+05:00)?)?$/.exec(text);
+    if (!m) return NaN;
+    const [, y, mo, d, hh, mm, ss] = m;
+    const local = `${y}-${mo}-${d}T${hh ?? (isEnd ? '23' : '00')}:${mm ?? (isEnd ? '59' : '00')}:${ss ?? (isEnd ? '59' : '00')}`;
+    const ms = Date.parse(`${local}+05:00`);
+    return Number.isFinite(ms) && new Date(ms + 5 * 3600000).toISOString().slice(0,19) === local ? ms : NaN;
+  }
+
+  function active(c, now = Date.now()) {
+    const start = c.immediate === 'true' ? null : parseDate(c.start);
+    const end = parseDate(c.end, true);
+    const p = Number(c.kwCampaignPercent);
+    return c.enabled === 'true' && c.kwCampaignSource === 'checkout' &&
+      c.kwCampaignCut === 'true' && c.kwCampaignProduct === 'true' &&
+      data.collections.includes(c.kwCampaignCollection) &&
+      Number.isFinite(p) && p > 0 && p <= 100 &&
+      !Number.isNaN(start) && !Number.isNaN(end) &&
+      !(start !== null && end !== null && end <= start) &&
+      (start === null || now >= start) && (end === null || now < end);
+  }
+
+  function clear(host) {
+    if (!host) return;
+    host.classList.remove('kw-pdp-sale-active');
+    host.querySelectorAll('.kw-pdp-sale-preview').forEach(el => el.remove());
+  }
+
+  function format(cents) {
+    const code = data.currency || 'PKR';
+    if (code === 'PKR') return 'Rs.' + new Intl.NumberFormat('en-PK', {minimumFractionDigits:2,maximumFractionDigits:2}).format(cents / 100);
+    return new Intl.NumberFormat(undefined, {style:'currency', currency:code}).format(cents / 100);
+  }
+
+  function update() {
+    const details = document.querySelector('#MainContent .product-information__grid .product-details');
+    const host = details?.querySelector('product-price');
+    if (lastHost && lastHost !== host) clear(lastHost);
+    lastHost = host || null;
+    if (!host) return;
+    // If several eligible campaigns overlap, avoid guessing the applicable discount.
+    const eligible = campaigns.filter(c => active(c));
+    const campaign = eligible.length === 1 ? eligible[0] : null;
+    const form = details.querySelector('form[action*="/cart/add"]');
+    const input = form?.querySelector('[name="id"]');
+    const id = input?.value || (data.singleVariant ? String(data.initial) : '');
+    const variant = variants.get(String(id));
+    const submit = form?.querySelector('.add-to-cart-button, button[name="add"]');
+    if (!campaign || !variant?.available || !host.querySelector('.price') || host.querySelector('.unit-price') || submit?.disabled || submit?.getAttribute('aria-disabled') === 'true') { clear(host); return; }
+    const base = Number(variant.price);
+    const pct = Number(campaign.kwCampaignPercent);
+    const saving = Math.round(base * pct / 100);
+    if (!Number.isFinite(base) || saving <= 0 || saving > base) { clear(host); return; }
+    const signature = [id, base, pct, campaign.kwCampaignBadge, data.currency].join(':');
+    let box = host.querySelector('.kw-pdp-sale-preview');
+    if (box?.dataset.signature === signature) {host.classList.add('kw-pdp-sale-active'); return;}
+    clear(host);
+    try {
+      box = document.createElement('div');
+      box.className = 'kw-pdp-sale-preview';
+      box.dataset.signature = signature;
+      const top = document.createElement('div'); top.className = 'kw-pdp-sale-top';
+      const old = document.createElement('s'); old.className = 'kw-pdp-sale-original'; old.textContent = format(base); top.append(old);
+      if (campaign.kwCampaignBadge === 'true') {
+        const badge = document.createElement('span'); badge.className = 'kw-pdp-sale-badge'; badge.textContent = pct + '% OFF'; top.append(badge);
+      }
+      const price = document.createElement('strong'); price.className = 'kw-pdp-sale-final'; price.textContent = format(base-saving);
+      const save = document.createElement('span'); save.className = 'kw-pdp-sale-saving'; save.textContent = 'You save ' + format(saving);
+      const note = document.createElement('small'); note.className = 'kw-pdp-sale-caption'; note.textContent = 'Estimated price at checkout · Automatic discount';
+      box.append(top, price, save, note); host.prepend(box); host.classList.add('kw-pdp-sale-active');
+    } catch (_) { clear(host); }
+  }
+
+  async function refreshCampaigns() {
+    const seq = ++requestNumber;
+    campaigns = []; update();
+    try {
+      const url = new URL(data.root || '/', location.origin);
+      if (url.origin !== location.origin) return;
+      const current = new URL(location.href);
+      if (current.searchParams.has('preview_theme_id')) url.searchParams.set('preview_theme_id', current.searchParams.get('preview_theme_id'));
+      const response = await fetch(url.href, {credentials:'same-origin', cache:'no-store'});
+      if (!response.ok) return;
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      if (seq !== requestNumber) return;
+      campaigns = Array.from(doc.querySelectorAll('kw-flash-sale[data-kw-campaign-collection]'), el => ({...el.dataset}));
+      update();
+    } catch (_) { if (seq === requestNumber) { campaigns = []; update(); } }
+  }
+
+  refreshCampaigns();
+  // Variant selection and native price component refreshes can be asynchronous.
+  // Also restores regular pricing at the scheduled end, without a page reload.
+  const timer = setInterval(update, 500);
+  document.addEventListener('change', () => requestAnimationFrame(update));
+  window.addEventListener('pageshow', event => { if (event.persisted) refreshCampaigns(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshCampaigns(); });
+  // Periodically verify the current storefront campaign while the page is open.
+  setInterval(() => { if (!document.hidden) refreshCampaigns(); }, 300000);
+})();
+</script>
+{% endif %}
+<!-- KUWAYT Product Sale Price Sync End -->
 
 
 </body>
