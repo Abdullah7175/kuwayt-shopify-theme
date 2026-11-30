@@ -3422,3 +3422,17 @@ shopify-account {
     font-size: 18px !important;
   }
 }
+/* KUWAYT Wishlist Badge Fix */
+
+#header-component .kw-j-wish-header
+.kw-j-wish-badge {
+  top: 3px !important;
+  right: 3px !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  background: #008C95 !important;
+  color: #FFFFFF !important;
+  font-size: 11px !important;
+  border-radius: 50% !important;
+  z-index: 10;
+}
