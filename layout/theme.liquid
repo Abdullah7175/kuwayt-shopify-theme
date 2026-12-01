@@ -682,6 +682,64 @@ document.addEventListener('click', function(e) {
   }
 }, true);
 </script>
+<!-- KUWAYT Categories Final Fix -->
+<style>
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"])
+> .menu-list__disclosure {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  color: #009EAA !important;
+  cursor: pointer !important;
+}
 
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"])
+> .menu-list__disclosure svg {
+  display: none !important;
+}
+
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"])
+> .menu-list__disclosure::after {
+  content: "" !important;
+  display: block !important;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #009EAA;
+  border-bottom: 2px solid #009EAA;
+  transform: rotate(45deg);
+  margin-top: -5px;
+}
+</style>
+
+<script>
+document.addEventListener('click', function(e) {
+  const link = e.target.closest(
+    '#header-component .menu-list__link'
+  );
+
+  if (!link) return;
+  if (link.textContent.trim().toLowerCase()
+      !== 'categories') return;
+
+  const trigger = link.closest('.menu-list__trigger');
+  const button = trigger?.querySelector(
+    '.menu-list__disclosure'
+  );
+
+  if (!button) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+  button.click();
+}, true);
+</script>
+<!-- KUWAYT Categories Final Fix End -->
 </body>
 </html>
