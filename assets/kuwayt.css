@@ -3505,3 +3505,27 @@ product-card .kw-wish-heart,
   }
 
 }
+/* KUWAYT Categories Arrow Alignment */
+
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"]) {
+  position: relative !important;
+  width: fit-content !important;
+}
+
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"])
+> .menu-list__link {
+  padding-right: 48px !important;
+}
+
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"])
+> .menu-list__disclosure {
+  position: absolute !important;
+  right: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
+  z-index: 2 !important;
+}
