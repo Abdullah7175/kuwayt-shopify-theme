@@ -3613,3 +3613,22 @@ product-card .kw-wish-heart,
   }
 }
 
+
+/* KUWAYT: preserve pointer hit area between category trigger and flyout. */
+@media screen and (min-width: 750px) {
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu {
+    pointer-events: auto !important;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .menu-list__submenu-inner {
+    pointer-events: auto !important;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]):has(> .menu-list__trigger > .menu-list__disclosure[aria-expanded="true"]) > .menu-list__trigger::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 16px;
+    pointer-events: auto;
+  }
+}
