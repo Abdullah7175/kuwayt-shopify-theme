@@ -541,6 +541,27 @@
 
 /* END KUWAYT FINAL DESKTOP WIDTH CORRECTION */
 /* END KUWAYT FULL WIDTH FIX */
+      /* Contextual categories on both desktop and mobile */
+      #MainContent .kwc-category-nav__parent { margin: 0 0 8px; font-size: 13px; font-weight: 650; }
+      #MainContent .kwc-category-nav__parent a { color: #008C95; text-decoration: none; }
+      #MainContent .kwc-category-nav__parent a:hover { text-decoration: underline; }
+      @media (min-width:750px) {
+        #MainContent .product-grid-container > .collection-wrapper:has(> .kwc-category-nav) {
+          display: grid !important; grid-template-columns: minmax(0,var(--kwc-sidebar-width,220px)) minmax(0,1fr) !important;
+          gap: 14px var(--kwc-sidebar-gap,20px) !important; grid-template-rows: auto 1fr !important; align-items: start;
+        }
+        #MainContent .product-grid-container > .collection-wrapper > .kwc-category-nav { grid-column: 1 !important; grid-row: 1 / 3 !important; }
+        #MainContent .product-grid-container > .collection-wrapper:has(> .kwc-category-nav) > .facets-controls-wrapper:not(.facets-mobile-wrapper) { grid-column: 2 !important; grid-row: 1 !important; }
+        #MainContent .product-grid-container > .collection-wrapper:has(> .kwc-category-nav) > .main-collection-grid { grid-column: 2 !important; grid-row: 2 !important; }
+      }
+      @media (max-width:749px) {
+        #MainContent .collection-wrapper > .kwc-category-nav { display: block !important; grid-column: 1 / -1 !important; min-width: 0; margin: 0 12px 12px; padding: 12px; border: 1px solid #DCE8E9; border-radius: 12px; background: white; }
+        #MainContent .kwc-category-nav__heading { font-size: 15px; margin: 0 0 7px; color: #002E35; }
+        #MainContent .kwc-category-nav__list { display: flex; overflow-x: auto; gap: 8px; padding: 2px 0 5px; margin: 0; list-style: none; }
+        #MainContent .kwc-category-nav__list li { flex: 0 0 auto; }
+        #MainContent .kwc-category-nav__link { display: block; padding: 8px 12px; color: #002E35; border: 1px solid #DCE8E9; border-radius: 8px; white-space: nowrap; text-decoration: none; font-size: 13px; }
+        #MainContent .kwc-category-nav__link[aria-current="page"] { border-color: #008C95; background: #F4F8F8; }
+      }
     </style>
   {% endif %}
 
@@ -551,18 +572,39 @@
         <nav class="kwc-category-nav" aria-label="{{ section.settings.category_heading | escape }}" data-kwc-owner="{{ section.id }}">
           {%- liquid
             assign category_links = nil
-            for root_link in section.settings.category_menu.links
-              if root_link.type == 'collection_link' and root_link.object.handle == collection.handle
-                assign category_links = root_link.links
-                break
+            assign category_parent = nil
+            assign navigation = section.settings.category_menu
+            if navigation == blank
+              assign navigation = linklists['categories']
+            endif
+            assign current_key = collection.handle | remove: '-1' | replace: 'apperal', 'apparel' | replace: 'stationary', 'stationery' | replace: 'electronic-appliances', 'electronics-appliances'
+            for root_link in navigation.links
+              if root_link.type == 'collection_link'
+                assign parent_links = navigation.links
+              else
+                assign parent_links = root_link.links
               endif
-              for child_link in root_link.links
-                if child_link.type == 'collection_link' and child_link.object.handle == collection.handle
-                  assign category_links = child_link.links
-                  break
+              for parent_link in parent_links
+                if parent_link.type == 'collection_link'
+                  assign parent_key = parent_link.object.handle | remove: '-1' | replace: 'apperal', 'apparel' | replace: 'stationary', 'stationery' | replace: 'electronic-appliances', 'electronics-appliances'
+                  if parent_link.object.handle == collection.handle or parent_key == current_key
+                    assign category_parent = parent_link
+                    assign category_links = parent_link.links
+                    break
+                  endif
+                  for child_link in parent_link.links
+                    if child_link.type == 'collection_link' and child_link.object.handle == collection.handle
+                      assign category_parent = parent_link
+                      assign category_links = parent_link.links
+                      break
+                    endif
+                  endfor
+                  if category_parent != nil
+                    break
+                  endif
                 endif
               endfor
-              if category_links != nil
+              if category_parent != nil
                 break
               endif
             endfor
@@ -586,6 +628,7 @@
           {% if subcategory_items != blank %}
             <div class="kwc-sidebar-group">
               <h2 class="kwc-category-nav__heading">{{ section.settings.category_heading | escape }}</h2>
+              {% if category_parent != nil %}<p class="kwc-category-nav__parent"><a href="{{ category_parent.url | escape }}">{{ category_parent.title | escape }}</a></p>{% endif %}
               <ul class="kwc-category-nav__list" role="list">{{ subcategory_items }}</ul>
             </div>
           {% endif %}
@@ -642,28 +685,33 @@ if (!customElements.get('kw-collection-navigation-v4')) {
       };
       this.observer = new MutationObserver(this.queue);
       this.observer.observe(this.main, {childList: true, subtree: true, attributes: true, attributeFilter: ['class']});
+      this.media = window.matchMedia('(min-width: 750px)');
+      this.media.addEventListener('change', this.queue);
       this.queue();
     }
     mountNavigation() {
       if (!this.isConnected) return;
-      const sidebar = this.main.querySelector('.collection-wrapper > div.facets-block-wrapper--vertical:not(.hidden)');
+      const wrapper = this.main.querySelector('.collection-wrapper');
+      const sidebar = this.media?.matches ? wrapper?.querySelector(':scope > div.facets-block-wrapper--vertical:not(.hidden)') : null;
+      const target = sidebar || wrapper;
       const template = this.querySelector('template');
-      if (!sidebar || !template || !template.content.querySelector('a, .kwc-category-nav__note')) {
+      if (!target || !template || !template.content.querySelector('a, .kwc-category-nav__note')) {
         this.navigation?.remove();
         this.navigation = null;
         return;
       }
-      if (this.navigation?.parentElement === sidebar) return;
+      if (this.navigation?.parentElement === target) return;
       this.navigation?.remove();
       const nav = template.content.firstElementChild.cloneNode(true);
-      for (const old of sidebar.querySelectorAll(':scope > .kwc-category-nav')) {
+      for (const old of target.querySelectorAll(':scope > .kwc-category-nav')) {
         if (old.dataset.kwcOwner === this.dataset.owner) old.remove();
       }
-      sidebar.prepend(nav);
+      target.prepend(nav);
       this.navigation = nav;
     }
     disconnectedCallback() {
       this.observer?.disconnect();
+      this.media?.removeEventListener('change', this.queue);
       if (this.frame) cancelAnimationFrame(this.frame);
       this.frame = 0;
       this.navigation?.remove();
@@ -910,7 +958,7 @@ if (!customElements.get('kw-collection-navigation-v4')) {
       "type": "link_list",
       "id": "category_menu",
       "label": "Optional nested subcategory menu",
-      "info": "Only children of the current collection appear. No main menu fallback."
+      "info": "Choose a nested menu. Defaults to Categories; child pages show sibling subcategories."
     },
     {
       "type": "text",
@@ -1097,3 +1145,4 @@ if (!customElements.get('kw-collection-navigation-v4')) {
   ]
 }
 {% endschema %}
+

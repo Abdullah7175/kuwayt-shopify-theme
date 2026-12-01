@@ -288,7 +288,7 @@
         "tile_NgHzmF": {
           "type": "tile",
           "settings": {
-            "title": "Fashion & Apperal",
+            "title": "Fashion & Apparel",
             "collection": "fashion-apperal",
             "handle": "Fashion & Apperal",
             "link": "shopify://collections/fashion-apperal",
@@ -299,7 +299,7 @@
         "tile_hgUkFb": {
           "type": "tile",
           "settings": {
-            "title": "Event & Gifting",
+            "title": "Events & Gifting",
             "collection": "events-gifting-1",
             "handle": "Event & Gifting",
             "link": "shopify://collections/events-gifting-1",
@@ -331,7 +331,7 @@
         "tile_TqKBLn": {
           "type": "tile",
           "settings": {
-            "title": "Books & Stationary",
+            "title": "Books & Stationery",
             "collection": "books-stationary",
             "handle": "Books & Stationary",
             "link": "shopify://collections/books-stationary",
@@ -352,7 +352,7 @@
         "tile_4BXgEw": {
           "type": "tile",
           "settings": {
-            "title": "Electronic & Appliances",
+            "title": "Electronics & Appliances",
             "collection": "electronic-appliances",
             "handle": "Electronic & Appliancs",
             "link": "shopify://collections/electronic-appliances",
@@ -384,7 +384,7 @@
         "accessories": {
           "type": "tile",
           "settings": {
-            "title": "Home & Kitchen",
+            "title": "Home & Kitchen Storage",
             "collection": "home-kitchen-storage",
             "handle": "Home & Kitchen",
             "link": "shopify://collections/home-kitchen-storage",
@@ -404,10 +404,10 @@
         "clothing": {
           "type": "tile",
           "settings": {
-            "title": "Vehicle Cleaning",
-            "collection": "vehicle-cleaning",
-            "handle": "Vehicle Cleaning",
-            "link": "",
+            "title": "Health & Wellness",
+            "collection": "health-beauty-1",
+            "handle": "health-beauty-1",
+            "link": "shopify://collections/health-beauty-1",
             "manual_url": ""
           }
         }
