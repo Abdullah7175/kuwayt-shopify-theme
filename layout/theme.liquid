@@ -741,5 +741,40 @@ document.addEventListener('click', function(e) {
 }, true);
 </script>
 <!-- KUWAYT Categories Final Fix End -->
+<style>
+/* KUWAYT Categories Inside Arrow Fix */
+
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"])
+> a.menu-list__link {
+  position: relative !important;
+  padding-left: 24px !important;
+  padding-right: 48px !important;
+  box-sizing: border-box !important;
+}
+
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"])
+> a.menu-list__link::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  right: 18px !important;
+  top: 50% !important;
+  width: 9px !important;
+  height: 9px !important;
+  border: 0 !important;
+  border-right: 2px solid #009EAA !important;
+  border-bottom: 2px solid #009EAA !important;
+  transform: translateY(-70%) rotate(45deg) !important;
+  pointer-events: none !important;
+}
+
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"])
+> button.menu-list__disclosure {
+  display: none !important;
+}
+</style>
 </body>
 </html>
