@@ -3529,3 +3529,87 @@ product-card .kw-wish-heart,
   margin: 0 !important;
   z-index: 2 !important;
 }
+/* KUWAYT: two-level category flyout (uses the editable Shopify Categories menu). */
+@media screen and (min-width: 750px) {
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu {
+    width: min(560px, 94vw) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    pointer-events: none;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .menu-list__submenu-inner {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    pointer-events: none;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .mega-menu__list {
+    position: relative;
+    width: 280px !important;
+    max-width: 50%;
+    margin: 0 !important;
+    padding: 5px 0 !important;
+    background: #fff;
+    border: 1px solid #DCE8E9;
+    border-radius: 8px 0 0 8px;
+    box-shadow: 0 4px 16px #002e3520;
+    pointer-events: auto;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .mega-menu__column {
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .mega-menu__column > div {
+    position: static !important;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .mega-menu__column > div > a {
+    min-height: 33px;
+    padding: 7px 14px !important;
+    font-weight: 550;
+    color: #002E35 !important;
+    white-space: normal !important;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .mega-menu__nested-list {
+    display: none !important;
+    position: absolute !important;
+    top: 0;
+    left: 100%;
+    width: 100% !important;
+    min-height: 100%;
+    margin: 0 !important;
+    padding: 5px 0 !important;
+    background: white;
+    border: 1px solid #DCE8E9;
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 5px 4px 14px #002e351a;
+    pointer-events: auto;
+    z-index: 2;
+    list-style: none;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .mega-menu__column > div:is(:hover,:focus-within) > .mega-menu__nested-list {
+    display: block !important;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .mega-menu__list:has(> .mega-menu__column > div:hover) > .mega-menu__column > div:not(:hover) > .mega-menu__nested-list {
+    display: none !important;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .mega-menu__column > div:is(:hover,:focus-within) > a {
+    background: #F4F8F8 !important;
+    color: #008C95 !important;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .mega-menu__nested-list a {
+    min-height: 34px;
+    padding: 8px 14px !important;
+    white-space: normal !important;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu .mega-menu__link:not(.mega-menu__link--parent)::after {
+    content: none !important;
+    display: none !important;
+  }
+  #header-group .header__row--bottom .menu-list__list-item:has(> .menu-list__trigger > a[href="#"]) > .menu-list__submenu a:focus-visible {
+    outline: 2px solid #008C95;
+    outline-offset: -2px;
+  }
+}
+
