@@ -776,5 +776,46 @@ document.addEventListener('click', function(e) {
   display: none !important;
 }
 </style>
+<style>
+/* KUWAYT Categories Final Arrow Alignment */
+
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"])
+> a.menu-list__link {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  padding: 14px 28px !important;
+  direction: ltr !important;
+}
+
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"])
+> a.menu-list__link::after {
+  content: "" !important;
+  display: inline-block !important;
+  position: static !important;
+  inset: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 9px !important;
+  height: 9px !important;
+  flex: 0 0 9px !important;
+  order: 99 !important;
+  border: none !important;
+  border-right: 2px solid #009EAA !important;
+  border-bottom: 2px solid #009EAA !important;
+  transform: translateY(-3px) rotate(45deg) !important;
+  pointer-events: none !important;
+}
+
+#header-component .header__row--bottom
+.menu-list__trigger:has(> a[href="#"])
+> button.menu-list__disclosure {
+  display: none !important;
+}
+</style>
 </body>
 </html>
