@@ -667,7 +667,21 @@ body.kw-j-product-ready #kw-wish-current {display:none!important;}
 </script>
 {% endif %}
 <!-- KUWAYT Product Sale Price Sync End -->
+<script>
+document.addEventListener('click', function(e) {
+  const link = e.target.closest('a');
 
+  if (!link) return;
+
+  if (
+    link.closest('header, #header-component') &&
+    link.textContent.trim().toLowerCase() === 'categories' &&
+    new URL(link.href, location.href).pathname.replace(/\/$/, '') === '/collections'
+  ) {
+    e.preventDefault();
+  }
+}, true);
+</script>
 
 </body>
 </html>
