@@ -99,6 +99,82 @@
   </script>
 {% endif %}
 
+{% if section.settings.enabled %}
+<style>
+#quwayt-back-top {
+  position: fixed !important;
+  z-index: 999 !important;
+  right: 24px !important;
+  bottom: 96px !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+#quwayt-back-top[hidden] {
+  display: none !important;
+}
+
+body:has(dialog:modal) #quwayt-back-top,
+body:has(.menu-drawer-container[open]) #quwayt-back-top,
+body:has(.menu-drawer-container.menu-open) #quwayt-back-top {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 749px) {
+  #quwayt-back-top {
+    right: 12px !important;
+    bottom: calc(
+      var(--kwm-nav-space, 0px) +
+      var(--kwm-sticky-space, 0px) + 76px
+    ) !important;
+  }
+}
+</style>
+
+<script>
+(function () {
+
+  function initBackTop() {
+
+    const btn = document.getElementById(
+      'quwayt-back-top'
+    );
+
+    if (!btn) return;
+
+    document.body.appendChild(btn);
+
+    function checkScroll() {
+      const y = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        document.body.scrollTop || 0
+      );
+
+      btn.hidden = y < {{ section.settings.threshold }};
+    }
+
+    window.addEventListener('scroll', checkScroll, {
+      passive: true
+    });
+
+    checkScroll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded', initBackTop, {once:true}
+    );
+  } else {
+    initBackTop();
+  }
+
+})();
+</script>
+{% endif %}
+
+
 {% schema %}
 {
   "name": "QUWAYT Back to Top",
@@ -171,4 +247,5 @@
     }
   ]
 }
+
 {% endschema %}
