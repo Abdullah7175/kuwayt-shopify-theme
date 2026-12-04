@@ -638,6 +638,46 @@
     "shop_by_price": {
       "type": "kuwayt-shop-by",
       "blocks": {
+        "tile_rbKzwr": {
+          "type": "tile",
+          "settings": {
+            "title": "Under Rs. 499",
+            "collection": "",
+            "handle": "",
+            "link": "",
+            "manual_url": "/collections/all?filter.v.price.lte=499"
+          }
+        },
+        "tile_tMHWF7": {
+          "type": "tile",
+          "settings": {
+            "title": "Under Rs. 999",
+            "collection": "",
+            "handle": "",
+            "link": "",
+            "manual_url": "/collections/all?filter.v.price.lte=999"
+          }
+        },
+        "tile_3dM9Gd": {
+          "type": "tile",
+          "settings": {
+            "title": "Under Rs. 1,999",
+            "collection": "",
+            "handle": "",
+            "link": "",
+            "manual_url": "/collections/all?filter.v.price.lte=1999"
+          }
+        },
+        "tile_qwC3Rb": {
+          "type": "tile",
+          "settings": {
+            "title": "Under Rs. 2,999",
+            "collection": "",
+            "handle": "",
+            "link": "",
+            "manual_url": "/collections/all?filter.v.price.lte=2999"
+          }
+        },
         "under_1000": {
           "type": "tile",
           "settings": {
@@ -650,12 +690,15 @@
         }
       },
       "block_order": [
+        "tile_rbKzwr",
+        "tile_tMHWF7",
+        "tile_3dM9Gd",
+        "tile_qwC3Rb",
         "under_1000"
       ],
-      "disabled": true,
       "settings": {
-        "heading": "Just For You",
-        "categories_per_row": 8
+        "heading": "Shop By Budget",
+        "categories_per_row": 4
       }
     },
     "shop_by_need": {
