@@ -1903,18 +1903,17 @@
           ]
         }
       },
-      "disabled": true,
       "name": "Trending products",
       "settings": {
         "collection": "trending",
         "hide_if_empty": true,
         "layout_type": "carousel",
         "carousel_on_mobile": false,
-        "max_products": 10,
-        "columns": 5,
+        "max_products": 12,
+        "columns": 6,
         "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 12,
+        "mobile_card_size": "44cqw",
+        "columns_gap": 10,
         "rows_gap": 20,
         "icons_style": "arrow",
         "icons_shape": "circle",
@@ -2074,6 +2073,7 @@
     "shop_by_price",
     "product_list_UUxXMX",
     "shop_by_need",
+    "trending_products",
     "kuwayt_featured_departments",
     "kuwayt_categories",
     "featured_products",
@@ -2081,7 +2081,6 @@
     "best_sellers",
     "special_offers",
     "new_arrivals",
-    "trending_products",
     "kuwayt_recent",
     "kuwayt_newsletter",
     "17950710353b689e3b"
