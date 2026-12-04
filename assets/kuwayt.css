@@ -4066,3 +4066,22 @@ a.button-unstyled {
 }
 
 /* END QUWAYT VVIP MOBILE FINAL */
+/* QUWAYT Minimal Carousel Control */
+
+.kw-auto-toggle {
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+[id$="__trending_products"]:hover .kw-auto-toggle,
+.kw-auto-toggle:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .kw-auto-toggle {
+    opacity: 1;
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+}
