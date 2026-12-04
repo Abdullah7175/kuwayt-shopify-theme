@@ -1,52 +1,174 @@
 
-<script>
-(function () {
+{% if section.settings.enabled %}
+  <button
+    id="quwayt-back-top"
+    type="button"
+    aria-label="Back to top"
+    title="Back to top"
+    hidden
+  >
+    ↑
+  </button>
 
-  if (window.quwaytBackTopReady) return;
-  window.quwaytBackTopReady = true;
+  <style>
+    #quwayt-back-top {
+      position: fixed;
+      right: 15px;
+      bottom: 90px;
+      width: {{ section.settings.size }}px;
+      height: {{ section.settings.size }}px;
+      background: {{ section.settings.background }};
+      color: {{ section.settings.icon_color }};
+      border: 2px solid {{ section.settings.border_color }};
+      border-radius: 50%;
+      font-size: 26px;
+      font-weight: bold;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      cursor: pointer;
+      z-index: 19;
+      box-shadow: 0 4px 15px #0002;
+    }
 
-  function updateButton() {
-    document.querySelectorAll('kw-back-to-top')
-      .forEach(function (section) {
+    #quwayt-back-top[hidden] {
+      display: none !important;
+    }
 
-        const button = section.querySelector('button');
-        if (!button) return;
+    #quwayt-back-top:focus-visible {
+      outline: 3px solid #008C95;
+      outline-offset: 3px;
+    }
 
-        const threshold =
-          Number(section.dataset.threshold) || 500;
+    body:has(dialog[open]) #quwayt-back-top,
+    body:has(.menu-drawer-container[open]) #quwayt-back-top {
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-        const position = window.scrollY ||
-          document.documentElement.scrollTop;
+    @media (max-width: 749px) {
+      #quwayt-back-top {
+        right: 12px;
+        bottom: calc(
+          var(--kwm-nav-space, 0px) +
+          var(--kwm-sticky-space, 0px) + 76px
+        );
+        {% unless section.settings.mobile %}
+          display: none !important;
+        {% endunless %}
+      }
+    }
 
-        button.hidden = position < threshold;
+    @media (min-width: 750px) {
+      #quwayt-back-top {
+        {% unless section.settings.desktop %}
+          display: none !important;
+        {% endunless %}
+      }
+    }
+  </style>
 
+  <script>
+    (function () {
+      const button = document.getElementById(
+        'quwayt-back-top'
+      );
+
+      if (!button) return;
+
+      const update = function () {
+        button.hidden =
+          window.scrollY < {{ section.settings.threshold }};
+      };
+
+      window.addEventListener('scroll', update, {
+        passive: true
       });
-  }
 
-  window.addEventListener('scroll', updateButton, {
-    passive: true
-  });
+      button.addEventListener('click', function () {
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches ? 'instant' : 'smooth'
+        });
+      });
 
-  window.addEventListener('load', updateButton);
+      update();
+    })();
+  </script>
+{% endif %}
 
-  document.addEventListener(
-    'shopify:section:load', updateButton
-  );
-
-  document.addEventListener('click', function (e) {
-
-    if (!e.target.closest('.kw-back-top')) return;
-
-    window.scrollTo({
-      top: 0,
-      behavior: matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches ? 'instant' : 'smooth'
-    });
-
-  });
-
-  updateButton();
-
-})();
-</script>
+{% schema %}
+{
+  "name": "QUWAYT Back to Top",
+  "tag": "section",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable Back to Top",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile",
+      "label": "Show on mobile",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Button background",
+      "default": "#002E35"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Arrow color",
+      "default": "#FFD126"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#FFD126"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "label": "Button size",
+      "min": 44,
+      "max": 60,
+      "step": 2,
+      "default": 46,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "threshold",
+      "label": "Show after scrolling",
+      "min": 200,
+      "max": 1500,
+      "step": 50,
+      "default": 500,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "QUWAYT Back to Top"
+    }
+  ]
+}
+{% endschema %}
