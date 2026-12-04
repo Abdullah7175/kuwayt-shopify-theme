@@ -818,25 +818,24 @@ document.addEventListener('click', function(e) {
 }
 </style>
 
-<!-- QUWAYT Trending Auto Carousel -->
+
+<!-- QUWAYT Trending Auto Carousel V2 -->
 
 <style>
 [id$="__trending_products"]
 .section-resource-list__header h2 {
   font-size: clamp(19px, 2vw, 28px) !important;
-  font-weight: 800 !important;
 }
 
-.kw-trending-pause {
+.kw-auto-toggle {
   display: block;
-  margin: 10px 0 0 auto;
+  margin: 12px 0 0 auto;
   background: #002E35;
   color: #FFD126;
   border: 0;
-  border-radius: 30px;
+  border-radius: 25px;
   min-height: 44px;
   padding: 8px 16px;
-  font-size: 12px;
   cursor: pointer;
 }
 </style>
@@ -846,7 +845,7 @@ document.addEventListener('click', function(e) {
 
   const speed = 4000;
 
-  function initTrendingCarousel() {
+  function startCarousel() {
 
     const section = document.querySelector(
       '[id$="__trending_products"]'
@@ -858,94 +857,103 @@ document.addEventListener('click', function(e) {
       'slideshow-component.resource-list__carousel'
     );
 
-    if (!slider || slider.dataset.kwAutoReady) return;
+    if (!slider || slider.dataset.kwAutoV2) return;
 
-    slider.dataset.kwAutoReady = 'true';
-
-    const scroller = slider.querySelector(
-      'slideshow-slides'
+    const track = slider.querySelector(
+      'slideshow-container > slideshow-slides'
     );
 
-    if (!scroller) return;
+    if (!track) return;
 
-    const motion = window.matchMedia(
+    slider.dataset.kwAutoV2 = 'true';
+
+    const motion = matchMedia(
       '(prefers-reduced-motion: reduce)'
     );
 
-    let visible = false;
     let paused = motion.matches;
-    let touching = false;
-    let lastTouch = 0;
+    let interactingUntil = 0;
 
     const button = document.createElement('button');
-
     button.type = 'button';
-    button.className = 'kw-trending-pause';
+    button.className = 'kw-auto-toggle';
 
     function updateButton() {
       button.textContent = paused
-        ? '▶ Play carousel'
-        : 'Ⅱ Pause carousel';
+        ? '▶ Play'
+        : 'Ⅱ Pause';
     }
 
     updateButton();
-
     slider.after(button);
 
-    button.addEventListener('click', function () {
+    button.onclick = function () {
       paused = !paused;
       updateButton();
-    });
+    };
 
     motion.addEventListener('change', function(e) {
       paused = e.matches;
       updateButton();
     });
 
-    slider.addEventListener('touchstart', function() {
-      touching = true;
-    }, {passive:true});
-
-    function endTouch() {
-      touching = false;
-      lastTouch = Date.now();
-    }
-
-    slider.addEventListener('touchend', endTouch);
-    slider.addEventListener('touchcancel', endTouch);
-
-    const observer = new IntersectionObserver(
-      function(entries) {
-        visible = entries[0].isIntersecting;
-      },
-      {threshold: 0.4}
-    );
-
-    observer.observe(slider);
+    ['pointerdown', 'pointerup', 'touchend',
+     'touchcancel', 'wheel'].forEach(function(event) {
+      slider.addEventListener(event, function() {
+        interactingUntil = Date.now() + 6000;
+      }, {passive:true});
+    });
 
     const timer = setInterval(function () {
 
       if (!slider.isConnected) {
         clearInterval(timer);
-        observer.disconnect();
-        button.remove();
         return;
       }
 
-      if (paused || !visible || document.hidden) return;
-      if (touching || Date.now() - lastTouch < speed) return;
-      if (slider.matches(':hover, :focus-within')) return;
-      if (typeof slider.select !== 'function') return;
+      if (paused || document.hidden) return;
+      if (Date.now() < interactingUntil) return;
+      if (slider.matches(':focus-within')) return;
 
-      const end = scroller.scrollWidth -
-                  scroller.clientWidth;
+      if (
+        matchMedia('(hover:hover) and (pointer:fine)').matches
+        && slider.matches(':hover')
+      ) return;
 
-      if (end <= 5) return;
+      const rect = slider.getBoundingClientRect();
 
-      if (scroller.scrollLeft >= end - 5) {
-        slider.select(0);
+      if (rect.bottom <= 0 ||
+          rect.top >= window.innerHeight) return;
+
+      const slides = track.querySelectorAll(
+        ':scope > slideshow-slide'
+      );
+
+      if (slides.length < 2) return;
+
+      const distance = Math.abs(
+        slides[1].getBoundingClientRect().left -
+        slides[0].getBoundingClientRect().left
+      );
+
+      const max = track.scrollWidth - track.clientWidth;
+
+      if (max <= 5 || distance <= 0) return;
+
+      if (track.scrollLeft >= max - 5) {
+
+        track.scrollTo({
+          left: 0,
+          behavior: 'smooth'
+        });
+
       } else {
-        slider.select(Number(slider.current || 0) + 1);
+
+        track.scrollBy({
+          left: distance,
+          behavior: 'smooth'
+        });
+
       }
 
     }, speed);
@@ -954,20 +962,22 @@ document.addEventListener('click', function(e) {
 
   if (document.readyState === 'loading') {
     document.addEventListener(
-      'DOMContentLoaded', initTrendingCarousel
+      'DOMContentLoaded', startCarousel
     );
   } else {
-    initTrendingCarousel();
+    startCarousel();
   }
 
+  window.addEventListener('load', startCarousel);
+
   document.addEventListener(
-    'shopify:section:load', initTrendingCarousel
+    'shopify:section:load', startCarousel
   );
 
 })();
 </script>
 
-<!-- END QUWAYT Trending Auto Carousel -->
+<!-- END QUWAYT Trending Auto Carousel V2 -->
 
 </body>
 </html>
