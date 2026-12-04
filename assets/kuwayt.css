@@ -3671,3 +3671,152 @@ product-card .kw-wish-heart,
     height: 50px !important;
   }
 }
+
+/* =====================================
+   QUWAYT PREMIUM HOMEPAGE V1
+   ===================================== */
+
+/* Premium category cards */
+
+#MainContent .kuwayt-shop-by__tile {
+  background: #fff !important;
+  border: 1px solid #e4eeee !important;
+  border-radius: 16px !important;
+  box-shadow: 0 3px 12px #002e3508 !important;
+  transform: none !important;
+  transition: border-color .2s, box-shadow .2s !important;
+}
+
+#MainContent .kuwayt-shop-by__media {
+  background: #f7fafa !important;
+  border-radius: 12px !important;
+}
+
+#MainContent .kuwayt-shop-by__media img {
+  object-fit: contain !important;
+  transform: none !important;
+}
+
+#MainContent .kuwayt-shop-by__label {
+  color: #002e35 !important;
+  font-weight: 650 !important;
+  min-height: 2.8em;
+}
+
+/* Premium product cards */
+
+main[data-template="index"] .product-card__content {
+  background: #fff !important;
+  border: 1px solid #e4eeee !important;
+  border-radius: 16px !important;
+  padding: 10px !important;
+  height: 100%;
+  box-shadow: 0 3px 12px #002e3508 !important;
+  transform: none !important;
+  transition: border-color .2s, box-shadow .2s !important;
+}
+
+main[data-template="index"] product-card {
+  height: 100%;
+}
+
+/* Consistent product titles */
+
+main[data-template="index"] product-card
+[ref="productTitleLink"] p {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.4 !important;
+  min-height: 2.8em;
+  max-height: 2.8em;
+}
+
+/* Rounded product images */
+
+main[data-template="index"] .card-gallery {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+main[data-template="index"] .product-media__image {
+  object-fit: contain !important;
+  background: #fff;
+}
+
+/* Premium prices */
+
+main[data-template="index"] .product-card .price {
+  font-weight: 750;
+  color: #007881;
+}
+
+/* Shopping benefits */
+
+#MainContent .kuwayt-trust__item {
+  border: 1px solid #e4eeee;
+  border-radius: 14px;
+  padding: 16px;
+  background: #fff;
+}
+
+#MainContent .kuwayt-trust__title {
+  font-weight: 750;
+  color: #002e35;
+}
+
+/* Flash sale finishing */
+
+#MainContent .kwfs-head {
+  border-radius: 16px !important;
+  box-shadow: 0 4px 15px #002e3514;
+}
+
+#MainContent .kwfs-more {
+  border-radius: 50px !important;
+}
+
+/* Clean desktop hover */
+
+@media (hover: hover) {
+  #MainContent .kuwayt-shop-by__tile:hover,
+  main[data-template="index"]
+  .product-card__content:hover {
+    border-color: #e8bc23 !important;
+    box-shadow: 0 5px 18px #002e3514 !important;
+    transform: none !important;
+  }
+}
+
+/* Mobile optimization */
+
+@media (max-width: 749px) {
+  main[data-template="index"] .product-card__content {
+    padding: 7px !important;
+    border-radius: 12px !important;
+  }
+
+  #MainContent .kuwayt-shop-by__tile {
+    border-radius: 12px !important;
+  }
+
+  #MainContent .kuwayt-trust__item {
+    padding: 10px;
+  }
+
+  main[data-template="index"] .card-gallery {
+    border-radius: 8px !important;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  #MainContent .kuwayt-shop-by__tile,
+  main[data-template="index"] .product-card__content {
+    transition: none !important;
+  }
+}
+
+/* END QUWAYT PREMIUM HOMEPAGE */
