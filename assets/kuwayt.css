@@ -4181,3 +4181,180 @@ a.button-unstyled {
 }
 
 /* END Recently Viewed */
+
+/* =====================================
+   QUWAYT ROYAL EDITION VVIP CARDS
+   ===================================== */
+
+#MainContent product-card
+> .product-card__content.product-grid__card {
+  background: linear-gradient(
+    145deg, #ffffff, #f8fbfa
+  ) padding-box,
+  linear-gradient(
+    135deg, #e9d28b, #e7edeb, #c5a448
+  ) border-box !important;
+
+  border: 1px solid transparent !important;
+  border-radius: 20px !important;
+  padding: 9px !important;
+  box-shadow: 0 5px 18px #002e3510 !important;
+  height: 100% !important;
+  min-width: 0;
+  gap: 10px !important;
+  transform: none !important;
+  transition:
+    box-shadow .25s ease,
+    border-color .25s ease !important;
+}
+
+/* Luxury product gallery */
+
+#MainContent product-card .card-gallery {
+  border-radius: 14px !important;
+  background: #f7f9f9 !important;
+  overflow: hidden !important;
+  --gallery-aspect-ratio: 1 !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+#MainContent product-card .product-media__image {
+  object-fit: contain !important;
+}
+
+/* Premium product title */
+
+#MainContent product-card
+[ref="productTitleLink"] p {
+  color: #123438 !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  line-height: 1.45 !important;
+  min-height: 2.9em;
+  max-height: 2.9em;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Signature Royal Price Panel */
+
+#MainContent product-card product-price {
+  width: 100% !important;
+  min-width: 0;
+  margin-top: auto !important;
+  background: linear-gradient(
+    135deg, #07515a, #002e35 65%, #001f24
+  ) !important;
+  padding: 9px 10px !important;
+  border-radius: 12px !important;
+  border: 1px solid #bda24f !important;
+  box-sizing: border-box !important;
+  color: #ffffff !important;
+}
+
+#MainContent product-card product-price::before {
+  content: "QUWAYT";
+  display: block;
+  color: #e4cd89;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 3px;
+}
+
+#MainContent product-card
+product-price .price {
+  color: #ffdb54 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.3px !important;
+  overflow-wrap: anywhere;
+}
+
+#MainContent product-card
+product-price .compare-at-price {
+  color: #d2dedd !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+}
+
+/* Champagne Gold New Badge */
+
+#MainContent product-card
+.product-badges__badge.kuwayt-badge-new {
+  background: linear-gradient(
+    135deg, #fff0b9, #e0b945
+  ) !important;
+  color: #332600 !important;
+  border: 1px solid #cba747 !important;
+  border-radius: 7px !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .6px;
+  box-shadow: 0 3px 8px #00000015 !important;
+}
+
+/* Premium hover — no wobble */
+
+@media (hover: hover) {
+
+  #MainContent product-card
+  > .product-card__content.product-grid__card:hover {
+    border-color: #d4af37 !important;
+    box-shadow: 0 8px 24px #002e3520,
+                0 0 0 1px #d4af3740 !important;
+    transform: none !important;
+  }
+
+}
+
+/* Mobile Royal Edition */
+
+@media (max-width: 749px) {
+
+  #MainContent product-card
+  > .product-card__content.product-grid__card {
+    border-radius: 15px !important;
+    padding: 6px !important;
+    gap: 7px !important;
+  }
+
+  #MainContent product-card .card-gallery {
+    border-radius: 10px !important;
+  }
+
+  #MainContent product-card
+  [ref="productTitleLink"] p {
+    font-size: 12px !important;
+  }
+
+  #MainContent product-card product-price {
+    padding: 7px !important;
+    border-radius: 9px !important;
+  }
+
+  #MainContent product-card
+  product-price .price {
+    font-size: 15px !important;
+  }
+
+  #MainContent product-card
+  .product-badges__badge.kuwayt-badge-new {
+    font-size: 9px !important;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  #MainContent product-card
+  > .product-card__content {
+    transition: none !important;
+  }
+}
+
+/* END QUWAYT ROYAL EDITION */
