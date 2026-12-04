@@ -11,6 +11,20 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "quwayt_back_to_top_RW8AY4": {
+      "type": "quwayt-back-to-top",
+      "name": "QUWAYT Back to Top",
+      "settings": {
+        "enabled": true,
+        "desktop": true,
+        "mobile": true,
+        "background": "#002E35",
+        "icon_color": "#FFD126",
+        "border_color": "#FFD126",
+        "size": 46,
+        "threshold": 500
+      }
+    },
     "kuwayt_mobile_studio_mPNKy9": {
       "type": "kuwayt-mobile-studio",
       "blocks": {
@@ -553,6 +567,7 @@
     }
   },
   "order": [
+    "quwayt_back_to_top_RW8AY4",
     "kuwayt_mobile_studio_mPNKy9",
     "kuwayt_popup_studio_aPNaUC",
     "kuwayt_cart_studio_8kGR8d",
