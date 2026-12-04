@@ -3820,3 +3820,32 @@ main[data-template="index"] .product-card .price {
 }
 
 /* END QUWAYT PREMIUM HOMEPAGE */
+/* QUWAYT Perfect Category Image Size */
+
+#MainContent .kuwayt-shop-by__media {
+  width: 145px !important;
+  height: auto !important;
+  max-width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 12px !important;
+}
+
+#MainContent .kuwayt-shop-by__media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+@media (min-width: 750px) and (max-width: 989px) {
+  #MainContent .kuwayt-shop-by__media {
+    width: 110px !important;
+  }
+}
+
+@media (max-width: 749px) {
+  #MainContent .kuwayt-shop-by__media {
+    width: 95px !important;
+  }
+}
+
+/* END CATEGORY IMAGE SIZE */
