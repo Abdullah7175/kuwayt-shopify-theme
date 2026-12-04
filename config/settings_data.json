@@ -9,9 +9,10 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/KUWAYT_One-Stop_Footer_Logo.png",
-    "logo_height": 75,
-    "logo_height_mobile": 50,
+    "logo": "shopify://shop_images/file_000000009a3c81f79b75f7447db7a12b.png",
+    "logo_inverse": "shopify://shop_images/file_000000009a3c81f79b75f7447db7a12b.png",
+    "logo_height": 100,
+    "logo_height_mobile": 65,
     "page_text_color": "#202124",
     "type_body_font": "dm_sans_n4",
     "type_subheading_font": "dm_sans_n5",
