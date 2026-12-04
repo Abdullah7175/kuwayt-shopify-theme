@@ -434,6 +434,72 @@
         "categories_per_row": 6
       }
     },
+    "shop_by_price": {
+      "type": "kuwayt-shop-by",
+      "blocks": {
+        "tile_rbKzwr": {
+          "type": "tile",
+          "settings": {
+            "title": "Under Rs. 499",
+            "collection": "",
+            "handle": "",
+            "link": "",
+            "manual_url": "/collections/all?filter.v.price.lte=499"
+          }
+        },
+        "tile_tMHWF7": {
+          "type": "tile",
+          "settings": {
+            "title": "Under Rs. 999",
+            "collection": "",
+            "handle": "",
+            "link": "",
+            "manual_url": "/collections/all?filter.v.price.lte=999"
+          }
+        },
+        "tile_3dM9Gd": {
+          "type": "tile",
+          "settings": {
+            "title": "Under Rs. 1,999",
+            "collection": "",
+            "handle": "",
+            "link": "",
+            "manual_url": "/collections/all?filter.v.price.lte=1999"
+          }
+        },
+        "tile_qwC3Rb": {
+          "type": "tile",
+          "settings": {
+            "title": "Under Rs. 2,999",
+            "collection": "",
+            "handle": "",
+            "link": "",
+            "manual_url": "/collections/all?filter.v.price.lte=2999"
+          }
+        },
+        "under_1000": {
+          "type": "tile",
+          "settings": {
+            "title": "",
+            "collection": "",
+            "handle": "",
+            "link": "",
+            "manual_url": "/collections/all?filter.v.price.lte=100000"
+          }
+        }
+      },
+      "block_order": [
+        "tile_rbKzwr",
+        "tile_tMHWF7",
+        "tile_3dM9Gd",
+        "tile_qwC3Rb",
+        "under_1000"
+      ],
+      "settings": {
+        "heading": "Shop By Budget",
+        "categories_per_row": 4
+      }
+    },
     "product_list_UUxXMX": {
       "type": "product-list",
       "blocks": {
@@ -633,72 +699,6 @@
         "background_color": "",
         "padding-block-start": 48,
         "padding-block-end": 48
-      }
-    },
-    "shop_by_price": {
-      "type": "kuwayt-shop-by",
-      "blocks": {
-        "tile_rbKzwr": {
-          "type": "tile",
-          "settings": {
-            "title": "Under Rs. 499",
-            "collection": "",
-            "handle": "",
-            "link": "",
-            "manual_url": "/collections/all?filter.v.price.lte=499"
-          }
-        },
-        "tile_tMHWF7": {
-          "type": "tile",
-          "settings": {
-            "title": "Under Rs. 999",
-            "collection": "",
-            "handle": "",
-            "link": "",
-            "manual_url": "/collections/all?filter.v.price.lte=999"
-          }
-        },
-        "tile_3dM9Gd": {
-          "type": "tile",
-          "settings": {
-            "title": "Under Rs. 1,999",
-            "collection": "",
-            "handle": "",
-            "link": "",
-            "manual_url": "/collections/all?filter.v.price.lte=1999"
-          }
-        },
-        "tile_qwC3Rb": {
-          "type": "tile",
-          "settings": {
-            "title": "Under Rs. 2,999",
-            "collection": "",
-            "handle": "",
-            "link": "",
-            "manual_url": "/collections/all?filter.v.price.lte=2999"
-          }
-        },
-        "under_1000": {
-          "type": "tile",
-          "settings": {
-            "title": "",
-            "collection": "",
-            "handle": "",
-            "link": "",
-            "manual_url": "/collections/all?filter.v.price.lte=100000"
-          }
-        }
-      },
-      "block_order": [
-        "tile_rbKzwr",
-        "tile_tMHWF7",
-        "tile_3dM9Gd",
-        "tile_qwC3Rb",
-        "under_1000"
-      ],
-      "settings": {
-        "heading": "Shop By Budget",
-        "categories_per_row": 4
       }
     },
     "shop_by_need": {
@@ -2071,8 +2071,8 @@
     "kuwayt_trust",
     "kuwayt_flash_sale_nbJ7Ag",
     "shop_by_department",
-    "product_list_UUxXMX",
     "shop_by_price",
+    "product_list_UUxXMX",
     "shop_by_need",
     "kuwayt_featured_departments",
     "kuwayt_categories",
