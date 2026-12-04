@@ -1,256 +1,52 @@
 
-{% if section.settings.enabled %}
-  <kw-back-to-top
-    data-threshold="{{ section.settings.threshold }}"
-    style="
-      --kw-top-bg: {{ section.settings.background }};
-      --kw-top-color: {{ section.settings.icon_color }};
-      --kw-top-border: {{ section.settings.border_color }};
-      --kw-top-size: {{ section.settings.size }}px;
-    "
-    class="{% unless section.settings.mobile %}kw-top-no-mobile{% endunless %} {% unless section.settings.desktop %}kw-top-no-desktop{% endunless %}"
-  >
-    <button
-      type="button"
-      class="kw-back-top"
-      aria-label="Back to top"
-      title="Back to top"
-      hidden
-    >
-      <svg width="24" height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-        <path d="M12 19V5M5 12l7-7 7 7"/>
-      </svg>
-    </button>
-  </kw-back-to-top>
-{% endif %}
+<script>
+(function () {
 
-{% stylesheet %}
+  if (window.quwaytBackTopReady) return;
+  window.quwaytBackTopReady = true;
 
-.kw-back-top {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  width: var(--kw-top-size);
-  height: var(--kw-top-size);
-  border-radius: 50%;
-  background: var(--kw-top-bg);
-  color: var(--kw-top-color);
-  border: 2px solid var(--kw-top-border);
-  box-shadow: 0 4px 18px #002e3526;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  padding: 0;
-  z-index: 19;
-  box-sizing: border-box;
-  transition: box-shadow .2s ease;
-}
+  function updateButton() {
+    document.querySelectorAll('kw-back-to-top')
+      .forEach(function (section) {
 
-.kw-back-top[hidden] {
-  display: none !important;
-}
-
-body:has(.kwm-whatsapp) .kw-back-top {
-  bottom: 94px;
-}
-
-.kw-back-top:hover {
-  box-shadow: 0 4px 20px #FFD12666;
-}
-
-.kw-back-top:focus-visible {
-  outline: 3px solid #008C95;
-  outline-offset: 3px;
-}
-
-body:has(dialog[open]) .kw-back-top,
-body:has(.menu-drawer-container[open]) .kw-back-top {
-  visibility: hidden;
-  pointer-events: none;
-}
-
-@media (min-width:750px) {
-  .kw-top-no-desktop {
-    display: none !important;
-  }
-}
-
-@media (max-width:749px) {
-
-  .kw-top-no-mobile {
-    display: none !important;
-  }
-
-  .kw-back-top {
-    right: 12px;
-    bottom: calc(
-      var(--kwm-nav-space, 0px) +
-      var(--kwm-sticky-space, 0px) + 12px
-    );
-    z-index: 10;
-  }
-
-  body:has(.kwm-whatsapp) .kw-back-top {
-    bottom: calc(
-      var(--kwm-nav-space, 0px) +
-      var(--kwm-sticky-space, 0px) + 72px
-    );
-  }
-
-  body:has(#header-component input:focus)
-  .kw-back-top {
-    visibility: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kw-back-top {
-    transition: none;
-  }
-}
-
-{% endstylesheet %}
-
-{% javascript %}
-
-if (!customElements.get('kw-back-to-top')) {
-
-  customElements.define(
-    'kw-back-to-top',
-    class extends HTMLElement {
-
-      connectedCallback() {
-
-        if (this.cleanup) return;
-
-        const button = this.querySelector('button');
-
+        const button = section.querySelector('button');
         if (!button) return;
 
         const threshold =
-          Number(this.dataset.threshold) || 500;
+          Number(section.dataset.threshold) || 500;
 
-        const update = () => {
-          button.hidden = window.scrollY < threshold;
-        };
+        const position = window.scrollY ||
+          document.documentElement.scrollTop;
 
-        const goTop = () => {
+        button.hidden = position < threshold;
 
-          const reduced = window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-          ).matches;
+      });
+  }
 
-          window.scrollTo({
-            top: 0,
-            behavior: reduced ? 'instant' : 'smooth'
-          });
+  window.addEventListener('scroll', updateButton, {
+    passive: true
+  });
 
-        };
+  window.addEventListener('load', updateButton);
 
-        window.addEventListener(
-          'scroll', update, {passive:true}
-        );
-
-        button.addEventListener('click', goTop);
-
-        update();
-
-        this.cleanup = () => {
-          window.removeEventListener('scroll', update);
-          button.removeEventListener('click', goTop);
-        };
-
-      }
-
-      disconnectedCallback() {
-        if (this.cleanup) this.cleanup();
-        this.cleanup = null;
-      }
-
-    }
+  document.addEventListener(
+    'shopify:section:load', updateButton
   );
 
-}
+  document.addEventListener('click', function (e) {
 
-{% endjavascript %}
+    if (!e.target.closest('.kw-back-top')) return;
 
-{% schema %}
-{
-  "name": "QUWAYT Back to Top",
-  "tag": "section",
-  "enabled_on": {
-    "groups": ["footer"]
-  },
-  "limit": 1,
-  "settings": [
-    {
-      "type": "checkbox",
-      "id": "enabled",
-      "label": "Enable Back to Top",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "desktop",
-      "label": "Show on desktop",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "mobile",
-      "label": "Show on mobile",
-      "default": true
-    },
-    {
-      "type": "color",
-      "id": "background",
-      "label": "Button background",
-      "default": "#002E35"
-    },
-    {
-      "type": "color",
-      "id": "icon_color",
-      "label": "Arrow color",
-      "default": "#FFD126"
-    },
-    {
-      "type": "color",
-      "id": "border_color",
-      "label": "Border color",
-      "default": "#FFD126"
-    },
-    {
-      "type": "range",
-      "id": "size",
-      "label": "Button size",
-      "min": 44,
-      "max": 60,
-      "step": 2,
-      "default": 46,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "threshold",
-      "label": "Show after scrolling",
-      "min": 200,
-      "max": 1500,
-      "step": 50,
-      "default": 500,
-      "unit": "px"
-    }
-  ],
-  "presets": [
-    {
-      "name": "QUWAYT Back to Top"
-    }
-  ]
-}
-{% endschema %}
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches ? 'instant' : 'smooth'
+    });
+
+  });
+
+  updateButton();
+
+})();
+</script>
