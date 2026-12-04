@@ -1,179 +1,95 @@
 
 {% if section.settings.enabled %}
-  <button
-    id="quwayt-back-top"
-    type="button"
-    aria-label="Back to top"
-    title="Back to top"
-    hidden
-  >
-    ↑
-  </button>
 
-  <style>
-    #quwayt-back-top {
-      position: fixed;
-      right: 15px;
-      bottom: 90px;
-      width: {{ section.settings.size }}px;
-      height: {{ section.settings.size }}px;
-      background: {{ section.settings.background }};
-      color: {{ section.settings.icon_color }};
-      border: 2px solid {{ section.settings.border_color }};
-      border-radius: 50%;
-      font-size: 26px;
-      font-weight: bold;
-      display: grid;
-      place-items: center;
-      padding: 0;
-      cursor: pointer;
-      z-index: 19;
-      box-shadow: 0 4px 15px #0002;
-    }
+<a id="quwayt-top-btn"
+   href="#"
+   aria-label="Back to top"
+   title="Back to top">
 
-    #quwayt-back-top[hidden] {
-      display: none !important;
-    }
+  <svg width="24" height="24"
+       viewBox="0 0 24 24"
+       fill="none"
+       stroke="currentColor"
+       stroke-width="2.5"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
 
-    #quwayt-back-top:focus-visible {
-      outline: 3px solid #008C95;
-      outline-offset: 3px;
-    }
+</a>
 
-    body:has(dialog[open]) #quwayt-back-top,
-    body:has(.menu-drawer-container[open]) #quwayt-back-top {
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    @media (max-width: 749px) {
-      #quwayt-back-top {
-        right: 12px;
-        bottom: calc(
-          var(--kwm-nav-space, 0px) +
-          var(--kwm-sticky-space, 0px) + 76px
-        );
-        {% unless section.settings.mobile %}
-          display: none !important;
-        {% endunless %}
-      }
-    }
-
-    @media (min-width: 750px) {
-      #quwayt-back-top {
-        {% unless section.settings.desktop %}
-          display: none !important;
-        {% endunless %}
-      }
-    }
-  </style>
-
-  <script>
-    (function () {
-      const button = document.getElementById(
-        'quwayt-back-top'
-      );
-
-      if (!button) return;
-
-      const update = function () {
-        button.hidden =
-          window.scrollY < {{ section.settings.threshold }};
-      };
-
-      window.addEventListener('scroll', update, {
-        passive: true
-      });
-
-      button.addEventListener('click', function () {
-        window.scrollTo({
-          top: 0,
-          behavior: window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-          ).matches ? 'instant' : 'smooth'
-        });
-      });
-
-      update();
-    })();
-  </script>
-{% endif %}
-
-{% if section.settings.enabled %}
 <style>
-#quwayt-back-top {
+#quwayt-top-btn {
   position: fixed !important;
-  z-index: 999 !important;
   right: 24px !important;
   bottom: 96px !important;
+  width: {{ section.settings.size }}px !important;
+  height: {{ section.settings.size }}px !important;
+  background: {{ section.settings.background }} !important;
+  color: {{ section.settings.icon_color }} !important;
+  border: 2px solid {{ section.settings.border_color }} !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   visibility: visible !important;
-  pointer-events: auto !important;
+  opacity: 1 !important;
+  z-index: 999 !important;
+  box-shadow: 0 4px 15px #0003;
+  text-decoration: none !important;
+  box-sizing: border-box;
 }
 
-#quwayt-back-top[hidden] {
-  display: none !important;
+#quwayt-top-btn:focus-visible {
+  outline: 3px solid #008C95;
+  outline-offset: 3px;
 }
 
-body:has(dialog:modal) #quwayt-back-top,
-body:has(.menu-drawer-container[open]) #quwayt-back-top,
-body:has(.menu-drawer-container.menu-open) #quwayt-back-top {
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-@media (max-width: 749px) {
-  #quwayt-back-top {
+@media(max-width:749px) {
+  #quwayt-top-btn {
     right: 12px !important;
     bottom: calc(
       var(--kwm-nav-space, 0px) +
       var(--kwm-sticky-space, 0px) + 76px
     ) !important;
+
+    {% unless section.settings.mobile %}
+    display: none !important;
+    {% endunless %}
+  }
+}
+
+@media(min-width:750px) {
+  {% unless section.settings.desktop %}
+  #quwayt-top-btn {
+    display: none !important;
+  }
+  {% endunless %}
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 </style>
 
 <script>
-(function () {
+(function(){
 
-  function initBackTop() {
+  const btn = document.getElementById('quwayt-top-btn');
 
-    const btn = document.getElementById(
-      'quwayt-back-top'
-    );
+  if (!btn) return;
 
-    if (!btn) return;
-
+  if (!window.Shopify || !Shopify.designMode) {
     document.body.appendChild(btn);
-
-    function checkScroll() {
-      const y = Math.max(
-        window.scrollY || 0,
-        document.documentElement.scrollTop || 0,
-        document.body.scrollTop || 0
-      );
-
-      btn.hidden = y < {{ section.settings.threshold }};
-    }
-
-    window.addEventListener('scroll', checkScroll, {
-      passive: true
-    });
-
-    checkScroll();
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener(
-      'DOMContentLoaded', initBackTop, {once:true}
-    );
-  } else {
-    initBackTop();
   }
 
 })();
 </script>
-{% endif %}
 
+{% endif %}
 
 {% schema %}
 {
@@ -187,7 +103,7 @@ body:has(.menu-drawer-container.menu-open) #quwayt-back-top {
     {
       "type": "checkbox",
       "id": "enabled",
-      "label": "Enable Back to Top",
+      "label": "Enable button",
       "default": true
     },
     {
@@ -205,7 +121,7 @@ body:has(.menu-drawer-container.menu-open) #quwayt-back-top {
     {
       "type": "color",
       "id": "background",
-      "label": "Button background",
+      "label": "Background color",
       "default": "#002E35"
     },
     {
@@ -229,16 +145,6 @@ body:has(.menu-drawer-container.menu-open) #quwayt-back-top {
       "step": 2,
       "default": 46,
       "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "threshold",
-      "label": "Show after scrolling",
-      "min": 200,
-      "max": 1500,
-      "step": 50,
-      "default": 500,
-      "unit": "px"
     }
   ],
   "presets": [
@@ -247,5 +153,4 @@ body:has(.menu-drawer-container.menu-open) #quwayt-back-top {
     }
   ]
 }
-
 {% endschema %}
