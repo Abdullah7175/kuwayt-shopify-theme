@@ -4110,3 +4110,25 @@ a.button-unstyled {
 }
 
 /* END FINAL ALIGNMENT */
+/* QUWAYT Compact Section Spacing */
+
+#MainContent [id$="__trending_products"]
+.section-resource-list,
+#MainContent [id$="__best_sellers"]
+.section-resource-list,
+#MainContent [id$="__new_arrivals"]
+.section-resource-list {
+  padding-block: 12px !important;
+  gap: 16px !important;
+}
+
+.kw-auto-toggle {
+  position: absolute;
+  bottom: 0;
+  right: 15px;
+  margin: 0;
+}
+
+[id$="__trending_products"] {
+  position: relative;
+}
