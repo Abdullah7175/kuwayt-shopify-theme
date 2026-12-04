@@ -1,9 +1,18 @@
+
 {% if closest.product == blank %}
   {% assign text = 'placeholders.product_title' | t %}
   {% assign product_title = '<p role="heading" aria-level="3">' | append: text | append: '</p>' %}
   {% render 'text', fallback_text: product_title, block: block %}
 {% else %}
+
+  {% if closest.product.type != blank %}
+    <div class="kw-crystal-category">
+      {{ closest.product.type | escape }}
+    </div>
+  {% endif %}
+
   {% assign product_title = '<p role="heading" aria-level="3">' | append: closest.product.title | append: '</p>' %}
+
   <a
     class="contents user-select-text"
     ref="productTitleLink"
@@ -11,6 +20,15 @@
   >
     {% render 'text', fallback_text: product_title, block: block %}
   </a>
+
+  <div class="kw-crystal-stock {% unless closest.product.available %}unavailable{% endunless %}">
+    {% if closest.product.available %}
+      Available to order
+    {% else %}
+      Currently unavailable
+    {% endif %}
+  </div>
+
 {% endif %}
 
 {% schema %}
