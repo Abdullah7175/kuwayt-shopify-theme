@@ -4358,3 +4358,257 @@ product-price .compare-at-price {
 }
 
 /* END QUWAYT ROYAL EDITION */
+
+/* =====================================
+   QUWAYT CRYSTAL GLASS SIGNATURE VVIP
+   ===================================== */
+
+#MainContent product-card
+> .product-card__content.product-grid__card {
+  background: linear-gradient(
+    145deg, #ffffff, #f0f6f4
+  ) !important;
+  border: 1px solid #dce8e4 !important;
+  border-radius: 22px !important;
+  padding: 9px !important;
+  gap: 8px !important;
+  height: 100% !important;
+  min-width: 0;
+  box-shadow:
+    0 5px 18px #002e350d,
+    inset 0 1px 0 #ffffff !important;
+  transform: none !important;
+  transition: box-shadow .25s ease !important;
+}
+
+/* Crystal Image Gallery */
+
+#MainContent product-card .card-gallery {
+  background: linear-gradient(
+    145deg, #f7faf9, #eaf1ef
+  ) !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  --gallery-aspect-ratio: 1 !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+#MainContent product-card
+.product-media__image {
+  object-fit: contain !important;
+  transform: none !important;
+}
+
+/* Floating Glass Wishlist */
+
+#MainContent product-card .kw-wish-heart {
+  top: 16px !important;
+  right: 16px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: #ffffffeb !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid #dce8e4 !important;
+  color: #003d45 !important;
+  font-size: 24px !important;
+  box-shadow: 0 3px 12px #002e351a !important;
+}
+
+#MainContent product-card
+.kw-wish-heart.active {
+  background: #002e35 !important;
+  color: #ffd126 !important;
+}
+
+/* Elegant New Badge */
+
+#MainContent product-card
+.product-badges__badge.kuwayt-badge-new {
+  background: #ffffffed !important;
+  color: #00545b !important;
+  border: 1px solid #d4e5df !important;
+  border-radius: 30px !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .8px;
+  padding: 5px 10px !important;
+  box-shadow: 0 3px 10px #002e3512 !important;
+}
+
+/* Luxury Typography */
+
+#MainContent product-card
+[ref="productTitleLink"] p {
+  color: #12383c !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  line-height: 1.45 !important;
+  min-height: 2.9em !important;
+  max-height: 2.9em !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Clean Floating Price */
+
+#MainContent product-card product-price {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #dce8e4 !important;
+  border-radius: 0 !important;
+  padding: 8px 3px 4px !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  color: #002e35 !important;
+}
+
+#MainContent product-card
+product-price::before {
+  content: none !important;
+  display: none !important;
+}
+
+#MainContent product-card
+product-price .price {
+  color: #003d45 !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.5px !important;
+  overflow-wrap: anywhere;
+}
+
+#MainContent product-card
+product-price .compare-at-price {
+  color: #718581 !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+}
+
+/* Crystal Cart Button */
+
+#MainContent product-card
+button.quick-add__button {
+  background: linear-gradient(
+    135deg, #07565e, #002e35
+  ) !important;
+  border: 1px solid #ddc681 !important;
+  color: #ffe29a !important;
+  border-radius: 13px !important;
+  box-shadow: 0 4px 12px #002e3526 !important;
+}
+
+#MainContent product-card
+button.quick-add__button:not(:disabled) {
+  opacity: 1 !important;
+}
+
+/* Product Category */
+
+#MainContent product-card .kw-crystal-category {
+  color: #597570;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Real Product Availability */
+
+#MainContent product-card .kw-crystal-stock {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #237453;
+}
+
+#MainContent product-card
+.kw-crystal-stock::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+#MainContent product-card
+.kw-crystal-stock.unavailable {
+  color: #787878;
+}
+
+/* Crystal Glow - No Wobble */
+
+@media (hover:hover) {
+  #MainContent product-card:hover
+  > .product-card__content.product-grid__card {
+    transform: none !important;
+    border-color: #b8d7cf !important;
+    box-shadow:
+      0 8px 25px #002e351a,
+      0 0 0 1px #ffffff !important;
+  }
+}
+
+/* Mobile Glass Edition */
+
+@media(max-width:749px) {
+
+  #MainContent product-card
+  > .product-card__content.product-grid__card {
+    padding: 6px !important;
+    border-radius: 16px !important;
+    gap: 6px !important;
+  }
+
+  #MainContent product-card .card-gallery {
+    border-radius: 12px !important;
+  }
+
+  #MainContent product-card .kw-wish-heart {
+    width: 36px !important;
+    height: 36px !important;
+    top: 10px !important;
+    right: 10px !important;
+    font-size: 21px !important;
+  }
+
+  #MainContent product-card
+  [ref="productTitleLink"] p {
+    font-size: 12px !important;
+  }
+
+  #MainContent product-card
+  product-price .price {
+    font-size: 16px !important;
+  }
+
+  #MainContent product-card
+  .kw-crystal-category {
+    font-size: 9px;
+  }
+
+  #MainContent product-card
+  .kw-crystal-stock {
+    font-size: 10px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #MainContent product-card
+  > .product-card__content {
+    transition: none !important;
+  }
+}
+
+/* END QUWAYT CRYSTAL GLASS */
