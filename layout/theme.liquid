@@ -979,5 +979,36 @@ document.addEventListener('click', function(e) {
 
 <!-- END QUWAYT Trending Auto Carousel V2 -->
 
+<script>
+document.addEventListener('click', function(e) {
+
+  const btn = e.target.closest('#quwayt-top-btn');
+
+  if (!btn) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  const wrapper = document.querySelector('.page-wrapper');
+
+  const behavior = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches ? 'instant' : 'smooth';
+
+  if (wrapper) {
+    wrapper.scrollTo({
+      top: 0,
+      behavior: behavior
+    });
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: behavior
+  });
+
+}, true);
+</script>
+
 </body>
 </html>
