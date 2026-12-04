@@ -4085,3 +4085,28 @@ a.button-unstyled {
     padding: 4px 10px;
   }
 }
+/* QUWAYT VVIP FINAL ALIGNMENT */
+
+#MainContent .section-resource-list__header h2,
+#MainContent .section-resource-list__header h3,
+#MainContent .kuwayt-shop-by__heading {
+  font-size: clamp(19px, 2vw, 28px) !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+}
+
+#MainContent [id$="__trending_products"]
+.section-resource-list,
+#MainContent [id$="__best_sellers"]
+.section-resource-list,
+#MainContent [id$="__new_arrivals"]
+.section-resource-list {
+  padding-block: 20px !important;
+}
+
+#MainContent .resource-list__slide
+.product-card {
+  height: 100% !important;
+}
+
+/* END FINAL ALIGNMENT */
