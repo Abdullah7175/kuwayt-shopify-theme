@@ -3632,3 +3632,42 @@ product-card .kw-wish-heart,
     pointer-events: auto;
   }
 }
+#header-group .header-logo img {
+  width: 190px !important;
+  height: 75px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+@media(max-width:749px) {
+  #header-group .header-logo img {
+    width: 135px !important;
+    height: 50px !important;
+  }
+}
+#header-group .header-logo img {
+  width: 190px !important;
+  height: 75px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+@media(max-width:749px) {
+  #header-group .header-logo img {
+    width: 135px !important;
+    height: 50px !important;
+  }
+}
+#header-group .header-logo img {
+  width: 190px !important;
+  height: 75px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+@media(max-width:749px) {
+  #header-group .header-logo img {
+    width: 135px !important;
+    height: 50px !important;
+  }
+}
