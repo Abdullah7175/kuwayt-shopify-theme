@@ -3849,3 +3849,98 @@ main[data-template="index"] .product-card .price {
 }
 
 /* END CATEGORY IMAGE SIZE */
+
+/* QUWAYT VVIP HOMEPAGE V2 */
+
+/* Premium section headings */
+
+#MainContent .kuwayt-shop-by__heading,
+#MainContent .section-resource-list__header h2,
+#MainContent .section-resource-list__header h3 {
+  color: #003D45 !important;
+  font-weight: 800 !important;
+  letter-spacing: -.4px;
+  border-left: 5px solid #FFD126;
+  padding-left: 12px;
+}
+
+/* Premium View All button */
+
+#MainContent .section-resource-list__header
+a.button-unstyled {
+  background: #003D45;
+  color: #FFD126 !important;
+  border-radius: 50px;
+  padding: 9px 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* VVIP Shop By Budget */
+
+#MainContent [id$="__shop_by_price"] 
+.kuwayt-shop-by {
+  background: linear-gradient(
+    135deg, #002E35, #00676D
+  );
+  border-radius: 20px;
+  margin: 15px auto;
+  padding: 25px 12px;
+  max-width: 94%;
+}
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by__heading {
+  color: #FFD126 !important;
+}
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by__tile {
+  background: linear-gradient(
+    135deg,#FFF0A0,#FFD126,#F2B900
+  ) !important;
+  border: 1px solid #FFE487 !important;
+  border-radius: 16px !important;
+  min-height: 110px !important;
+  padding: 15px !important;
+  box-shadow: 0 4px 15px #00000020 !important;
+}
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by__label {
+  color: #002E35 !important;
+  font-size: clamp(15px,2vw,24px) !important;
+  font-weight: 800 !important;
+  min-height: 0;
+  padding: 0 !important;
+}
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by__tile:hover {
+  box-shadow: 0 4px 20px #FFD12655 !important;
+  transform: none !important;
+}
+
+/* Mobile budget cards */
+
+@media(max-width:749px) {
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__row {
+    grid-template-columns:
+      repeat(2,minmax(0,1fr)) !important;
+  }
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__tile {
+    min-height: 90px !important;
+  }
+
+  #MainContent .section-resource-list__header
+  a.button-unstyled {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}
+
+/* END QUWAYT VVIP V2 */
