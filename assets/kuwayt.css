@@ -3944,3 +3944,125 @@ a.button-unstyled {
 }
 
 /* END QUWAYT VVIP V2 */
+
+/* QUWAYT VVIP MOBILE FINAL */
+
+@media screen and (max-width: 749px) {
+
+  /* Mobile background */
+  #MainContent {
+    background: #f8fafa;
+  }
+
+  /* Premium headings */
+  #MainContent .kuwayt-shop-by__heading,
+  #MainContent .section-resource-list__header h2,
+  #MainContent .section-resource-list__header h3 {
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    padding-left: 9px;
+    border-left-width: 4px;
+  }
+
+  /* Compact category cards */
+  #MainContent .kuwayt-shop-by__tile {
+    padding: 8px 5px !important;
+    min-height: 125px !important;
+    border-radius: 12px !important;
+  }
+
+  #MainContent .kuwayt-shop-by__media {
+    width: 95px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+  }
+
+  #MainContent .kuwayt-shop-by__label {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Premium budget section */
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by {
+    padding: 15px 8px !important;
+    border-radius: 16px !important;
+  }
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__tile {
+    min-height: 85px !important;
+    border-radius: 12px !important;
+  }
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__label {
+    font-size: 16px !important;
+  }
+
+  /* Compact delivery benefits */
+  #MainContent .kuwayt-trust__list {
+    gap: 8px !important;
+  }
+
+  #MainContent .kuwayt-trust__item {
+    padding: 10px 6px !important;
+    min-height: 0 !important;
+    text-align: center;
+  }
+
+  #MainContent .kuwayt-trust__title {
+    font-size: 13px !important;
+  }
+
+  #MainContent .kuwayt-trust__text {
+    font-size: 11px !important;
+    line-height: 1.4;
+  }
+
+  /* Flash sale */
+  #MainContent .kwfs-head {
+    border-radius: 14px !important;
+    padding: 12px !important;
+  }
+
+  /* Product title alignment */
+  #MainContent product-card
+  [ref="productTitleLink"] p {
+    line-height: 1.35 !important;
+    min-height: 2.7em;
+    max-height: 2.7em;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Compact product section spacing */
+  #MainContent [id$="__product_list_UUxXMX"]
+  .section-resource-list {
+    padding-block: 20px !important;
+  }
+
+  /* Premium navigation */
+  .kwm-nav {
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 20px #002e3526;
+  }
+
+  .kwm-nav .kwm-tab.is-active {
+    color: #FFD126 !important;
+    background: #ffffff12;
+    box-shadow: inset 0 3px #FFD126;
+  }
+
+  /* Compact WhatsApp */
+  .kwm-whatsapp {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+}
+
+/* END QUWAYT VVIP MOBILE FINAL */
