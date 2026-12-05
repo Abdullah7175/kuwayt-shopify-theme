@@ -387,7 +387,7 @@
       "name": "KUWAYT Product Studio",
       "settings": {
         "enable_design": true,
-        "marketplace_width": 1240,
+        "marketplace_width": 1440,
         "show_policy_links": true,
         "support_link": "",
         "brand_color": "#008c95",
@@ -416,7 +416,6 @@
         "style_description": true,
         "style_recommendations": true,
         "show_trust": true,
-        "show_trust_heading": false,
         "trust_heading": "Shop with confidence",
         "trust_one": "Delivery",
         "trust_one_text": "Options at checkout",

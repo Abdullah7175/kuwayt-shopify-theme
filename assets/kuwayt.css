@@ -5350,3 +5350,23 @@ body:has(main[data-template="index"])
 
 /* END SUBCATEGORY POSITION FIX */
 
+/* QUWAYT ROYAL GALLERY ARROW FIX */
+
+#MainContent .product-information__media
+:is(slideshow-arrows, .slideshow-arrows) {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  isolation: isolate;
+}
+
+#MainContent .product-information__media
+:is(slideshow-arrows, .slideshow-arrows)
+.slideshow-control {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  isolation: isolate;
+  backdrop-filter: none !important;
+}
+
+/* END ROYAL GALLERY ARROW FIX */
+
