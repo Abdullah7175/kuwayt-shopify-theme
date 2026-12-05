@@ -1073,101 +1073,80 @@ document.addEventListener('click', function(e) {
 }, true);
 </script>
 
+
 <!-- QUWAYT Best Sellers Auto Slide -->
 <script>
 (function(){
 
-  function initBest(){
+  let stopped = false;
+
+  setInterval(function(){
 
     const slider = document.querySelector(
       '[id$="__best_sellers"] slideshow-component.resource-list__carousel'
     );
 
-    if(!slider || slider.dataset.bestRunning) return;
+    if(!slider || document.hidden || stopped) return;
+
+    if(matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches) return;
 
     const track = slider.querySelector(
-      'slideshow-container > slideshow-slides'
+      ':scope > slideshow-container > slideshow-slides'
     );
 
     if(!track) return;
 
-    slider.dataset.bestRunning = 'true';
+    if(!slider.dataset.bestReady){
 
-    let touchedUntil = 0;
-    let paused = false;
-    let rounds = 0;
+      slider.dataset.bestReady = 'true';
 
-    ['pointerdown','pointerup','touchend','wheel']
-    .forEach(function(event){
-      slider.addEventListener(event,function(){
-        touchedUntil = Date.now() + 8000;
+      slider.addEventListener('pointerdown',function(){
+        stopped = true;
       },{passive:true});
-    });
 
-    const timer = setInterval(function(){
-
-      if(!slider.isConnected){
-        clearInterval(timer);
-        return;
-      }
-
-      if(document.hidden || paused) return;
-
-      if(matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches) return;
-
-      if(Date.now() < touchedUntil) return;
-
-      if(slider.matches(':focus-within')) return;
-
-      if(matchMedia('(hover:hover) and (pointer:fine)').matches
-         && slider.matches(':hover')) return;
-
-      const rect = slider.getBoundingClientRect();
-
-      if(rect.bottom <= 0 ||
-         rect.top >= window.innerHeight) return;
-
-      const slides = track.querySelectorAll(
-        ':scope > .resource-list__slide'
-      );
-
-      if(slides.length < 2) return;
-
-      const step = Math.abs(
-        slides[1].offsetLeft -
-        slides[0].offsetLeft
-      );
-
-      const max = track.scrollWidth - track.clientWidth;
-
-      if(max <= 5 || step <= 0) return;
-
-      track.scrollTo({
-        left: track.scrollLeft >= max - 5
-          ? 0
-          : Math.min(track.scrollLeft + step, max),
-        behavior:'smooth'
+      slider.addEventListener('focusin',function(){
+        stopped = true;
       });
 
-      rounds++;
+      slider.addEventListener('wheel',function(){
+        stopped = true;
+      },{passive:true});
 
-      // Stop automatic movement after one transition.
-      // Manual swipe and arrows remain available.
-      if(rounds >= 1) paused = true;
+    }
 
-    },4000);
+    if(matchMedia('(hover:hover) and (pointer:fine)').matches
+       && slider.matches(':hover')) return;
 
-  }
+    const rect = slider.getBoundingClientRect();
 
-  initBest();
+    if(rect.bottom <= 0 ||
+       rect.top >= window.innerHeight) return;
 
-  window.addEventListener('load',initBest);
+    const slides = track.querySelectorAll(
+      ':scope > slideshow-slide'
+    );
 
-  document.addEventListener(
-    'shopify:section:load',initBest
-  );
+    if(slides.length < 2) return;
+
+    const step = Math.abs(
+      slides[1].getBoundingClientRect().left -
+      slides[0].getBoundingClientRect().left
+    );
+
+    const max = track.scrollWidth - track.clientWidth;
+
+    if(max <= 5 || step <= 0) return;
+
+    track.scrollTo({
+      left: track.scrollLeft >= max - 5
+        ? 0
+        : Math.min(track.scrollLeft + step,max),
+      behavior:'smooth'
+    });
+
+  },4000);
 
 })();
 </script>
