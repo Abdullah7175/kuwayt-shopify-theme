@@ -2113,15 +2113,48 @@ document.addEventListener('click', function(e) {
 
     });
 
-    popup.addEventListener('pointerleave',e=>{
 
-      if(e.pointerType === 'mouse' &&
-         !popup.contains(document.activeElement) &&
-         !trigger.contains(e.relatedTarget)){
-        closeMenu();
-      }
+/* QUWAYT SMART HOVER */
 
-    });
+let hoverTimer;
+
+const hoverTarget = holder || trigger;
+
+function cancelClose(){
+  clearTimeout(hoverTimer);
+}
+
+function delayedClose(){
+  cancelClose();
+
+  hoverTimer = setTimeout(function(){
+
+    if(!hoverTarget.matches(':hover') &&
+       !popup.matches(':hover') &&
+       !popup.contains(document.activeElement)){
+      closeMenu();
+    }
+
+  },300);
+}
+
+hoverTarget.addEventListener('pointerenter',e=>{
+  if(e.pointerType !== 'mouse') return;
+
+  cancelClose();
+
+  if(!opened) openMenu();
+});
+
+hoverTarget.addEventListener('pointerleave',e=>{
+  if(e.pointerType === 'mouse') delayedClose();
+});
+
+popup.addEventListener('pointerenter',cancelClose);
+
+popup.addEventListener('pointerleave',e=>{
+  if(e.pointerType === 'mouse') delayedClose();
+});
 
     return true;
 
