@@ -4804,4 +4804,17 @@ button.quick-add__button:not(:disabled) {
 }
 
 /* END MOBILE CAROUSEL WIDTH REPAIR */
+/* QUWAYT Minimal Carousel Controls */
 
+.kw-auto-toggle,
+.kw-best-toggle {
+  width: auto !important;
+  height: auto !important;
+  min-height: 24px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 10px !important;
+  color: #526b6b !important;
+  padding: 4px 6px !important;
+}
