@@ -1961,6 +1961,7 @@ document.addEventListener('click', function(e) {
         arrow.className = 'kw-cat-arrow';
         arrow.textContent = '›';
 
+
         arrow.setAttribute(
           'aria-label',
           'Expand ' + pair.link.textContent.trim()
@@ -1970,8 +1971,7 @@ document.addEventListener('click', function(e) {
 
         row.appendChild(arrow);
 
-        arrow.addEventListener('click',function(e){
-
+function openSubcategories(e){
           e.preventDefault();
           e.stopPropagation();
 
@@ -1980,8 +1980,8 @@ document.addEventListener('click', function(e) {
 
           reset();
 
-          if(wasOpen) return;
-
+if(wasOpen && e.type !== 'pointerenter' &&
+   !matchMedia('(hover:hover)').matches) return;
           pair.sub.querySelectorAll('a[href]')
             .forEach(function(original){
 
@@ -2003,7 +2003,10 @@ document.addEventListener('click', function(e) {
 
           menu.classList.add('kw-cat-expanded');
 
-        });
+}
+
+arrow.addEventListener('click',openSubcategories);
+arrow.addEventListener('pointerenter',openSubcategories);
 
       });
 
