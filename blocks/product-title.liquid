@@ -31,6 +31,28 @@
 
 {% endif %}
 
+{% if request.page_type == 'collection' and collection.handle == 'flash-sale' and closest.product.available %}
+
+  {% assign kw_base = nil %}
+
+  {% for variant in closest.product.variants %}
+    {% if variant.available %}
+      {% if kw_base == nil or variant.price < kw_base %}
+        {% assign kw_base = variant.price %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+  {% if kw_base != nil %}
+    <span hidden
+      class="kw-collection-sale-data"
+      data-price="{{ kw_base }}"
+      data-single="{{ closest.product.has_only_default_variant }}">
+    </span>
+  {% endif %}
+
+{% endif %}
+
 {% schema %}
 {
   "name": "t:names.product_title",
