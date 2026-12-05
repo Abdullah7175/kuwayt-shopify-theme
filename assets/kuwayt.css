@@ -5107,3 +5107,184 @@ body:has(main[data-template="index"])
 /* END QUWAYT GOLDEN AURA */
 
 
+/* QUWAYT ROYAL ANNOUNCEMENT BAR VVIP */
+
+[id$="__header_announcements_9jGBFp"]
+.announcement-bar {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(
+    110deg,
+    #c79a38,
+    #f6dda0 25%,
+    #fff3c5 48%,
+    #e7c46b 75%,
+    #c79a38
+  ) !important;
+
+  border-bottom: 1px solid #b58d32 !important;
+  box-shadow: inset 0 1px 0 #ffffff80;
+  min-height: 44px !important;
+}
+
+/* Metallic light shine */
+
+[id$="__header_announcements_9jGBFp"]
+.announcement-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  background: linear-gradient(
+    90deg, transparent, #ffffff75, transparent
+  );
+  transform: translateX(-160%) skewX(-25deg);
+  animation: kwAnnouncementShine 4s ease 1;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes kwAnnouncementShine {
+  to {
+    transform: translateX(450%) skewX(-25deg);
+  }
+}
+
+/* Full width slider */
+
+[id$="__header_announcements_9jGBFp"]
+.announcement-bar__slider {
+  position: relative;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 44px;
+}
+
+[id$="__header_announcements_9jGBFp"]
+.announcement-bar__slides {
+  width: 100% !important;
+  max-width: none !important;
+  padding-inline: 48px 92px !important;
+  box-sizing: border-box !important;
+}
+
+/* Luxury announcement text */
+
+[id$="__header_announcements_9jGBFp"]
+.announcement-bar__text {
+  color: #002e35 !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+  letter-spacing: .5px !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+  padding-block: 7px !important;
+}
+
+[id$="__header_announcements_9jGBFp"]
+.announcement-bar__text::before,
+[id$="__header_announcements_9jGBFp"]
+.announcement-bar__text::after {
+  content: "✦";
+  color: #80611d;
+  font-size: 10px;
+  margin-inline: 8px;
+}
+
+/* Premium text transition */
+
+[id$="__header_announcements_9jGBFp"]
+.announcement-bar__slide[aria-hidden="false"]
+.announcement-bar__text {
+  animation: kwAnnouncementReveal .6s ease-out;
+}
+
+@keyframes kwAnnouncementReveal {
+  from {
+    opacity: .25;
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Navigation arrows */
+
+[id$="__header_announcements_9jGBFp"]
+.announcement-bar__slider slideshow-arrows {
+  inset-inline-end: 44px !important;
+}
+
+[id$="__header_announcements_9jGBFp"]
+.announcement-bar__slider .slideshow-control,
+[id$="__header_announcements_9jGBFp"]
+.kuwayt-promo-dismiss {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  color: #002e35 !important;
+  background: transparent !important;
+  border-radius: 50% !important;
+  transform: none !important;
+  opacity: 1 !important;
+  transition: background .2s, color .2s;
+}
+
+[id$="__header_announcements_9jGBFp"]
+.kuwayt-promo-dismiss {
+  position: absolute !important;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) !important;
+  z-index: 3;
+}
+
+/* Luxury hover */
+
+@media (hover:hover) {
+  [id$="__header_announcements_9jGBFp"]
+  .slideshow-control:hover,
+  [id$="__header_announcements_9jGBFp"]
+  .kuwayt-promo-dismiss:hover {
+    background: #002e35 !important;
+    color: #ffe29a !important;
+  }
+}
+
+/* Mobile compact design */
+
+@media(max-width:749px) {
+
+  [id$="__header_announcements_9jGBFp"]
+  .announcement-bar__text {
+    font-size: 11px !important;
+    letter-spacing: .1px !important;
+  }
+
+  [id$="__header_announcements_9jGBFp"]
+  .announcement-bar__text::before,
+  [id$="__header_announcements_9jGBFp"]
+  .announcement-bar__text::after {
+    margin-inline: 3px;
+    font-size: 8px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  [id$="__header_announcements_9jGBFp"]
+  .announcement-bar::after,
+  [id$="__header_announcements_9jGBFp"]
+  .announcement-bar__text {
+    animation: none !important;
+  }
+
+}
+
+/* END ROYAL ANNOUNCEMENT BAR */
+
