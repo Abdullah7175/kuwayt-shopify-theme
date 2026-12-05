@@ -1152,5 +1152,236 @@ document.addEventListener('click', function(e) {
 </script>
 <!-- END QUWAYT Best Sellers Auto Slide -->
 
+<!-- QUWAYT VVIP CINEMATIC MOTION V1 -->
+
+{% if request.page_type == 'index' %}
+
+<style>
+
+/* Royal shine starts on scroll */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__tile.kw-shine-ready:not(.kw-shine-seen)::after {
+    animation: none !important;
+  }
+
+}
+
+/* Premium search focus */
+
+#header-component input:focus-visible {
+  outline-offset: 3px;
+}
+
+@media (hover:hover) and
+(prefers-reduced-motion:no-preference) {
+
+  #MainContent .kuwayt-shop-by__tile {
+    transition:
+      box-shadow .3s ease,
+      border-color .3s ease !important;
+  }
+
+  #MainContent .kuwayt-shop-by__tile:hover {
+    transform: none !important;
+    box-shadow: 0 6px 20px #002e351a !important;
+  }
+
+}
+
+</style>
+
+<script>
+(function(){
+
+  if(window.kwCinematicMotion) return;
+  window.kwCinematicMotion = true;
+
+  function initMotion(){
+
+    const main = document.querySelector(
+      '#MainContent'
+    );
+
+    if(!main) return;
+
+    if(!('IntersectionObserver' in window)) return;
+
+    if(!Element.prototype.animate) return;
+
+    const motion = matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+
+    if(motion.matches) return;
+
+    const selector = [
+      '.section-resource-list__header h2',
+      '.section-resource-list__header h3',
+      '.kuwayt-shop-by__heading',
+      '.kuwayt-recent__heading',
+      '.kuwayt-shop-by__tile',
+      '.kuwayt-trust__item',
+      '.kwfs-head',
+      'product-card > .product-card__content'
+    ].join(',');
+
+    const seen = new WeakSet();
+    const registered = new WeakSet();
+
+    const observer = new IntersectionObserver(
+      function(entries){
+
+        let index = 0;
+
+        entries.forEach(function(entry){
+
+          if(!entry.isIntersecting) return;
+
+          const el = entry.target;
+
+          observer.unobserve(el);
+
+          if(seen.has(el)) return;
+          seen.add(el);
+
+          el.classList.add('kw-shine-seen');
+
+          if(motion.matches) return;
+
+          const heading = el.matches('h2,h3');
+
+          const card = el.matches(
+            '.product-card__content'
+          );
+
+          const delay = Math.min(index++,4)*65;
+
+          let frames;
+
+          if(heading){
+
+            const gold = getComputedStyle(el)
+              .borderLeftColor;
+
+            frames = [
+              {
+                opacity: .55,
+                translate: '0 10px',
+                borderLeftColor: 'transparent'
+              },
+              {
+                opacity: 1,
+                translate: '0 0',
+                borderLeftColor: gold
+              }
+            ];
+
+          }else if(card){
+
+            frames = [
+              {opacity:.5},
+              {opacity:1}
+            ];
+
+          }else{
+
+            frames = [
+              {
+                opacity:.55,
+                translate:'0 12px'
+              },
+              {
+                opacity:1,
+                translate:'0 0'
+              }
+            ];
+
+          }
+
+          el.animate(frames,{
+            duration:550,
+            delay:delay,
+            easing:'cubic-bezier(.22,1,.36,1)',
+            fill:'none'
+          });
+
+        });
+
+      },{
+        threshold:0.12
+      }
+    );
+
+    function register(el){
+
+      if(registered.has(el)) return;
+
+      registered.add(el);
+
+      if(el.matches(
+        '[id$="__shop_by_price"] .kuwayt-shop-by__tile'
+      )){
+        el.classList.add('kw-shine-ready');
+      }
+
+      observer.observe(el);
+
+    }
+
+    main.querySelectorAll(selector)
+      .forEach(register);
+
+    const watcher = new MutationObserver(
+      function(records){
+
+        records.forEach(function(record){
+
+          record.addedNodes.forEach(function(node){
+
+            if(node.nodeType !== 1) return;
+
+            if(node.matches(selector)){
+              register(node);
+            }
+
+            node.querySelectorAll(selector)
+              .forEach(register);
+
+          });
+
+        });
+
+      }
+    );
+
+    watcher.observe(main,{
+      childList:true,
+      subtree:true
+    });
+
+  }
+
+  if(document.readyState === 'loading'){
+
+    document.addEventListener(
+      'DOMContentLoaded',initMotion,{once:true}
+    );
+
+  }else{
+
+    initMotion();
+
+  }
+
+})();
+</script>
+
+{% endif %}
+
+<!-- END QUWAYT VVIP CINEMATIC MOTION V1 -->
+
 </body>
 </html>
