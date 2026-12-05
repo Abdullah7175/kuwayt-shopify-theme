@@ -4818,3 +4818,189 @@ button.quick-add__button:not(:disabled) {
   color: #526b6b !important;
   padding: 4px 6px !important;
 }
+
+/* QUWAYT ROYAL GOLD ANIMATED BUDGET */
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by {
+  background: radial-gradient(
+    ellipse at top right,
+    #08777c,
+    #003d45 45%,
+    #001f25
+  ) !important;
+  border: 1px solid #c9ac52;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 25px #002e3520;
+}
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by__tile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(
+    135deg,
+    #fff5c5,
+    #f0cf62 45%,
+    #d5a52d 80%,
+    #ffe897
+  ) !important;
+
+  border: 1px solid #fff0b0 !important;
+  border-radius: 18px !important;
+  min-height: 135px !important;
+
+  box-shadow:
+    inset 0 1px 2px #ffffff90,
+    0 5px 18px #00000020 !important;
+
+  transform: none !important;
+  transition: box-shadow .3s ease !important;
+}
+
+/* Premium top label */
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by__tile::before {
+  content: "SHOP & SAVE";
+  color: #59430d;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+/* Luxury gold shine */
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by__tile::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 35%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff85,
+    transparent
+  );
+
+  transform: skewX(-25deg);
+  pointer-events: none;
+  animation: kwRoyalShine 4s ease-in-out 1;
+}
+
+@keyframes kwRoyalShine {
+  0%, 15% { left: -60%; }
+  65%, 100% { left: 150%; }
+}
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by__row li:nth-child(2)
+.kuwayt-shop-by__tile::after {
+  animation-delay: .15s;
+}
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by__row li:nth-child(3)
+.kuwayt-shop-by__tile::after {
+  animation-delay: .3s;
+}
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by__row li:nth-child(4)
+.kuwayt-shop-by__tile::after {
+  animation-delay: .45s;
+}
+
+/* Elegant shopping arrow */
+
+#MainContent [id$="__shop_by_price"]
+.kuwayt-shop-by__label::after {
+  content: "Explore deals →";
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .2px;
+  transition: transform .25s ease;
+}
+
+/* Premium hover */
+
+@media (hover:hover) {
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__tile:hover {
+    transform: none !important;
+    box-shadow:
+      0 0 22px #ffe18355,
+      inset 0 0 12px #ffffff45 !important;
+  }
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__tile:hover::after {
+    animation: kwRoyalHover 1s ease 1;
+  }
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__tile:hover
+  .kuwayt-shop-by__label::after {
+    transform: translateX(4px);
+  }
+
+}
+
+@keyframes kwRoyalHover {
+  from { left: -60%; }
+  to { left: 150%; }
+}
+
+/* Mobile premium */
+
+@media(max-width:749px) {
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__tile {
+    min-height: 110px !important;
+    border-radius: 13px !important;
+  }
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__tile::before {
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__label::after {
+    font-size: 10px;
+    margin-top: 6px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__tile::after {
+    animation: none !important;
+  }
+
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__tile,
+  #MainContent [id$="__shop_by_price"]
+  .kuwayt-shop-by__label::after {
+    transition: none !important;
+  }
+
+}
+
+/* END ROYAL GOLD BUDGET */
+
