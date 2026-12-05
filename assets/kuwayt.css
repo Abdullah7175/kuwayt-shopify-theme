@@ -5004,3 +5004,106 @@ button.quick-add__button:not(:disabled) {
 
 /* END ROYAL GOLD BUDGET */
 
+/* QUWAYT GOLDEN AURA VVIP */
+
+/* Premium search illumination */
+
+body:has(main[data-template="index"])
+#header-component :is(form, search-component)
+:has(input:focus-visible) {
+  border-radius: 50px;
+  box-shadow: 0 0 18px #ffd12655;
+}
+
+/* Animated golden heading underline */
+
+#MainContent :is(
+  .section-resource-list__header h2,
+  .section-resource-list__header h3,
+  .kuwayt-shop-by__heading,
+  .kuwayt-recent__heading
+)::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,#c49a28,#ffe77d,#ffd126
+  );
+  transform-origin: left;
+}
+
+#MainContent .kw-shine-seen:is(h2,h3)::after {
+  animation: kwGoldReveal .85s ease-out 1;
+}
+
+@keyframes kwGoldReveal {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* Luxury category illumination */
+
+@media (hover:hover) {
+
+  #MainContent [id$="__shop_by_department"]
+  .kuwayt-shop-by__tile:hover {
+    transform: none !important;
+    border-color: #d4af37 !important;
+    box-shadow:
+      0 0 0 1px #d4af3760,
+      0 6px 22px #002e351a !important;
+  }
+
+  /* Premium product card glow */
+
+  #MainContent product-card:hover
+  > .product-card__content.product-grid__card {
+    transform: none !important;
+    border-color: #c9b16b !important;
+    box-shadow:
+      0 0 0 1px #d4af3740,
+      0 6px 20px #002e3518 !important;
+  }
+
+}
+
+/* Mobile touch feedback */
+
+@media (max-width:749px) {
+
+  #MainContent .kuwayt-shop-by__tile:active {
+    box-shadow: inset 0 0 0 2px
+      #d4af37 !important;
+  }
+
+  #MainContent :is(
+    .section-resource-list__header h2,
+    .section-resource-list__header h3,
+    .kuwayt-shop-by__heading
+  )::after {
+    width: 30px;
+    height: 2px;
+  }
+
+}
+
+/* Reduced motion support */
+
+@media (prefers-reduced-motion:reduce) {
+  #MainContent .kw-shine-seen::after {
+    animation: none !important;
+  }
+}
+
+/* END QUWAYT GOLDEN AURA */
+
+
