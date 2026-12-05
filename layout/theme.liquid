@@ -1764,287 +1764,514 @@ document.addEventListener('click', function(e) {
 
 <!-- END FLASH SALE COLLECTION SYNC -->
 
-<!-- QUWAYT CATEGORY CLICK FLYOUT FIX -->
+
+<!-- QUWAYT CATEGORY MASTER FIX V4 -->
 
 <style>
-@media(min-width:750px){
+@media (min-width:750px) {
 
-  #header-component .kw-cat-fixed {
-    --kw-cat-width:280px;
-    --kw-sub-width:270px;
-
-    width:var(--kw-cat-width) !important;
-    max-width:none !important;
-    overflow:hidden !important;
-    background:#fff !important;
-    border-radius:0 0 14px 14px !important;
-    box-shadow:0 10px 30px #002e3526 !important;
+  #header-component .kw-native-cat-hidden {
+    display:none !important;
   }
 
-  #header-component .kw-cat-fixed.kw-cat-expanded {
-    width:calc(
-      var(--kw-cat-width) + var(--kw-sub-width)
-    ) !important;
-  }
-
-  #header-component .kw-cat-fixed
-  :is(.menu-list__submenu-inner,
-      .mega-menu,
-      .mega-menu__grid,
-      .mega-menu__list) {
-    width:var(--kw-cat-width) !important;
-    max-width:var(--kw-cat-width) !important;
-    padding:0 !important;
+  #kw-category-flyout {
+    position:fixed !important;
+    inset:auto;
     margin:0 !important;
-    display:block !important;
+    padding:0 !important;
+    width:max-content;
+    max-width:calc(100vw - 20px);
+    height:auto;
+    background:#fff;
+    color:#002E35;
+    border:1px solid #dce8e4;
+    border-radius:0 0 14px 14px;
+    box-shadow:0 12px 35px #002e3526;
+    z-index:99999;
+    overflow:hidden;
+    box-sizing:border-box;
+    display:flex;
+    align-items:stretch;
   }
 
-  #header-component .kw-cat-fixed
-  .mega-menu__list {
-    max-height:min(420px,60vh);
-    overflow-y:auto !important;
-    overflow-x:hidden !important;
-  }
-
-  #header-component .kw-cat-row {
-    position:relative !important;
-  }
-
-  #header-component .kw-cat-row > a {
-    padding-right:46px !important;
-    white-space:normal !important;
-  }
-
-  #header-component .kw-cat-row > a::after {
-    display:none !important;
-    content:none !important;
-  }
-
-  #header-component .kw-cat-original-sub {
+  #kw-category-flyout[hidden],
+  #kw-category-flyout .kw-v4-sub[hidden] {
     display:none !important;
   }
 
-  #header-component .kw-cat-arrow {
-    position:absolute;
-    right:4px;
-    top:0;
-    bottom:0;
-    width:40px;
-    border:0;
+  #kw-category-flyout .kw-v4-main,
+  #kw-category-flyout .kw-v4-sub {
+    width:280px;
+    flex:0 0 280px;
+    max-height:var(--kw-menu-height,420px);
+    overflow-y:auto;
+    overflow-x:hidden;
+    box-sizing:border-box;
+    background:#fff;
+    scrollbar-width:thin;
+  }
+
+  #kw-category-flyout .kw-v4-row {
+    display:flex;
+    align-items:center;
+    min-height:42px;
+    width:100%;
+  }
+
+  #kw-category-flyout a {
+    color:#002E35 !important;
+    text-decoration:none !important;
+    font-size:14px;
+    font-weight:600;
+    line-height:1.4;
+    white-space:normal;
+    box-sizing:border-box;
+  }
+
+  #kw-category-flyout .kw-v4-row > a {
+    flex:1;
+    min-width:0;
+    padding:12px 14px;
+  }
+
+  #kw-category-flyout .kw-v4-arrow {
+    flex:0 0 44px;
+    width:44px;
+    min-height:44px;
     background:transparent;
     color:#009EAA;
+    border:0;
     font-size:25px;
     cursor:pointer;
-    z-index:2;
   }
 
-  #header-component .kw-cat-row.kw-selected {
-    background:#e8f4f1 !important;
+  #kw-category-flyout .kw-v4-row:hover,
+  #kw-category-flyout .kw-v4-active {
+    background:#edf6f4;
   }
 
-  #header-component .kw-cat-panel {
-    position:absolute;
-    top:0;
-    bottom:0;
-    left:var(--kw-cat-width);
-    width:var(--kw-sub-width);
-    background:#fff;
+  #kw-category-flyout .kw-v4-sub {
     border-left:1px solid #dce8e4;
+    padding:8px;
+  }
+
+  #kw-category-flyout .kw-v4-sub a {
+    display:block;
+    width:100%;
     padding:12px;
-    overflow-y:auto;
-    box-sizing:border-box;
-    z-index:10;
+    border-radius:7px;
   }
 
-  #header-component .kw-cat-panel[hidden] {
-    display:none !important;
-  }
-
-  #header-component .kw-cat-panel a {
-    display:block !important;
-    color:#002E35 !important;
-    padding:11px 12px !important;
-    white-space:normal !important;
-    border-radius:8px;
-    text-decoration:none;
-  }
-
-  #header-component .kw-cat-panel a:hover {
-    background:#edf6f3 !important;
+  #kw-category-flyout .kw-v4-sub a:hover {
+    background:#edf6f4;
     color:#009EAA !important;
   }
 
+  #kw-category-flyout :is(a,button):focus-visible {
+    outline:2px solid #009EAA;
+    outline-offset:-3px;
+  }
+
+}
+
+@media (max-width:749px) {
+  #kw-category-flyout {
+    display:none !important;
+  }
 }
 </style>
 
 <script>
 (function(){
 
-  function fixCategories(){
+  if(window.kwCategoryMasterV4) return;
+  window.kwCategoryMasterV4 = true;
 
-    if(!matchMedia('(min-width:750px)').matches)
-      return;
+  const desktop = matchMedia('(min-width:750px)');
+
+  let trigger, source, popup, main, sub;
+  let opened = false;
+
+  function closeMenu(){
+
+    opened = false;
+
+    if(popup){
+
+      try {
+        if(popup.matches(':popover-open'))
+          popup.hidePopover();
+      } catch(e) {}
+
+      popup.hidden = true;
+
+    }
+
+    if(trigger){
+      trigger.setAttribute('aria-expanded','false');
+    }
+
+  }
+
+  function setup(){
+
+    if(!desktop.matches) return false;
 
     const header = document.querySelector(
       '#header-component'
     );
 
-    if(!header) return;
+    if(!header) return false;
 
-    header.querySelectorAll(
+    const nextTrigger = Array.from(
+      header.querySelectorAll('.menu-list__link')
+    ).find(el=>
+      el.textContent.trim().toLowerCase()
+        === 'categories'
+    );
+
+    if(!nextTrigger) return false;
+
+    if(trigger === nextTrigger && popup)
+      return true;
+
+    const holder = nextTrigger.closest(
+      '.menu-list__list-item'
+    );
+
+    let nativeMenu = holder?.querySelector(
       '.menu-list__submenu'
-    ).forEach(function(menu){
+    );
 
-      const list = menu.querySelector(
-        '.mega-menu__list'
+    if(!nativeMenu){
+
+      const menus = header.querySelectorAll(
+        '.header__row--bottom .menu-list__submenu'
       );
 
-      if(!list || menu.dataset.kwCatFixed) return;
+      if(menus.length === 1)
+        nativeMenu = menus[0];
 
-      const pairs = [];
+    }
 
-      list.querySelectorAll(
-        'a.mega-menu__link--parent'
-      ).forEach(function(link){
+    const list = nativeMenu?.querySelector(
+      '.mega-menu__list'
+    );
 
-        const sub = link.parentElement.querySelector(
-          ':scope > ul'
-        );
+    if(!list) return false;
 
-        if(sub && sub.querySelector('a[href]')){
-          pairs.push({link,sub});
-        }
+    const categories = [];
+
+    list.querySelectorAll('a[href]')
+      .forEach(function(link){
+
+        if(link.closest('ul') !== list &&
+           !link.classList.contains(
+             'mega-menu__link--parent'
+           )) return;
+
+        const children =
+          link.parentElement.querySelector(
+            ':scope > ul'
+          );
+
+        const name = link.textContent.trim();
+
+        if(!name) return;
+
+        categories.push({
+          name:name,
+          url:link.href,
+          children:children
+            ? Array.from(
+                children.querySelectorAll('a[href]')
+              ).map(a=>({
+                name:a.textContent.trim(),
+                url:a.href
+              }))
+            : []
+        });
 
       });
 
-      if(!pairs.length) return;
+    if(!categories.length ||
+       !categories.some(c=>c.children.length))
+      return false;
 
-      menu.dataset.kwCatFixed = 'true';
-      menu.classList.add('kw-cat-fixed');
+    closeMenu();
 
-      const panel = document.createElement('div');
+    if(popup) popup.remove();
 
-      panel.className = 'kw-cat-panel';
-      panel.hidden = true;
+    if(source)
+      source.classList.remove('kw-native-cat-hidden');
 
-      menu.appendChild(panel);
+    trigger = nextTrigger;
+    source = nativeMenu;
 
-      function reset(){
+    source.classList.add('kw-native-cat-hidden');
 
-        menu.classList.remove('kw-cat-expanded');
-        panel.hidden = true;
-        panel.replaceChildren();
+    popup = document.createElement('nav');
 
-        menu.querySelectorAll('.kw-selected')
-          .forEach(el=>el.classList.remove('kw-selected'));
+    popup.id = 'kw-category-flyout';
+    popup.hidden = true;
 
-        menu.querySelectorAll('.kw-cat-arrow')
-          .forEach(el=>{
-            el.setAttribute('aria-expanded','false');
-          });
+    popup.setAttribute(
+      'aria-label','Shop categories'
+    );
 
-      }
+    if(typeof popup.showPopover === 'function'){
+      popup.setAttribute('popover','manual');
+    }
 
-      pairs.forEach(function(pair){
+    main = document.createElement('div');
+    main.className = 'kw-v4-main';
 
-        const row = pair.link.parentElement;
+    sub = document.createElement('div');
+    sub.className = 'kw-v4-sub';
+    sub.id = 'kw-v4-subcategories';
+    sub.hidden = true;
 
-        row.classList.add('kw-cat-row');
+    popup.append(main,sub);
 
-        pair.sub.classList.add(
-          'kw-cat-original-sub'
-        );
+    document.body.appendChild(popup);
+
+    categories.forEach(function(category){
+
+      const row = document.createElement('div');
+      row.className = 'kw-v4-row';
+
+      const link = document.createElement('a');
+      link.href = category.url;
+      link.textContent = category.name;
+
+      row.appendChild(link);
+
+      if(category.children.length){
 
         const arrow = document.createElement('button');
 
         arrow.type = 'button';
-        arrow.className = 'kw-cat-arrow';
+        arrow.className = 'kw-v4-arrow';
         arrow.textContent = '›';
-
 
         arrow.setAttribute(
           'aria-label',
-          'Expand ' + pair.link.textContent.trim()
+          'Subcategories of ' + category.name
+        );
+
+        arrow.setAttribute(
+          'aria-controls','kw-v4-subcategories'
         );
 
         arrow.setAttribute('aria-expanded','false');
 
-        row.appendChild(arrow);
+        function expand(){
 
-function openSubcategories(e){
-          e.preventDefault();
-          e.stopPropagation();
-
-          const wasOpen =
-            arrow.getAttribute('aria-expanded') === 'true';
-
-          reset();
-
-if(wasOpen && e.type !== 'pointerenter' &&
-   !matchMedia('(hover:hover)').matches) return;
-          pair.sub.querySelectorAll('a[href]')
-            .forEach(function(original){
-
-              const link = document.createElement('a');
-
-              link.href = original.href;
-              link.textContent =
-                original.textContent.trim();
-
-              panel.appendChild(link);
-
+          main.querySelectorAll('.kw-v4-active')
+            .forEach(el=>{
+              el.classList.remove('kw-v4-active');
             });
 
-          row.classList.add('kw-selected');
+          main.querySelectorAll('.kw-v4-arrow')
+            .forEach(el=>{
+              el.setAttribute('aria-expanded','false');
+            });
+
+          row.classList.add('kw-v4-active');
 
           arrow.setAttribute('aria-expanded','true');
 
-          panel.hidden = false;
+          sub.replaceChildren();
 
-          menu.classList.add('kw-cat-expanded');
+          category.children.forEach(function(item){
 
-}
+            const a = document.createElement('a');
 
-arrow.addEventListener('click',openSubcategories);
-arrow.addEventListener('pointerenter',openSubcategories);
+            a.href = item.url;
+            a.textContent = item.name;
 
-      });
+            sub.appendChild(a);
 
-      menu.addEventListener('pointerleave',reset);
+          });
 
-      menu.addEventListener('keydown',function(e){
-        if(e.key === 'Escape') reset();
-      });
+          sub.hidden = false;
+          sub.scrollTop = 0;
 
-      new MutationObserver(function(){
-        if(menu.hasAttribute('inert')) reset();
-      }).observe(menu,{
-        attributes:true,
-        attributeFilter:['inert']
-      });
+        }
+
+        arrow.addEventListener('pointerenter',e=>{
+          if(e.pointerType === 'mouse') expand();
+        });
+
+        arrow.addEventListener('click',expand);
+
+        row.appendChild(arrow);
+
+      }
+
+      main.appendChild(row);
 
     });
 
+    popup.addEventListener('pointerleave',e=>{
+
+      if(e.pointerType === 'mouse' &&
+         !popup.contains(document.activeElement) &&
+         !trigger.contains(e.relatedTarget)){
+        closeMenu();
+      }
+
+    });
+
+    return true;
+
   }
+
+  function openMenu(){
+
+    if(!setup()) return;
+
+    sub.hidden = true;
+    sub.replaceChildren();
+
+    main.querySelectorAll('.kw-v4-active')
+      .forEach(el=>{
+        el.classList.remove('kw-v4-active');
+      });
+
+    main.querySelectorAll('.kw-v4-arrow')
+      .forEach(el=>{
+        el.setAttribute('aria-expanded','false');
+      });
+
+    const rect = trigger.getBoundingClientRect();
+
+    popup.style.top = rect.bottom + 'px';
+
+    popup.style.left = Math.max(
+      10,
+      Math.min(
+        rect.left,
+        window.innerWidth - 570
+      )
+    ) + 'px';
+
+    popup.style.setProperty(
+      '--kw-menu-height',
+      Math.max(
+        80,
+        Math.min(
+          480,
+          window.innerHeight - rect.bottom - 15
+        )
+      ) + 'px'
+    );
+
+    popup.hidden = false;
+
+    try {
+
+      if(popup.hasAttribute('popover'))
+        popup.showPopover();
+
+    } catch(e) {
+      popup.removeAttribute('popover');
+    }
+
+    trigger.setAttribute('aria-expanded','true');
+
+    opened = true;
+
+  }
+
+  window.addEventListener('click',function(e){
+
+    if(!desktop.matches) return;
+
+    if(!setup()) return;
+
+    const disclosure = e.target.closest(
+      '.menu-list__disclosure'
+    );
+
+    const sameTrigger = trigger.contains(e.target) ||
+      (
+        disclosure &&
+        trigger.closest('.menu-list__list-item')
+          ?.contains(disclosure)
+      );
+
+    if(sameTrigger){
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      if(opened){
+
+        closeMenu();
+
+      }else{
+
+        openMenu();
+
+        if(e.detail === 0){
+          main.querySelector('a')?.focus();
+        }
+
+      }
+
+      return;
+
+    }
+
+    if(opened && !popup.contains(e.target))
+      closeMenu();
+
+  },true);
+
+  document.addEventListener('keydown',function(e){
+
+    if(e.key === 'Escape' && opened){
+
+      closeMenu();
+      trigger?.focus();
+
+    }
+
+  });
+
+  window.addEventListener('resize',closeMenu);
+
+  document.addEventListener('scroll',function(e){
+
+    if(opened && !popup.contains(e.target)){
+      closeMenu();
+    }
+
+  },{capture:true,passive:true});
 
   if(document.readyState === 'loading'){
+
     document.addEventListener(
-      'DOMContentLoaded',fixCategories
+      'DOMContentLoaded',setup,{once:true}
     );
+
   }else{
-    fixCategories();
+
+    setup();
+
   }
 
-  window.addEventListener('load',fixCategories);
+  window.addEventListener('load',setup);
 
   document.addEventListener(
-    'shopify:section:load',fixCategories
+    'shopify:section:load',setup
   );
 
 })();
 </script>
 
-<!-- END QUWAYT CATEGORY FLYOUT FIX -->
+<!-- END QUWAYT CATEGORY MASTER FIX V4 -->
 
 </body>
 </html>
