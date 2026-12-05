@@ -381,9 +381,144 @@ kw-product-royal {display:block; height:0;}
 @media(max-width:749px){#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information__media media-gallery {padding:8px!important;}.kw-v8-description summary{font-size:14px;}.kw-v8-description .kw-v8-body {padding:10px 12px 12px;}}
 {% endif %}
 
+
+{% if section.settings.v9_enabled %}
+/* V9 Signature: native gallery + wide two-column layout + compact information tabs. */
+#MainContent:has(kw-product-royal[data-v9="true"]) {
+ --kw-v9-ink:{{ section.settings.v8_ink }}; --kw-v9-accent:{{ section.settings.gold_color }};
+ --kw-v9-surface:{{ section.settings.v9_surface }}; --kw-v9-ratio:{{ section.settings.v9_ratio }};
+ --kw-v9-fit:{{ section.settings.v9_fit }}; --kw-v9-width:{{ section.settings.v9_width }}px;
+}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information.section {
+ width:100%!important;max-width:none!important;grid-template-columns:minmax(0,1fr)!important;box-sizing:border-box;
+ padding-inline:0!important;background:var(--kw-v9-surface)!important;
+}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information__grid {
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-column:1/-1!important;
+ width:calc(100% - 28px)!important;max-width:var(--kw-v9-width)!important;margin-inline:auto!important;
+ gap:18px!important;align-items:start!important;justify-content:stretch!important;box-sizing:border-box;
+}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information__grid > :is(.product-information__media,.product-details) {
+ grid-column:1/-1!important;grid-row:auto!important;align-self:start!important;min-width:0!important;max-width:none!important;width:100%!important;padding-inline:0!important;margin-inline:0!important;
+}
+@media(min-width:990px){
+ #MainContent:has(kw-product-royal[data-v9="true"]) .product-information__grid:has(> .product-information__media):has(> .product-details) {
+  grid-template-columns:minmax(0,{{ section.settings.v6_gallery_share }}fr) minmax(0,{{ 100 | minus: section.settings.v6_gallery_share }}fr)!important;
+  width:calc(100% - 64px)!important;gap:{{ section.settings.v9_gap }}px!important;
+ }
+ #MainContent:has(kw-product-royal[data-v9="true"]) .product-information__grid > .product-information__media {grid-column:1!important;grid-row:1!important;}
+ #MainContent:has(kw-product-royal[data-v9="true"]) .product-information__grid:has(> .product-information__media) > .product-details {grid-column:2!important;grid-row:1!important;}
+}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information__grid .product-details > .group-block {
+ width:100%!important;max-width:none!important;margin:0!important;padding:{{ section.settings.v9_details_padding }}px!important;
+ border:0!important;box-shadow:none!important;background:transparent!important;box-sizing:border-box;
+}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-details h1 {font-size:var(--kw-title)!important;line-height:1.25!important;letter-spacing:-.025em!important;color:var(--kw-v9-ink)!important;margin-block:0 8px!important;}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-details product-price {padding:0 0 8px!important;border:0!important;background:transparent!important;}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-details product-price .price {font-size:var(--kw-price)!important;color:var(--kw-v9-ink)!important;font-weight:800!important;}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information__media media-gallery {width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;align-self:start!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;}
+/* Image-only slides get a consistent stage. Native video, 3D and zoom dialog remain untouched. */
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information__media media-gallery slideshow-slide.product-media-container--image:not(.dialog-zoomed-gallery *) {
+ --gallery-aspect-ratio:var(--kw-v9-ratio)!important;--media-preview-ratio:var(--kw-v9-ratio)!important;--product-media-fit:var(--kw-v9-fit)!important;
+ aspect-ratio:var(--kw-v9-ratio)!important;min-height:0!important;max-height:none!important;height:auto!important;align-self:start!important;overflow:hidden;
+ border-radius:{{ section.settings.card_radius }}px!important;background:{{ section.settings.v8_gallery }};
+}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information__media media-gallery slideshow-slide.product-media-container--image:not(.dialog-zoomed-gallery *) :is(.product-media-constraint-wrapper,.product-media) {
+ width:100%!important;max-width:none!important;min-height:0!important;height:100%!important;aspect-ratio:var(--kw-v9-ratio)!important;
+}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information__media media-gallery slideshow-slide.product-media-container--image:not(.dialog-zoomed-gallery *) img.product-media__image {
+ display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:var(--kw-v9-fit)!important;object-position:center!important;
+}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information__media slideshow-slides:has(> .product-media-container--image):not(:has(> .product-media-container:not(.product-media-container--image))) {align-items:start!important;height:auto!important;min-height:0!important;}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information__media .slideshow-controls__thumbnail {border:1px solid #dce5e3!important;border-radius:10px!important;overflow:hidden;background:#fff!important;}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information__media .slideshow-controls__thumbnail:is([aria-selected="true"],[aria-current="true"]) {outline:2px solid var(--kw-v9-accent)!important;outline-offset:-2px;}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-information__media :is(slideshow-arrows,.slideshow-arrows) .slideshow-control {background:var(--kw-v9-ink)!important;color:var(--kw-v9-accent)!important;border:1px solid var(--kw-v9-accent)!important;border-radius:50%!important;mix-blend-mode:normal!important;}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-details .add-to-cart-button:not(:disabled):not([aria-disabled="true"]) {background:linear-gradient(110deg,var(--kw-v9-ink),#00634f,var(--kw-v9-ink))!important;color:white!important;min-height:var(--kw-button-height)!important;}
+#MainContent:has(kw-product-royal[data-v9="true"]) .product-details .shopify-payment-button__button--unbranded {background:linear-gradient(110deg,var(--kw-v9-accent),#fff0b0,#c99d3f)!important;color:#002e35!important;min-height:var(--kw-button-height)!important;}
+.kw-v9-inline {display:grid;gap:12px;width:100%;min-width:0;margin-block:12px;color:var(--kw-v9-ink);}
+.kw-v9-services {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#edf5f2;border:1px solid #e0ebe6;border-radius:13px;padding:10px 0;}
+.kw-v9-service {display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;padding:6px 10px;}
+.kw-v9-service + .kw-v9-service {border-inline-start:1px solid #cbded7;}
+.kw-v9-service svg {width:25px;height:25px;flex:none;color:#00634f;}
+.kw-v9-service strong,.kw-v9-service small {display:block;overflow-wrap:anywhere;line-height:1.4;}
+.kw-v9-service strong {font-size:12px;}.kw-v9-service small {font-size:11px;color:#536b70;margin-top:3px;}
+.kw-v9-tabs {border:1px solid var(--kw-border,#dce8e4);border-radius:14px;background:#fff;overflow:hidden;min-width:0;}
+.kw-v9-tablist {display:flex;flex-wrap:wrap;background:#f3f6f5;border-bottom:1px solid #dce8e4;}
+.kw-v9-tablist button {flex:1 1 100px;min-height:44px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--kw-v9-ink);font:inherit;font-size:13px;font-weight:700;padding:10px 6px;cursor:pointer;}
+.kw-v9-tablist button[aria-selected="true"] {background:var(--kw-v9-ink);color:white;border-bottom-color:var(--kw-v9-accent);}
+.kw-v9-tablist button:focus-visible {outline:2px solid #008c95;outline-offset:-3px;}
+.kw-v9-panel {padding:16px;min-width:0;font-size:{{ section.settings.description_size }}px;line-height:1.6;color:#536b70;overflow-wrap:anywhere;}
+.kw-v9-panel[hidden],.kw-v9-tablist button[hidden],.kw-v9-more[hidden],.kw-v9-native-duplicate {display:none!important;}
+.kw-v9-panel .rte {border:0!important;padding:0!important;font-size:inherit!important;line-height:inherit!important;}
+.kw-v9-panel .rte > :first-child {margin-top:0;}.kw-v9-panel .rte > :last-child {margin-bottom:0;}
+.kw-v9-panel img {max-width:100%;height:auto;}.kw-v9-panel table {display:block;max-width:100%;overflow-x:auto;}
+.kw-v9-panel ul {padding-inline-start:20px;margin-block:8px;}.kw-v9-panel li {margin-block:4px;}
+.kw-v9-desc.kw-v9-collapsed {max-height:{{ section.settings.v9_description_height }}px;overflow:hidden;mask-image:linear-gradient(#000 82%,transparent);}
+.kw-v9-more {margin-top:10px;background:transparent;border:0;padding:8px 0;color:var(--kw-v9-ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;}
+.kw-v9-panel a {color:var(--kw-v9-ink);text-decoration:underline;}
+.kw-v9-inline .kw-v4-actions {margin:0;}
+{% if section.settings.v9_inline_trust and section.settings.show_trust %}
+#MainContent:has(.kw-v9-inline .kw-v9-services) #shopify-section-{{ section.id }} .kw-studio-trust {display:none!important;}
+{% endif %}
+@media(max-width:749px){
+ #MainContent:has(kw-product-royal[data-v9="true"]) .product-information__grid .product-details > .group-block {padding:0!important;}
+ .kw-v9-service {flex-direction:column;text-align:center;padding:5px 4px;gap:5px;}.kw-v9-service svg {width:21px;height:21px;}.kw-v9-service small {font-size:10px;}
+ .kw-v9-panel {padding:12px;}.kw-v9-tablist button {font-size:12px;flex-basis:90px;}
+}
+{% endif %}
+
 </style>
-<kw-product-royal data-owner="{{ section.id }}" data-sticky="{{ section.settings.v4_sticky }}" data-offset="{{ section.settings.v4_bottom }}" data-gold="{{ section.settings.gold_color }}" data-border="{{ section.settings.border_color }}" data-label="{{ section.settings.v4_sticky_label | escape }}" data-title="{{ product.title | escape }}">
+<kw-product-royal data-v9="{{ section.settings.v9_enabled }}" data-dedupe="{{ section.settings.v9_dedupe }}" data-compact="{{ section.settings.v9_compact }}" data-owner="{{ section.id }}" data-sticky="{{ section.settings.v4_sticky }}" data-offset="{{ section.settings.v4_bottom }}" data-gold="{{ section.settings.gold_color }}" data-border="{{ section.settings.border_color }}" data-label="{{ section.settings.v4_sticky_label | escape }}" data-title="{{ product.title | escape }}">
   <template>
+  {% if section.settings.v9_enabled %}
+  <div class="kw-v9-inline">
+    {% if section.settings.v9_inline_trust and section.settings.show_trust %}
+    <div class="kw-v9-services" aria-label="Shopping information">
+      <div class="kw-v9-service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h13v14H2zM15 8h4l3 4v5h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><div><strong>{{ section.settings.trust_one | escape }}</strong><small>{{ section.settings.trust_one_text | escape }}</small></div></div>
+      <div class="kw-v9-service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v6h6M3 9a9 9 0 1 1 0 7"/></svg><div><strong>{{ section.settings.trust_three | escape }}</strong><small>{{ section.settings.trust_three_text | escape }}</small></div></div>
+      <div class="kw-v9-service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-5"/><rect x="2" y="11" width="5" height="7" rx="2"/><rect x="17" y="11" width="5" height="7" rx="2"/></svg><div><strong>{{ section.settings.trust_four | escape }}</strong><small>{{ section.settings.trust_four_text | escape }}</small></div></div>
+    </div>
+    {% endif %}
+    {% if section.settings.v9_tabs %}
+      <div class="kw-v9-tabs">
+        <div class="kw-v9-tablist" role="tablist" aria-label="Product information">
+          <button type="button" role="tab" data-tab="details" aria-selected="true">{{ section.settings.v6_details_title | escape }}</button>
+          <button type="button" role="tab" data-tab="features" aria-selected="false" tabindex="-1" hidden>{{ section.settings.v9_features_label | escape }}</button>
+          {% if product.metafields.custom.whats_included.value != blank %}<button type="button" role="tab" data-tab="included" aria-selected="false" tabindex="-1">{{ section.settings.v9_included_label | escape }}</button>{% endif %}
+          <button type="button" role="tab" data-tab="shipping" aria-selected="false" tabindex="-1">{{ section.settings.v6_shipping_title | escape }}</button>
+          <button type="button" role="tab" data-tab="payment" aria-selected="false" tabindex="-1">{{ section.settings.v6_payment_title | escape }}</button>
+        </div>
+        <div class="kw-v9-panel" role="tabpanel" data-panel="details">
+          <div class="kw-v9-desc rte">{{ product.description }}</div>
+          <button class="kw-v9-more" type="button" aria-expanded="false" hidden>{{ section.settings.v9_more_label | escape }}</button>
+        </div>
+        <div class="kw-v9-panel" role="tabpanel" data-panel="features" hidden><div class="kw-v9-features rte"></div></div>
+        {% if product.metafields.custom.whats_included.value != blank %}<div class="kw-v9-panel" role="tabpanel" data-panel="included" hidden>{{ product.metafields.custom.whats_included | metafield_tag }}</div>{% endif %}
+        <div class="kw-v9-panel" role="tabpanel" data-panel="shipping" hidden>
+          {% if section.settings.v6_shipping_note != blank %}<p>{{ section.settings.v6_shipping_note | escape | newline_to_br }}</p>{% endif %}
+          {% if section.settings.show_policy_links and shop.shipping_policy.body != blank %}<p><a href="{{ shop.shipping_policy.url }}">Shipping policy</a></p>{% endif %}
+          {% if section.settings.show_policy_links and shop.refund_policy.body != blank %}<p><a href="{{ shop.refund_policy.url }}">Return policy</a></p>{% endif %}
+        </div>
+        <div class="kw-v9-panel" role="tabpanel" data-panel="payment" hidden>
+          <p>{{ section.settings.v6_payment_note | escape | newline_to_br }}</p>
+          {% if section.settings.v6_support_note != blank %}<p>{{ section.settings.v6_support_note | escape | newline_to_br }}</p>{% endif %}
+          {% if section.settings.support_link != blank %}<a href="{{ section.settings.support_link | escape }}">Contact support</a>{% endif %}
+        </div>
+      </div>
+    {% endif %}
+    {% if section.settings.v4_share or section.settings.v4_whatsapp and section.settings.v4_phone != blank %}
+    <div class="kw-v4-actions">
+      {% if section.settings.v4_whatsapp and section.settings.v4_phone != blank %}
+        {% assign kw_wa_phone = section.settings.v4_phone | remove: '+' | remove: ' ' | remove: '-' %}
+        {% capture kw_wa_message %}Hello QUWAYT, I would like to ask about {{ product.title }} — {{ shop.url }}{{ product.url }}{% endcapture %}
+        <a href="https://wa.me/{{ kw_wa_phone | escape }}?text={{ kw_wa_message | url_encode }}" target="_blank" rel="noopener noreferrer">{{ section.settings.v4_wa_label | escape }} ↗</a>
+      {% endif %}
+      {% if section.settings.v4_share %}<button type="button" data-kw-copy>Copy product link</button><span role="status"></span>{% endif %}
+    </div>
+    {% endif %}
+
+  </div>
+  {% else %}
   <div class="kw-v6-inline">
     {% if section.settings.v8_enabled and section.settings.v8_inline_details and product.description != blank %}
       <details class="kw-v8-description" {% if section.settings.v8_open_details %}open{% endif %}>
@@ -432,6 +567,7 @@ kw-product-royal {display:block; height:0;}
       </div>
     {% endif %}
   </div>
+  {% endif %}
   </template>
 </kw-product-royal>
 {% endif %}
@@ -446,6 +582,57 @@ if (!customElements.get('kw-product-royal')) {
       const cfg = this.dataset;
       const controller = new AbortController(), signal = controller.signal;
       let actions, bar, frame = 0, copyTimer;
+      const hiddenDuplicates = new Set();
+      const normalize = str => (str || '').replace(/\s+/g,'').trim();
+      let originalDescription = '';
+      const restoreDuplicates = () => { for (const el of hiddenDuplicates) el.classList.remove('kw-v9-native-duplicate'); hiddenDuplicates.clear(); };
+      const dedupe = details => {
+        if(cfg.v9 !== 'true' || cfg.dedupe !== 'true' || !originalDescription || !actions?.querySelector('.kw-v9-desc')) return;
+        for (const el of details.querySelectorAll('.rte, product-description, [data-testid="product-description"]')) {
+          if(actions.contains(el) || el.contains(actions) || el.querySelector('form,button,input,select') || el.closest('product-price')) continue;
+          if(normalize(el.textContent) === originalDescription) { if(!el.classList.contains('kw-v9-native-duplicate')) el.classList.add('kw-v9-native-duplicate'); hiddenDuplicates.add(el); }
+        }
+      };
+      const setupTabs = () => {
+        const tabs = actions.querySelector('.kw-v9-tabs'); if(!tabs) return;
+        const desc = tabs.querySelector('.kw-v9-desc');
+        originalDescription = normalize(desc?.textContent);
+        // Reveal the Key Features tab only when the merchant's actual description contains a recognizable feature list.
+        const features = tabs.querySelector('.kw-v9-features');
+        if(desc && features) {
+          const heading = [...desc.querySelectorAll('h2,h3,h4,h5,p,strong,b')].find(el=>/^(key features|features|product features)\s*:?$/i.test(el.textContent.trim()));
+          if(heading) {
+            let block = heading;
+            if(heading.matches('strong,b') && heading.parentElement.matches('p') && heading.parentElement.textContent.trim() === heading.textContent.trim()) block = heading.parentElement;
+            const list = block.nextElementSibling;
+            if(list?.matches('ul,ol')) { features.append(list); block.remove(); tabs.querySelector('[data-tab="features"]').hidden=false; }
+          }
+        }
+        const buttons=[...tabs.querySelectorAll('[role="tab"]')];
+        const panels=[...tabs.querySelectorAll('[role="tabpanel"]')];
+        const prefix='kw-v9-'+cfg.owner;
+        for(const btn of buttons) { btn.id=prefix+'-tab-'+btn.dataset.tab; btn.setAttribute('aria-controls',prefix+'-panel-'+btn.dataset.tab); }
+        for(const panel of panels) { panel.id=prefix+'-panel-'+panel.dataset.panel; panel.setAttribute('aria-labelledby',prefix+'-tab-'+panel.dataset.panel); panel.tabIndex=0; }
+        const activate = btn => { for(const b of buttons) { const active=b===btn; b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1; } for(const p of panels) p.hidden=p.dataset.panel!==btn.dataset.tab; updateMore(); };
+        const more=tabs.querySelector('.kw-v9-more');
+        let expanded=false;
+        const updateMore=()=>{
+          if(!desc || !more || cfg.compact!=='true' || desc.closest('[hidden]'))return;
+          if(expanded)return;
+          desc.classList.add('kw-v9-collapsed');
+          const overflow=desc.scrollHeight>desc.clientHeight+4;
+          if(!overflow)desc.classList.remove('kw-v9-collapsed');
+          more.hidden=!overflow;
+        };
+        const moreLabel=more?.textContent;
+        more?.addEventListener('click',()=>{expanded=!expanded;desc.classList.toggle('kw-v9-collapsed',!expanded);more.setAttribute('aria-expanded',String(expanded));more.textContent=expanded?'Show less':moreLabel;},{signal});
+        for(const btn of buttons) {
+          btn.addEventListener('click',()=>activate(btn),{signal});
+          btn.addEventListener('keydown',e=>{const visible=buttons.filter(b=>!b.hidden);let i=visible.indexOf(btn);if(e.key==='ArrowRight')i=(i+1)%visible.length;else if(e.key==='ArrowLeft')i=(i+visible.length-1)%visible.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=visible.length-1;else return;e.preventDefault();activate(visible[i]);visible[i].focus();},{signal});
+        }
+        requestAnimationFrame(updateMore);
+        window.addEventListener('resize',updateMore,{signal});
+      };
       const mobile = matchMedia('(max-width:749px)');
       const nativeButton = () => main.querySelector('.product-information__grid .product-details button.add-to-cart-button, .product-information__grid .product-details button[type="submit"][name="add"]');
       const schedule = () => {if (!frame) frame = requestAnimationFrame(sync);};
@@ -476,6 +663,7 @@ if (!customElements.get('kw-product-royal')) {
           const node=this.querySelector('template')?.content.firstElementChild;
           if (node) {
             actions=node.cloneNode(true); if(target) target.after(actions); else group.append(actions);
+            setupTabs();
             const copy=actions.querySelector('[data-kw-copy]');
             copy?.addEventListener('click',async()=>{
               const status=actions.querySelector('[role="status"]');
@@ -485,6 +673,7 @@ if (!customElements.get('kw-product-royal')) {
             },{signal});
           }
         }
+        dedupe(details);
       };
       function sync(){
         frame=0; mount(); if(!bar)return;
@@ -507,7 +696,7 @@ if (!customElements.get('kw-product-royal')) {
       const dialogs=new MutationObserver(schedule);
       dialogs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open','aria-modal','hidden']});
       schedule();
-      this.clean=()=>{controller.abort();observer.disconnect();dialogs.disconnect();cancelAnimationFrame(frame);clearTimeout(copyTimer);actions?.remove();bar?.remove();};
+      this.clean=()=>{controller.abort();observer.disconnect();dialogs.disconnect();cancelAnimationFrame(frame);clearTimeout(copyTimer);restoreDuplicates();actions?.remove();bar?.remove();};
     }
     disconnectedCallback(){this.clean?.();this.clean=null;}
   });
@@ -517,7 +706,7 @@ if (!customElements.get('kw-product-royal')) {
 
 {% schema %}
 {
-  "name": "QUWAYT Atelier V8",
+  "name": "QUWAYT Signature V9",
   "limit": 1,
   "enabled_on": {
     "templates": [
@@ -1108,11 +1297,146 @@ if (!customElements.get('kw-product-royal')) {
       "id": "v8_open_details",
       "label": "Show product details expanded",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "V9 Signature wide product page"
+    },
+    {
+      "type": "checkbox",
+      "id": "v9_enabled",
+      "label": "Enable Signature V9 layout",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "v9_width",
+      "label": "Desktop maximum width",
+      "min": 1120,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "v9_gap",
+      "label": "Desktop gallery and details gap",
+      "min": 16,
+      "max": 56,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "v9_details_padding",
+      "label": "Purchase area padding",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "color",
+      "id": "v9_surface",
+      "label": "Product area background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "v9_ratio",
+      "label": "Main gallery image shape",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "Square (recommended)"
+        },
+        {
+          "value": "5 / 4",
+          "label": "Landscape 5:4"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait 4:5"
+        }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "select",
+      "id": "v9_fit",
+      "label": "Main image fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Show entire image (no crop)"
+        },
+        {
+          "value": "cover",
+          "label": "Fill frame (may crop)"
+        }
+      ],
+      "default": "contain"
+    },
+    {
+      "type": "checkbox",
+      "id": "v9_inline_trust",
+      "label": "Show inline delivery and support strip",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "v9_tabs",
+      "label": "Show product information tabs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "v9_dedupe",
+      "label": "Hide exact duplicate native description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "v9_compact",
+      "label": "Collapse long product descriptions",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "v9_description_height",
+      "label": "Collapsed description height",
+      "min": 120,
+      "max": 360,
+      "step": 20,
+      "unit": "px",
+      "default": 180
+    },
+    {
+      "type": "text",
+      "id": "v9_more_label",
+      "label": "Read more button text",
+      "default": "Read more"
+    },
+    {
+      "type": "text",
+      "id": "v9_features_label",
+      "label": "Key features tab title",
+      "default": "Key Features"
+    },
+    {
+      "type": "text",
+      "id": "v9_included_label",
+      "label": "Included items tab title",
+      "default": "What's Included",
+      "info": "Shown only when the product has a custom.whats_included metafield with content."
     }
   ],
   "presets": [
     {
-      "name": "QUWAYT Atelier V8"
+      "name": "QUWAYT Signature V9"
     }
   ]
 }
