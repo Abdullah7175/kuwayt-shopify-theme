@@ -283,10 +283,114 @@ kw-product-royal {display:block; height:0;}
  #MainContent .product-information__grid .product-details > .group-block {padding:16px!important;}
 }
 .kw-v4-sticky[hidden]{display:none!important;}
+
+{% if section.settings.v7_signature %}
+/* V7 QUWAYT Signature — native product layout, no third column. */
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) {
+  --kw-signature-stage: {{ section.settings.v7_stage }};
+  --kw-signature-paper: {{ section.settings.v7_paper }};
+  --kw-signature-panel: {{ section.settings.v7_panel }};
+}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information {
+  background:var(--kw-signature-paper)!important;
+}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information__media media-gallery {
+  background:var(--kw-signature-stage)!important;
+  padding:{{ section.settings.v7_frame }}px!important;
+  border:1px solid color-mix(in srgb,var(--kw-gold),var(--kw-signature-stage) 55%)!important;
+  border-radius:var(--kw-radius)!important;
+  box-shadow:0 14px 35px #002e351a!important;
+  color:#fff;
+}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information__media .product-media-container {
+  background:#fff; border-radius:calc(var(--kw-radius) * .65); overflow:hidden;
+}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information__media .slideshow-controls__thumbnail {background:#fff;border:1px solid #ffffff55;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information__grid .product-details > .group-block {
+  background:linear-gradient(150deg,var(--kw-signature-panel),color-mix(in srgb,var(--kw-signature-panel),var(--kw-signature-paper) 30%))!important;
+  border:1px solid color-mix(in srgb,var(--kw-gold),var(--kw-border) 76%)!important;
+  border-top:3px solid var(--kw-gold)!important;
+  border-radius:var(--kw-radius)!important;
+  box-shadow:0 12px 32px #002e350b!important;
+}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-details h1 {font-weight:700!important;letter-spacing:-.035em;line-height:1.28!important;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-details product-price {background:color-mix(in srgb,var(--kw-signature-paper),white 30%);border:1px solid var(--kw-border);border-radius:12px;padding:12px 14px;display:block;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-details .add-to-cart-button:not(:disabled):not([aria-disabled="true"]) {background:linear-gradient(135deg,var(--kw-signature-stage),color-mix(in srgb,var(--kw-signature-stage),#000 18%))!important;color:white!important;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-details .shopify-payment-button__button--unbranded {background:linear-gradient(115deg,color-mix(in srgb,var(--kw-gold),white 42%),var(--kw-gold))!important;color:#002e35!important;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .kw-v6-accordions {border:1px solid var(--kw-border);border-radius:12px;padding:0 13px;background:var(--kw-signature-panel);}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .kw-v6-accordions details:last-child {border-bottom:0;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .kw-v6-accordions summary {letter-spacing:0;text-transform:none;font-size:14px;}
+{% if section.settings.v7_band %}
+#shopify-section-{{ section.id }} .kw-studio-trust {max-width:{{ section.settings.marketplace_width }}px;background:var(--kw-signature-stage);padding:18px;border-radius:var(--kw-radius);margin-block:14px 24px;border:1px solid color-mix(in srgb,var(--kw-gold),var(--kw-signature-stage) 50%);}
+#shopify-section-{{ section.id }} .kw-studio-trust h2 {color:#fff;font-size:17px;}
+#shopify-section-{{ section.id }} .kw-studio-trust-grid {gap:0;}
+#shopify-section-{{ section.id }} .kw-studio-trust-card {background:transparent!important;border:0;border-radius:0;box-shadow:none!important;padding:10px 12px;}
+#shopify-section-{{ section.id }} .kw-studio-trust-card strong {color:#fff;}
+#shopify-section-{{ section.id }} .kw-studio-trust-card span {color:#e3efec;}
+#shopify-section-{{ section.id }} .kw-studio-trust-card svg {color:#002e35;background:var(--kw-gold);}
+@media(min-width:990px){#shopify-section-{{ section.id }} .kw-studio-trust-card + .kw-studio-trust-card {border-inline-start:1px solid #ffffff33;}}
+{% endif %}
+@media(max-width:749px){#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information__media media-gallery {padding:8px!important;} #shopify-section-{{ section.id }} .kw-studio-trust {margin-inline:12px;padding:12px;}}
+{% endif %}
+
+
+{% if section.settings.v8_enabled %}
+/* V8 ATELIER: light editorial gallery, compact purchase panel and inline details. */
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) {
+ --kw-v8-paper:{{ section.settings.v8_paper }};
+ --kw-v8-gallery:{{ section.settings.v8_gallery }};
+ --kw-v8-ink:{{ section.settings.v8_ink }};
+}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information {background:var(--kw-v8-paper)!important;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information__media media-gallery {
+ background:var(--kw-v8-gallery)!important;color:var(--kw-v8-ink);padding:{{ section.settings.v8_padding }}px!important;
+ border:1px solid var(--kw-border)!important;border-radius:var(--kw-radius)!important;box-shadow:0 8px 26px #002e3509!important;
+}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information__media .product-media-container {border-radius:calc(var(--kw-radius) * .7);background:var(--kw-card);}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information__media .slideshow-controls__thumbnail {border:1px solid var(--kw-border);background:var(--kw-card);}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information__grid .product-details > .group-block {
+ background:var(--kw-card)!important;border:1px solid var(--kw-border)!important;border-top:1px solid var(--kw-border)!important;
+ box-shadow:0 8px 28px #002e3508!important;border-radius:var(--kw-radius)!important;
+}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-details h1 {color:var(--kw-v8-ink)!important;font-weight:700!important;letter-spacing:-.025em;line-height:1.3!important;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-details product-price {background:transparent!important;border:0!important;border-bottom:1px solid var(--kw-border)!important;border-radius:0!important;padding:0 0 14px!important;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-details product-price .price {color:var(--kw-v8-ink)!important;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-details .add-to-cart-button:not(:disabled):not([aria-disabled="true"]) {background:linear-gradient(115deg,var(--kw-v8-ink),color-mix(in srgb,var(--kw-v8-ink),#008c95 25%))!important;color:#fff!important;border:0!important;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-details .shopify-payment-button__button--unbranded {background:linear-gradient(110deg,color-mix(in srgb,var(--kw-gold),#fff 50%),var(--kw-gold))!important;color:#002e35!important;}
+.kw-v8-description {margin:14px 0 12px;border:1px solid var(--kw-border);border-radius:14px;background:var(--kw-card);overflow:hidden;}
+.kw-v8-description summary {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;min-height:48px;list-style:none;cursor:pointer;font-size:15px;font-weight:750;color:var(--kw-v8-ink);}
+.kw-v8-description summary::-webkit-details-marker {display:none;}
+.kw-v8-description summary::after {content:'+';font-size:21px;font-weight:400;color:var(--kw-v8-ink);}
+.kw-v8-description[open] summary::after {content:'−';}
+.kw-v8-description summary:focus-visible {outline:2px solid var(--kw-v8-ink);outline-offset:-3px;}
+.kw-v8-description .kw-v8-body {border-top:1px solid var(--kw-border);padding:12px 15px 15px;overflow-wrap:anywhere;}
+.kw-v8-description .kw-v8-body img {max-width:100%;height:auto;}
+.kw-v8-description .kw-v8-body table {display:block;max-width:100%;overflow-x:auto;}
+.kw-v8-description .kw-v8-body p:first-child {margin-top:0;}
+.kw-v8-description .kw-v8-body :is(p,ul,ol):last-child {margin-bottom:0;}
+#MainContent .product-details .kw-v8-description .kw-v8-body.rte {border-inline-start:0;padding-inline:15px;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .kw-v6-accordions {border:0;border-radius:0;background:transparent;padding:0;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .kw-v6-accordions details {border-bottom:1px solid var(--kw-border);}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .kw-v6-accordions summary {font-size:13px;letter-spacing:0;}
+#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .kw-v4-actions {margin-top:10px;}
+#shopify-section-{{ section.id }} .kw-studio-trust {background:var(--kw-card)!important;border:1px solid var(--kw-border)!important;box-shadow:none!important;}
+#shopify-section-{{ section.id }} .kw-studio-trust h2,#shopify-section-{{ section.id }} .kw-studio-trust-card strong {color:var(--kw-v8-ink)!important;}
+#shopify-section-{{ section.id }} .kw-studio-trust-card span {color:#536b70!important;}
+#shopify-section-{{ section.id }} .kw-studio-trust-card svg {background:color-mix(in srgb,var(--kw-gold),white 75%);color:var(--kw-v8-ink);}
+#shopify-section-{{ section.id }} .kw-studio-trust-card + .kw-studio-trust-card {border-inline-start-color:var(--kw-border);}
+@media(max-width:749px){#MainContent:has(kw-product-royal[data-owner="{{ section.id }}"]) .product-information__media media-gallery {padding:8px!important;}.kw-v8-description summary{font-size:14px;}.kw-v8-description .kw-v8-body {padding:10px 12px 12px;}}
+{% endif %}
+
 </style>
 <kw-product-royal data-owner="{{ section.id }}" data-sticky="{{ section.settings.v4_sticky }}" data-offset="{{ section.settings.v4_bottom }}" data-gold="{{ section.settings.gold_color }}" data-border="{{ section.settings.border_color }}" data-label="{{ section.settings.v4_sticky_label | escape }}" data-title="{{ product.title | escape }}">
   <template>
   <div class="kw-v6-inline">
+    {% if section.settings.v8_enabled and section.settings.v8_inline_details and product.description != blank %}
+      <details class="kw-v8-description" {% if section.settings.v8_open_details %}open{% endif %}>
+        <summary>{{ section.settings.v6_details_title | escape }}</summary>
+        <div class="kw-v8-body rte">{{ product.description }}</div>
+      </details>
+    {% endif %}
     {% if section.settings.v4_share or section.settings.v4_whatsapp and section.settings.v4_phone != blank %}
     <div class="kw-v4-actions">
       {% if section.settings.v4_whatsapp and section.settings.v4_phone != blank %}
@@ -300,12 +404,12 @@ kw-product-royal {display:block; height:0;}
 
     {% if section.settings.v6_accordions %}
       <div class="kw-v6-accordions">
-        {% if section.settings.v6_description and product.description != blank %}
+        {% if section.settings.v6_description and product.description != blank %}{% unless section.settings.v8_enabled and section.settings.v8_inline_details %}
           <details {% if section.settings.v6_open_description %}open{% endif %}>
             <summary>{{ section.settings.v6_details_title | escape }}</summary>
             <div class="kw-v6-content rte">{{ product.description }}</div>
           </details>
-        {% endif %}
+        {% endunless %}{% endif %}
         <details>
           <summary>{{ section.settings.v6_shipping_title | escape }}</summary>
           <div class="kw-v6-content">
@@ -364,8 +468,10 @@ if (!customElements.get('kw-product-royal')) {
         const details=main.querySelector('.product-information__grid .product-details');
         if (!details) return;
         const form=details.querySelector('product-form-component');
-        const target=form?.closest('.buy-buttons-block') || form;
+        const button=nativeButton();
+        const target=form?.closest('.buy-buttons-block') || form || button?.closest('.buy-buttons-block') || button?.closest('form');
         const group=details.querySelector(':scope > .group-block') || details;
+        if (actions?.isConnected && target && target.parentElement && target.nextElementSibling!==actions) target.after(actions);
         if (!actions?.isConnected) {
           const node=this.querySelector('template')?.content.firstElementChild;
           if (node) {
@@ -411,7 +517,7 @@ if (!customElements.get('kw-product-royal')) {
 
 {% schema %}
 {
-  "name": "QUWAYT Product Studio V6",
+  "name": "QUWAYT Atelier V8",
   "limit": 1,
   "enabled_on": {
     "templates": [
@@ -606,7 +712,7 @@ if (!customElements.get('kw-product-royal')) {
       "max": 50,
       "step": 1,
       "unit": "px",
-      "default": 50
+      "default": 12
     },
     {
       "type": "range",
@@ -682,7 +788,7 @@ if (!customElements.get('kw-product-royal')) {
       "type": "checkbox",
       "id": "show_trust",
       "label": "Show optional trust cards below product",
-      "default": false
+      "default": true
     },
     {
       "type": "text",
@@ -751,7 +857,7 @@ if (!customElements.get('kw-product-royal')) {
     {
       "type": "checkbox",
       "id": "v4_enabled",
-      "label": "Enable editorial V6 styling",
+      "label": "Enable premium product styling",
       "default": true
     },
     {
@@ -843,7 +949,7 @@ if (!customElements.get('kw-product-royal')) {
       "min": 45,
       "max": 65,
       "step": 5,
-      "default": 55,
+      "default": 50,
       "unit": "%"
     },
     {
@@ -906,11 +1012,107 @@ if (!customElements.get('kw-product-royal')) {
       "id": "v6_support_note",
       "label": "Support note",
       "default": "Contact our customer support team for product or order enquiries."
+    },
+    {
+      "type": "header",
+      "content": "QUWAYT Signature V7"
+    },
+    {
+      "type": "checkbox",
+      "id": "v7_signature",
+      "label": "Enable signature design",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "v7_stage",
+      "label": "Gallery and purchase color",
+      "default": "#002E35"
+    },
+    {
+      "type": "color",
+      "id": "v7_paper",
+      "label": "Product page background",
+      "default": "#F2F5F1"
+    },
+    {
+      "type": "color",
+      "id": "v7_panel",
+      "label": "Purchase card color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "v7_frame",
+      "label": "Gallery frame thickness",
+      "min": 6,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "checkbox",
+      "id": "v7_band",
+      "label": "Dark horizontal trust strip",
+      "default": true,
+      "info": "Enable Show trust cards and place this section below Product information."
+    },
+    {
+      "type": "header",
+      "content": "V8 Atelier luxury design"
+    },
+    {
+      "type": "checkbox",
+      "id": "v8_enabled",
+      "label": "Enable Atelier V8 design",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "v8_paper",
+      "label": "Page background",
+      "default": "#F6F8F5"
+    },
+    {
+      "type": "color",
+      "id": "v8_gallery",
+      "label": "Gallery frame color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "v8_ink",
+      "label": "Title and purchase color",
+      "default": "#002E35"
+    },
+    {
+      "type": "range",
+      "id": "v8_padding",
+      "label": "Gallery frame padding",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "checkbox",
+      "id": "v8_inline_details",
+      "label": "Show product details beside gallery",
+      "default": true,
+      "info": "Hide the native Description block if present to avoid a duplicate description."
+    },
+    {
+      "type": "checkbox",
+      "id": "v8_open_details",
+      "label": "Show product details expanded",
+      "default": true
     }
   ],
   "presets": [
     {
-      "name": "QUWAYT Product Studio V6"
+      "name": "QUWAYT Atelier V8"
     }
   ]
 }
