@@ -5288,3 +5288,65 @@ body:has(main[data-template="index"])
 
 /* END ROYAL ANNOUNCEMENT BAR */
 
+/* QUWAYT SUBCATEGORY POSITION FIX */
+
+@media screen and (min-width:750px) {
+
+  #header-component .header__row--bottom
+  .menu-list__submenu.kw-cat-fixed {
+    width:280px !important;
+    max-width:none !important;
+    overflow:visible !important;
+  }
+
+  #header-component .header__row--bottom
+  .menu-list__submenu.kw-cat-fixed.kw-cat-expanded {
+    width:550px !important;
+    max-width:none !important;
+    overflow:visible !important;
+  }
+
+  #header-component
+  .menu-list__submenu.kw-cat-fixed
+  > .kw-cat-panel:not([hidden]) {
+    position:absolute !important;
+    inset:0 auto 0 280px !important;
+    width:270px !important;
+    min-width:270px !important;
+    max-width:270px !important;
+    height:100% !important;
+    margin:0 !important;
+    padding:10px !important;
+    display:block !important;
+    background:#ffffff !important;
+    border-left:1px solid #e1e8e6 !important;
+    border-radius:0 12px 12px 0 !important;
+    box-sizing:border-box !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    transform:none !important;
+    z-index:999 !important;
+  }
+
+  #header-component
+  .menu-list__submenu.kw-cat-fixed
+  > .kw-cat-panel[hidden] {
+    display:none !important;
+  }
+
+  #header-component .kw-cat-panel a {
+    width:100% !important;
+    padding:12px !important;
+    color:#002E35 !important;
+    white-space:normal !important;
+  }
+
+  #header-component .kw-cat-panel a::after {
+    content:none !important;
+    display:none !important;
+  }
+
+}
+
+/* END SUBCATEGORY POSITION FIX */
+
