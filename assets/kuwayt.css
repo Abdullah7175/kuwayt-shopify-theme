@@ -4612,3 +4612,70 @@ button.quick-add__button:not(:disabled) {
 }
 
 /* END QUWAYT CRYSTAL GLASS */
+
+/* QUWAYT FINAL MOBILE CAROUSEL FIX */
+
+@media screen and (max-width: 749px) {
+
+  #MainContent :is(
+    [id$="__trending_products"],
+    [id$="__best_sellers"]
+  ) .resource-list {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding-inline: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  #MainContent :is(
+    [id$="__trending_products"],
+    [id$="__best_sellers"]
+  ) slideshow-component.resource-list__carousel {
+    width: 100% !important;
+    min-width: 0 !important;
+    --gutter-slide-width: 0px !important;
+    --mobile-card-size: 50cqw !important;
+  }
+
+  #MainContent :is(
+    [id$="__trending_products"],
+    [id$="__best_sellers"]
+  ) .resource-list__carousel
+  > slideshow-container
+  > slideshow-slides {
+    display: flex !important;
+    width: 100% !important;
+    gap: 8px !important;
+    padding-inline: 0 !important;
+    scroll-padding-inline: 0 !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+  }
+
+  #MainContent :is(
+    [id$="__trending_products"],
+    [id$="__best_sellers"]
+  ) .resource-list__slide {
+    --slide-width: calc((100% - 8px) / 2) !important;
+    width: calc((100% - 8px) / 2) !important;
+    flex: 0 0 calc((100% - 8px) / 2) !important;
+    min-width: 0 !important;
+    content-visibility: visible !important;
+    scroll-snap-align: start;
+  }
+
+  #MainContent :is(
+    [id$="__trending_products"],
+    [id$="__best_sellers"]
+  ) .resource-list__slide product-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+  }
+
+}
+
+/* END MOBILE CAROUSEL FIX */
+
