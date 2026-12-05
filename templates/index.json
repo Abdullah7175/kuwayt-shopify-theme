@@ -255,7 +255,7 @@
         "enabled": true,
         "heading": "FLASH SALE",
         "subtitle": "Limited-time deals",
-        "collection": "beauty-personal-care-1",
+        "collection": "flash-sale",
         "show_immediately": true,
         "start_at": "2026-12-01 00:00",
         "end_at": "2026-12-15 23:59",
