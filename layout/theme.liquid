@@ -811,6 +811,7 @@ document.addEventListener('click', function(e) {
   pointer-events: none !important;
 }
 
+
 #header-component .header__row--bottom
 .menu-list__trigger:has(> a[href="#"])
 > button.menu-list__disclosure {
@@ -819,53 +820,82 @@ document.addEventListener('click', function(e) {
 </style>
 
 
-<!-- QUWAYT Trending Auto Carousel V2 -->
+
+<!-- QUWAYT Trending Auto Carousel V3 -->
 
 <style>
-[id$="__trending_products"]
-.section-resource-list__header h2 {
-  font-size: clamp(19px, 2vw, 28px) !important;
-}
-
 .kw-auto-toggle {
-  display: block;
-  margin: 12px 0 0 auto;
   background: #002E35;
   color: #FFD126;
   border: 0;
-  border-radius: 25px;
-  min-height: 44px;
+  border-radius: 50px;
   padding: 8px 16px;
   cursor: pointer;
+}
+
+@media(max-width:749px) {
+
+  #MainContent [id$="__trending_products"]
+  .section-resource-list__header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  #MainContent [id$="__trending_products"]
+  .section-resource-list__header > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #MainContent [id$="__trending_products"]
+  .kw-auto-toggle.kw-compact-toggle {
+    position: static !important;
+    display: grid !important;
+    place-items: center;
+    flex: 0 0 32px;
+    width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1px solid #dce8e4;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    color: #002E35 !important;
+    font-size: 14px !important;
+    opacity: 1 !important;
+  }
+
 }
 </style>
 
 <script>
-(function () {
+(function(){
 
-  const speed = 4000;
-
-  function startCarousel() {
+  function startCarousel(){
 
     const section = document.querySelector(
       '[id$="__trending_products"]'
     );
 
-    if (!section) return;
+    if(!section) return;
 
     const slider = section.querySelector(
       'slideshow-component.resource-list__carousel'
     );
 
-    if (!slider || slider.dataset.kwAutoV2) return;
+    if(!slider || slider.dataset.kwAutoV3) return;
 
     const track = slider.querySelector(
       'slideshow-container > slideshow-slides'
     );
 
-    if (!track) return;
+    if(!track) return;
 
-    slider.dataset.kwAutoV2 = 'true';
+    slider.dataset.kwAutoV3 = 'true';
+
+    const mobile = matchMedia('(max-width:749px)');
 
     const motion = matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -875,109 +905,142 @@ document.addEventListener('click', function(e) {
     let interactingUntil = 0;
 
     const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'kw-auto-toggle';
 
-    function updateButton() {
-      button.textContent = paused
-        ? '▶ Play'
-        : 'Ⅱ Pause';
+    button.type = 'button';
+    button.className =
+      'kw-auto-toggle kw-compact-toggle';
+
+    function updateButton(){
+
+      button.textContent = mobile.matches
+        ? (paused ? '▶' : 'Ⅱ')
+        : (paused ? '▶ Play' : 'Ⅱ Pause');
+
+      button.setAttribute(
+        'aria-label',
+        paused ? 'Play carousel' : 'Pause carousel'
+      );
+
     }
 
-    updateButton();
-    slider.after(button);
+    function placeButton(){
 
-    button.onclick = function () {
+      const header = section.querySelector(
+        '.section-resource-list__header'
+      );
+
+      if(mobile.matches && header){
+        header.appendChild(button);
+      }else{
+        slider.after(button);
+      }
+
+      updateButton();
+
+    }
+
+    placeButton();
+
+    mobile.addEventListener('change', placeButton);
+
+    button.onclick = function(){
       paused = !paused;
       updateButton();
     };
 
-    motion.addEventListener('change', function(e) {
+    motion.addEventListener('change', function(e){
       paused = e.matches;
       updateButton();
     });
 
-    ['pointerdown', 'pointerup', 'touchend',
-     'touchcancel', 'wheel'].forEach(function(event) {
-      slider.addEventListener(event, function() {
+    ['pointerdown','pointerup','touchend','wheel']
+    .forEach(function(event){
+
+      slider.addEventListener(event,function(){
         interactingUntil = Date.now() + 6000;
-      }, {passive:true});
+      },{passive:true});
+
     });
 
-    const timer = setInterval(function () {
+    const timer = setInterval(function(){
 
-      if (!slider.isConnected) {
+      if(!slider.isConnected){
         clearInterval(timer);
+        button.remove();
+        mobile.removeEventListener(
+          'change', placeButton
+        );
         return;
       }
 
-      if (paused || document.hidden) return;
-      if (Date.now() < interactingUntil) return;
-      if (slider.matches(':focus-within')) return;
+      if(paused || document.hidden) return;
 
-      if (
-        matchMedia('(hover:hover) and (pointer:fine)').matches
-        && slider.matches(':hover')
-      ) return;
+      if(Date.now() < interactingUntil) return;
+
+      if(slider.querySelector(':focus-visible')) return;
+
+      if(!mobile.matches && slider.matches(':hover'))
+        return;
 
       const rect = slider.getBoundingClientRect();
 
-      if (rect.bottom <= 0 ||
-          rect.top >= window.innerHeight) return;
+      if(rect.bottom <= 0 ||
+         rect.top >= window.innerHeight) return;
 
       const slides = track.querySelectorAll(
         ':scope > slideshow-slide'
       );
 
-      if (slides.length < 2) return;
+      if(slides.length < 2) return;
 
       const distance = Math.abs(
-        slides[1].getBoundingClientRect().left -
-        slides[0].getBoundingClientRect().left
+        slides[1].offsetLeft -
+        slides[0].offsetLeft
       );
 
-      const max = track.scrollWidth - track.clientWidth;
+      const max =
+        track.scrollWidth - track.clientWidth;
 
-      if (max <= 5 || distance <= 0) return;
+      if(max <= 5 || distance <= 0) return;
 
-      if (track.scrollLeft >= max - 5) {
+      if(track.scrollLeft >= max - 5){
 
         track.scrollTo({
-          left: 0,
-          behavior: 'smooth'
+          left:0,
+          behavior:'smooth'
         });
 
-      } else {
+      }else{
 
         track.scrollBy({
-          left: distance,
-          behavior: 'smooth'
+          left:distance,
+          behavior:'smooth'
         });
 
       }
 
-    }, speed);
+    },4000);
 
   }
 
-  if (document.readyState === 'loading') {
+  if(document.readyState === 'loading'){
     document.addEventListener(
-      'DOMContentLoaded', startCarousel
+      'DOMContentLoaded',startCarousel
     );
-  } else {
+  }else{
     startCarousel();
   }
 
-  window.addEventListener('load', startCarousel);
+  window.addEventListener('load',startCarousel);
 
   document.addEventListener(
-    'shopify:section:load', startCarousel
+    'shopify:section:load',startCarousel
   );
 
 })();
 </script>
 
-<!-- END QUWAYT Trending Auto Carousel V2 -->
+<!-- END QUWAYT Trending Auto Carousel V3 -->
 
 <script>
 document.addEventListener('click', function(e) {
