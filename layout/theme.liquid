@@ -1764,5 +1764,284 @@ document.addEventListener('click', function(e) {
 
 <!-- END FLASH SALE COLLECTION SYNC -->
 
+<!-- QUWAYT CATEGORY CLICK FLYOUT FIX -->
+
+<style>
+@media(min-width:750px){
+
+  #header-component .kw-cat-fixed {
+    --kw-cat-width:280px;
+    --kw-sub-width:270px;
+
+    width:var(--kw-cat-width) !important;
+    max-width:none !important;
+    overflow:hidden !important;
+    background:#fff !important;
+    border-radius:0 0 14px 14px !important;
+    box-shadow:0 10px 30px #002e3526 !important;
+  }
+
+  #header-component .kw-cat-fixed.kw-cat-expanded {
+    width:calc(
+      var(--kw-cat-width) + var(--kw-sub-width)
+    ) !important;
+  }
+
+  #header-component .kw-cat-fixed
+  :is(.menu-list__submenu-inner,
+      .mega-menu,
+      .mega-menu__grid,
+      .mega-menu__list) {
+    width:var(--kw-cat-width) !important;
+    max-width:var(--kw-cat-width) !important;
+    padding:0 !important;
+    margin:0 !important;
+    display:block !important;
+  }
+
+  #header-component .kw-cat-fixed
+  .mega-menu__list {
+    max-height:min(420px,60vh);
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+  }
+
+  #header-component .kw-cat-row {
+    position:relative !important;
+  }
+
+  #header-component .kw-cat-row > a {
+    padding-right:46px !important;
+    white-space:normal !important;
+  }
+
+  #header-component .kw-cat-row > a::after {
+    display:none !important;
+    content:none !important;
+  }
+
+  #header-component .kw-cat-original-sub {
+    display:none !important;
+  }
+
+  #header-component .kw-cat-arrow {
+    position:absolute;
+    right:4px;
+    top:0;
+    bottom:0;
+    width:40px;
+    border:0;
+    background:transparent;
+    color:#009EAA;
+    font-size:25px;
+    cursor:pointer;
+    z-index:2;
+  }
+
+  #header-component .kw-cat-row.kw-selected {
+    background:#e8f4f1 !important;
+  }
+
+  #header-component .kw-cat-panel {
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:var(--kw-cat-width);
+    width:var(--kw-sub-width);
+    background:#fff;
+    border-left:1px solid #dce8e4;
+    padding:12px;
+    overflow-y:auto;
+    box-sizing:border-box;
+    z-index:10;
+  }
+
+  #header-component .kw-cat-panel[hidden] {
+    display:none !important;
+  }
+
+  #header-component .kw-cat-panel a {
+    display:block !important;
+    color:#002E35 !important;
+    padding:11px 12px !important;
+    white-space:normal !important;
+    border-radius:8px;
+    text-decoration:none;
+  }
+
+  #header-component .kw-cat-panel a:hover {
+    background:#edf6f3 !important;
+    color:#009EAA !important;
+  }
+
+}
+</style>
+
+<script>
+(function(){
+
+  function fixCategories(){
+
+    if(!matchMedia('(min-width:750px)').matches)
+      return;
+
+    const header = document.querySelector(
+      '#header-component'
+    );
+
+    if(!header) return;
+
+    header.querySelectorAll(
+      '.menu-list__submenu'
+    ).forEach(function(menu){
+
+      const list = menu.querySelector(
+        '.mega-menu__list'
+      );
+
+      if(!list || menu.dataset.kwCatFixed) return;
+
+      const pairs = [];
+
+      list.querySelectorAll(
+        'a.mega-menu__link--parent'
+      ).forEach(function(link){
+
+        const sub = link.parentElement.querySelector(
+          ':scope > ul'
+        );
+
+        if(sub && sub.querySelector('a[href]')){
+          pairs.push({link,sub});
+        }
+
+      });
+
+      if(!pairs.length) return;
+
+      menu.dataset.kwCatFixed = 'true';
+      menu.classList.add('kw-cat-fixed');
+
+      const panel = document.createElement('div');
+
+      panel.className = 'kw-cat-panel';
+      panel.hidden = true;
+
+      menu.appendChild(panel);
+
+      function reset(){
+
+        menu.classList.remove('kw-cat-expanded');
+        panel.hidden = true;
+        panel.replaceChildren();
+
+        menu.querySelectorAll('.kw-selected')
+          .forEach(el=>el.classList.remove('kw-selected'));
+
+        menu.querySelectorAll('.kw-cat-arrow')
+          .forEach(el=>{
+            el.setAttribute('aria-expanded','false');
+          });
+
+      }
+
+      pairs.forEach(function(pair){
+
+        const row = pair.link.parentElement;
+
+        row.classList.add('kw-cat-row');
+
+        pair.sub.classList.add(
+          'kw-cat-original-sub'
+        );
+
+        const arrow = document.createElement('button');
+
+        arrow.type = 'button';
+        arrow.className = 'kw-cat-arrow';
+        arrow.textContent = '›';
+
+        arrow.setAttribute(
+          'aria-label',
+          'Expand ' + pair.link.textContent.trim()
+        );
+
+        arrow.setAttribute('aria-expanded','false');
+
+        row.appendChild(arrow);
+
+        arrow.addEventListener('click',function(e){
+
+          e.preventDefault();
+          e.stopPropagation();
+
+          const wasOpen =
+            arrow.getAttribute('aria-expanded') === 'true';
+
+          reset();
+
+          if(wasOpen) return;
+
+          pair.sub.querySelectorAll('a[href]')
+            .forEach(function(original){
+
+              const link = document.createElement('a');
+
+              link.href = original.href;
+              link.textContent =
+                original.textContent.trim();
+
+              panel.appendChild(link);
+
+            });
+
+          row.classList.add('kw-selected');
+
+          arrow.setAttribute('aria-expanded','true');
+
+          panel.hidden = false;
+
+          menu.classList.add('kw-cat-expanded');
+
+        });
+
+      });
+
+      menu.addEventListener('pointerleave',reset);
+
+      menu.addEventListener('keydown',function(e){
+        if(e.key === 'Escape') reset();
+      });
+
+      new MutationObserver(function(){
+        if(menu.hasAttribute('inert')) reset();
+      }).observe(menu,{
+        attributes:true,
+        attributeFilter:['inert']
+      });
+
+    });
+
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener(
+      'DOMContentLoaded',fixCategories
+    );
+  }else{
+    fixCategories();
+  }
+
+  window.addEventListener('load',fixCategories);
+
+  document.addEventListener(
+    'shopify:section:load',fixCategories
+  );
+
+})();
+</script>
+
+<!-- END QUWAYT CATEGORY FLYOUT FIX -->
+
 </body>
 </html>
