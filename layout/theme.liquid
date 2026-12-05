@@ -1073,5 +1073,105 @@ document.addEventListener('click', function(e) {
 }, true);
 </script>
 
+<!-- QUWAYT Best Sellers Auto Slide -->
+<script>
+(function(){
+
+  function initBest(){
+
+    const slider = document.querySelector(
+      '[id$="__best_sellers"] slideshow-component.resource-list__carousel'
+    );
+
+    if(!slider || slider.dataset.bestRunning) return;
+
+    const track = slider.querySelector(
+      'slideshow-container > slideshow-slides'
+    );
+
+    if(!track) return;
+
+    slider.dataset.bestRunning = 'true';
+
+    let touchedUntil = 0;
+    let paused = false;
+    let rounds = 0;
+
+    ['pointerdown','pointerup','touchend','wheel']
+    .forEach(function(event){
+      slider.addEventListener(event,function(){
+        touchedUntil = Date.now() + 8000;
+      },{passive:true});
+    });
+
+    const timer = setInterval(function(){
+
+      if(!slider.isConnected){
+        clearInterval(timer);
+        return;
+      }
+
+      if(document.hidden || paused) return;
+
+      if(matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches) return;
+
+      if(Date.now() < touchedUntil) return;
+
+      if(slider.matches(':focus-within')) return;
+
+      if(matchMedia('(hover:hover) and (pointer:fine)').matches
+         && slider.matches(':hover')) return;
+
+      const rect = slider.getBoundingClientRect();
+
+      if(rect.bottom <= 0 ||
+         rect.top >= window.innerHeight) return;
+
+      const slides = track.querySelectorAll(
+        ':scope > .resource-list__slide'
+      );
+
+      if(slides.length < 2) return;
+
+      const step = Math.abs(
+        slides[1].offsetLeft -
+        slides[0].offsetLeft
+      );
+
+      const max = track.scrollWidth - track.clientWidth;
+
+      if(max <= 5 || step <= 0) return;
+
+      track.scrollTo({
+        left: track.scrollLeft >= max - 5
+          ? 0
+          : Math.min(track.scrollLeft + step, max),
+        behavior:'smooth'
+      });
+
+      rounds++;
+
+      // Stop automatic movement after one transition.
+      // Manual swipe and arrows remain available.
+      if(rounds >= 1) paused = true;
+
+    },4000);
+
+  }
+
+  initBest();
+
+  window.addEventListener('load',initBest);
+
+  document.addEventListener(
+    'shopify:section:load',initBest
+  );
+
+})();
+</script>
+<!-- END QUWAYT Best Sellers Auto Slide -->
+
 </body>
 </html>
