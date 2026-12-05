@@ -11,6 +11,22 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "quwayt_animation_studio_mCFUcR": {
+      "type": "quwayt-animation-studio",
+      "name": "VVIP Animation Studio",
+      "settings": {
+        "enabled": true,
+        "spotlight": true,
+        "cart_effect": true,
+        "progress": true,
+        "desktop": true,
+        "mobile": true,
+        "glow_color": "#FFD126",
+        "intensity": 20,
+        "duration": 400,
+        "progress_height": 3
+      }
+    },
     "quwayt_back_to_top_Bzx7Ye": {
       "type": "quwayt-back-to-top",
       "name": "QUWAYT Back to Top",
@@ -18,11 +34,10 @@
         "enabled": true,
         "desktop": true,
         "mobile": true,
-        "background": "#002E35",
-        "icon_color": "#FFD126",
-        "border_color": "#FFD126",
-        "size": 46,
-        "threshold": 200
+        "background": "#002e35",
+        "icon_color": "#ffd126",
+        "border_color": "#ffd126",
+        "size": 46
       }
     },
     "kuwayt_mobile_studio_mPNKy9": {
@@ -567,6 +582,7 @@
     }
   },
   "order": [
+    "quwayt_animation_studio_mCFUcR",
     "quwayt_back_to_top_Bzx7Ye",
     "kuwayt_mobile_studio_mPNKy9",
     "kuwayt_popup_studio_aPNaUC",
