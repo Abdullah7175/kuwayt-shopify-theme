@@ -1,255 +1,607 @@
+
+{% liquid
+  assign autoplay = false
+  assign show_arrows = false
+
+  if section.blocks.size > 1
+    assign autoplay = section.settings.kw_autoplay
+    assign show_arrows = true
+  endif
+%}
+
 <script>
-  if (!(window.Shopify && Shopify.designMode) && localStorage.getItem('kuwayt-promo-dismissed') === '1') {
-    document.documentElement.classList.add('kuwayt-promo-dismissed');
+try {
+  if (!(window.Shopify && Shopify.designMode)
+      && localStorage.getItem(
+        'kuwayt-promo-dismissed'
+      ) === '1') {
+    document.documentElement.classList.add(
+      'kuwayt-promo-dismissed'
+    );
   }
+} catch(e) {}
 </script>
+
 {% if section.blocks.size > 1 %}
   <script
     src="{{ 'announcement-bar.js' | asset_url }}"
     type="module"
-    fetchpriority="low"
-  ></script>
+    fetchpriority="low">
+  </script>
 {% endif %}
 
-{% render 'contrast-override', background_color: section.settings.background_color, section_id: section.id %}
+{% render 'contrast-override',
+  background_color: section.settings.background_color,
+  section_id: section.id
+%}
 
 <div class="section-background color-custom-{{ section.id }}"></div>
-<aside
-  class="announcement-bar spacing-style section section--{{ section.settings.section_width }} color-custom-{{ section.id }}"
-  style="{% render 'spacing-padding', settings: section.settings %}; --border-bottom-width: {{ section.settings.divider_width }}px;{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
->
-  {% liquid
-    assign autoplay = false
-    assign show_arrows = false
-    if section.blocks.size > 1
-      assign autoplay = true
-      assign show_arrows = true
-    endif
-  %}
+
+<aside class="announcement-bar spacing-style section section--{{ section.settings.section_width }} color-custom-{{ section.id }}"
+  style="{% render 'spacing-padding', settings: section.settings %}">
 
   <announcement-bar-component
     class="announcement-bar__slider"
-    {% if autoplay == true %}
-      autoplay="{{ section.settings.speed }}" aria-live="polite"
-    {% endif %}
-  >
+    {% if autoplay %}
+      autoplay="{{ section.settings.speed }}"
+      aria-live="off"
+    {% else %}
+      aria-live="polite"
+    {% endif %}>
+
     {% if show_arrows %}
-      {% render 'slideshow-arrows', icon_style: 'chevron' %}
+      {% render 'slideshow-arrows',
+        icon_style: 'chevron'
+      %}
     {% endif %}
 
     <div class="announcement-bar__slides">
       {% content_for 'blocks' %}
     </div>
+
     <button
       class="kuwayt-promo-dismiss"
       type="button"
-      aria-label="{{ 'actions.close' | t }}"
-    >
+      aria-label="Close announcement">
       <span class="svg-wrapper">
-        {{- 'icon-close.svg' | inline_asset_content -}}
+        {{ 'icon-close.svg' | inline_asset_content }}
       </span>
     </button>
+
   </announcement-bar-component>
 </aside>
-<script>
-  (function () {
-    var button = document.querySelector('.kuwayt-promo-dismiss');
-    if (!button) return;
-    button.addEventListener('click', function () {
-      document.documentElement.classList.add('kuwayt-promo-dismissed');
-      try {
-        localStorage.setItem('kuwayt-promo-dismissed', '1');
-      } catch (error) {}
-    });
-  })();
-</script>
 
-{% stylesheet %}
-  .announcement-bar {
-    border-block-end: var(--border-bottom-width) solid var(--color-border);
-  }
+{% style %}
 
-  .announcement-bar__slider {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    position: relative;
+#shopify-section-{{ section.id }} aside.announcement-bar {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: {{ section.settings.kw_height }}px !important;
 
-    @media screen and (max-width: 749px) {
-      grid-column: 1 / -1;
-    }
-  }
+  {% case section.settings.kw_design %}
 
-  .announcement-bar__slides {
-    display: grid;
-    grid: [stack] auto / [stack] auto;
-    width: calc(100% - var(--button-size) * 2);
-    max-width: 680px;
-    margin-inline: auto;
-  }
+    {% when 'emerald' %}
+      background: linear-gradient(
+        110deg,#001f25,#08747a,#002e35
+      ) !important;
 
-  .announcement-bar__slides > * {
-    grid-area: stack;
-  }
+    {% when 'pearl' %}
+      background: linear-gradient(
+        110deg,#eae8e2,#ffffff,#d9d5c8
+      ) !important;
 
-  .announcement-bar__slide {
-    transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
-    content-visibility: visible;
+    {% when 'custom' %}
+      background: linear-gradient(
+        110deg,
+        {{ section.settings.kw_edge }},
+        {{ section.settings.kw_center }},
+        {{ section.settings.kw_edge }}
+      ) !important;
 
-    &[aria-hidden='true'] {
-      opacity: 0;
-      visibility: hidden;
-    }
-  }
+    {% else %}
+      background: linear-gradient(
+        110deg,#bd9135,#f3d78c,
+        #fff1bd,#e8c365,#c99c39
+      ) !important;
 
-  .announcement-bar__slider slideshow-arrows {
-    padding: 0;
-    mix-blend-mode: normal;
-  }
+  {% endcase %}
 
-  .announcement-bar__slider slideshow-arrows .slideshow-control {
-    color: var(--color-foreground);
-  }
+  border-bottom: {{ section.settings.divider_width }}px solid
+    {{ section.settings.divider_color | default: '#c8a64d' }} !important;
 
-  .announcement-bar__slider .slideshow-control {
-    display: flex;
-    padding: 0;
-    width: var(--button-size);
-    height: var(--button-size);
-    align-items: center;
-    justify-content: center;
-    opacity: 1;
-    animation: none;
+  box-shadow: inset 0 1px 0 #ffffff80;
+}
 
-    @media screen and (min-width: 750px) {
-      --slideshow-control-offset: calc((var(--button-size) - var(--icon-size-xs)) / 2);
+/* Royal metallic shine */
 
-      .section--page-width &.slideshow-control--previous {
-        transform: translateX(var(--slideshow-control-offset));
-      }
-    }
-  }
+#shopify-section-{{ section.id }}
+aside.announcement-bar::after {
 
-  .announcement-bar__slider .slideshow-control .svg-wrapper {
-    width: var(--icon-size-xs);
-    height: var(--icon-size-xs);
-  }
-
-  /* Prevent text descenders from being clipped by inherited slideshow-styles */
-  .announcement-bar__slide {
-    place-content: center;
-    overflow: visible;
-    min-width: 0;
-  }
-
-  .announcement-bar__text:first-child {
-    margin: 0;
-  }
-
-  .announcement-bar__link {
+  {% if section.settings.kw_shine %}
+    content: "";
     position: absolute;
     inset: 0;
+    width: 30%;
+    background: linear-gradient(
+      90deg,transparent,#ffffff70,transparent
+    );
+    pointer-events: none;
+    z-index: -1;
+    transform: translateX(-150%) skewX(-25deg);
+    animation: kwStudioShine 2s ease 1;
+  {% else %}
+    content: none !important;
+    animation: none !important;
+  {% endif %}
+
+}
+
+@keyframes kwStudioShine {
+  from {
+    transform: translateX(-150%) skewX(-25deg);
   }
-{% endstylesheet %}
+  to {
+    transform: translateX(500%) skewX(-25deg);
+  }
+}
+
+/* Slider layout */
+
+#shopify-section-{{ section.id }}
+aside.announcement-bar .announcement-bar__slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100% !important;
+  min-height: {{ section.settings.kw_height }}px;
+  min-width: 0;
+}
+
+#shopify-section-{{ section.id }}
+aside.announcement-bar .announcement-bar__slides {
+  display: grid;
+  grid-template: auto / minmax(0,1fr);
+  width: 100% !important;
+  max-width: none !important;
+  padding-inline: 90px !important;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+#shopify-section-{{ section.id }}
+.announcement-bar__slide {
+  grid-area: 1 / 1;
+  position: relative;
+  place-content: center;
+  content-visibility: visible !important;
+  overflow: visible;
+  min-width: 0;
+
+  {% if section.settings.kw_motion == 'none' %}
+    transition: none !important;
+  {% else %}
+    transition: opacity .4s ease, visibility .4s ease;
+  {% endif %}
+}
+
+#shopify-section-{{ section.id }}
+.announcement-bar__slide[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#shopify-section-{{ section.id }}
+aside.announcement-bar .announcement-bar__text {
+  color: {{ section.settings.kw_text_color }} !important;
+  font-size: {{ section.settings.kw_text_size }}px !important;
+  font-weight: 700 !important;
+  letter-spacing: .45px !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+  margin: 0;
+  padding-block: 7px;
+}
+
+/* Luxury sparkle symbols */
+
+#shopify-section-{{ section.id }}
+aside.announcement-bar .announcement-bar__text::before,
+#shopify-section-{{ section.id }}
+aside.announcement-bar .announcement-bar__text::after {
+
+  {% if section.settings.kw_stars %}
+    content: "✦";
+    color: currentColor;
+    font-size: 9px;
+    opacity: .7;
+    margin-inline: 7px;
+  {% else %}
+    content: none !important;
+  {% endif %}
+
+}
+
+/* Editable text animation */
+
+#shopify-section-{{ section.id }}
+aside.announcement-bar
+.announcement-bar__slide[aria-hidden="false"]
+.announcement-bar__text {
+
+  {% case section.settings.kw_motion %}
+    {% when 'slide' %}
+      animation: kwStudioSlide .65s ease both !important;
+    {% when 'fade' %}
+      animation: kwStudioFade .7s ease both !important;
+    {% else %}
+      animation: none !important;
+  {% endcase %}
+
+}
+
+@keyframes kwStudioSlide {
+  from {
+    opacity: .2;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kwStudioFade {
+  from { opacity: .15; }
+  to { opacity: 1; }
+}
+
+/* Shine with every announcement */
+
+{% if section.settings.kw_shine %}
+
+#shopify-section-{{ section.id }}
+.announcement-bar__slide[aria-hidden="false"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,transparent 30%,#ffffff40 50%,transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: kwStudioMessageShine 1.3s ease 1;
+  pointer-events: none;
+}
+
+@keyframes kwStudioMessageShine {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+{% endif %}
+
+/* Premium navigation */
+
+#shopify-section-{{ section.id }}
+aside.announcement-bar slideshow-arrows {
+  inset: 0 44px 0 0 !important;
+  padding: 0;
+  mix-blend-mode: normal;
+}
+
+#shopify-section-{{ section.id }}
+aside.announcement-bar .slideshow-control,
+#shopify-section-{{ section.id }}
+aside.announcement-bar .kuwayt-promo-dismiss {
+  display: grid;
+  place-items: center;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  border: 0;
+  border-radius: 50%;
+  background: transparent !important;
+  color: {{ section.settings.kw_text_color }} !important;
+  transform: none !important;
+  opacity: 1 !important;
+  cursor: pointer;
+}
+
+#shopify-section-{{ section.id }}
+aside.announcement-bar .kuwayt-promo-dismiss {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) !important;
+  z-index: 3;
+}
+
+#shopify-section-{{ section.id }}
+.announcement-bar__link {
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover:hover) {
+  #shopify-section-{{ section.id }}
+  aside.announcement-bar .slideshow-control:hover,
+  #shopify-section-{{ section.id }}
+  aside.announcement-bar .kuwayt-promo-dismiss:hover {
+    background: #002e3520 !important;
+  }
+}
+
+/* Mobile responsive */
+
+@media(max-width:749px) {
+
+  #shopify-section-{{ section.id }}
+  .announcement-bar__slider {
+    grid-column: 1 / -1;
+  }
+
+  #shopify-section-{{ section.id }}
+  aside.announcement-bar .announcement-bar__slides {
+    padding-inline: 44px 88px !important;
+  }
+
+  #shopify-section-{{ section.id }}
+  aside.announcement-bar .announcement-bar__text {
+    font-size: {{ section.settings.kw_mobile_text }}px !important;
+    letter-spacing: 0 !important;
+  }
+
+  #shopify-section-{{ section.id }}
+  aside.announcement-bar .announcement-bar__text::before,
+  #shopify-section-{{ section.id }}
+  aside.announcement-bar .announcement-bar__text::after {
+    margin-inline: 3px;
+  }
+
+}
+
+/* Reduced motion accessibility */
+
+@media(prefers-reduced-motion:reduce) {
+
+  #shopify-section-{{ section.id }}
+  aside.announcement-bar::after,
+  #shopify-section-{{ section.id }}
+  .announcement-bar__slide,
+  #shopify-section-{{ section.id }}
+  .announcement-bar__slide::before,
+  #shopify-section-{{ section.id }}
+  aside.announcement-bar .announcement-bar__text {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+{% endstyle %}
+
+<script>
+(function(){
+
+  const root = document.getElementById(
+    'shopify-section-{{ section.id }}'
+  );
+
+  if(!root) return;
+
+  const button = root.querySelector(
+    '.kuwayt-promo-dismiss'
+  );
+
+  if(!button) return;
+
+  button.addEventListener('click',function(){
+
+    if(window.Shopify && Shopify.designMode) return;
+
+    root.querySelector(
+      'announcement-bar-component'
+    )?.pause?.();
+
+    document.documentElement.classList.add(
+      'kuwayt-promo-dismissed'
+    );
+
+    try {
+      localStorage.setItem(
+        'kuwayt-promo-dismissed','1'
+      );
+    } catch(e) {}
+
+  });
+
+})();
+</script>
 
 {% schema %}
 {
-  "name": "t:names.announcement_bar",
+  "name": "Royal Announcement Studio",
   "blocks": [
-    {
-      "type": "_announcement"
-    }
+    {"type":"_announcement"}
   ],
   "enabled_on": {
-    "groups": ["header"]
+    "groups":["header"]
   },
   "settings": [
     {
-      "type": "range",
-      "id": "speed",
-      "label": "t:settings.scroll_speed",
-      "min": 2,
-      "max": 10,
-      "default": 5,
-      "unit": "sec"
+      "type":"header",
+      "content":"QUWAYT Royal Design"
     },
     {
-      "type": "header",
-      "content": "t:content.appearance"
+      "type":"select",
+      "id":"kw_design",
+      "label":"Premium design",
+      "default":"gold",
+      "options":[
+        {"value":"gold","label":"Royal Metallic Gold"},
+        {"value":"emerald","label":"Emerald Luxury"},
+        {"value":"pearl","label":"Pearl Platinum"},
+        {"value":"custom","label":"Custom Gradient"}
+      ]
     },
     {
-      "type": "select",
-      "id": "section_width",
-      "label": "t:settings.section_width",
-      "options": [
-        {
-          "value": "page-width",
-          "label": "t:options.page"
-        },
-        {
-          "value": "full-width",
-          "label": "t:options.full"
-        }
-      ],
-      "default": "page-width"
+      "type":"color",
+      "id":"kw_edge",
+      "label":"Custom gradient edge",
+      "default":"#BD9135"
     },
     {
-      "type": "color",
-      "id": "background_color",
-      "label": "t:settings.background_color",
-      "placeholder": "t:settings.default"
+      "type":"color",
+      "id":"kw_center",
+      "label":"Custom gradient center",
+      "default":"#FFF1BD"
     },
     {
-      "type": "range",
-      "id": "divider_width",
-      "label": "t:settings.divider_thickness",
-      "min": 0,
-      "max": 5,
-      "step": 0.5,
-      "unit": "px",
-      "default": 0
+      "type":"color",
+      "id":"kw_text_color",
+      "label":"Text and arrow color",
+      "default":"#002E35"
     },
     {
-      "type": "color",
-      "id": "divider_color",
-      "label": "t:settings.divider_color",
-      "placeholder": "t:settings.default",
-      "visible_if": "{{ section.settings.divider_width > 0 }}"
+      "type":"range",
+      "id":"kw_height",
+      "label":"Minimum bar height",
+      "min":36,
+      "max":70,
+      "step":2,
+      "default":44,
+      "unit":"px"
     },
     {
-      "type": "header",
-      "content": "t:content.padding"
+      "type":"range",
+      "id":"kw_text_size",
+      "label":"Desktop text size",
+      "min":10,
+      "max":22,
+      "step":1,
+      "default":14,
+      "unit":"px"
     },
     {
-      "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 15
+      "type":"range",
+      "id":"kw_mobile_text",
+      "label":"Mobile text size",
+      "min":10,
+      "max":18,
+      "step":1,
+      "default":12,
+      "unit":"px"
     },
     {
-      "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 15
+      "type":"header",
+      "content":"Royal Animation Studio"
+    },
+    {
+      "type":"checkbox",
+      "id":"kw_autoplay",
+      "label":"Enable automatic sliding",
+      "default":true
+    },
+    {
+      "type":"select",
+      "id":"kw_motion",
+      "label":"Text animation",
+      "default":"slide",
+      "options":[
+        {"value":"slide","label":"Cinematic Slide Up"},
+        {"value":"fade","label":"Smooth Fade"},
+        {"value":"none","label":"No Animation"}
+      ]
+    },
+    {
+      "type":"checkbox",
+      "id":"kw_shine",
+      "label":"Metallic animated shine",
+      "default":true
+    },
+    {
+      "type":"checkbox",
+      "id":"kw_stars",
+      "label":"Luxury sparkle symbols",
+      "default":true
+    },
+    {
+      "type":"range",
+      "id":"speed",
+      "label":"Announcement speed",
+      "min":2,
+      "max":10,
+      "step":1,
+      "default":5,
+      "unit":"sec"
+    },
+    {
+      "type":"header",
+      "content":"Layout"
+    },
+    {
+      "type":"select",
+      "id":"section_width",
+      "label":"Section width",
+      "default":"full-width",
+      "options":[
+        {"value":"page-width","label":"Page width"},
+        {"value":"full-width","label":"Full width"}
+      ]
+    },
+    {
+      "type":"color",
+      "id":"background_color",
+      "label":"Fallback background",
+      "default":"#FFD126"
+    },
+    {
+      "type":"range",
+      "id":"divider_width",
+      "label":"Bottom border thickness",
+      "min":0,
+      "max":5,
+      "step":0.5,
+      "default":0,
+      "unit":"px"
+    },
+    {
+      "type":"color",
+      "id":"divider_color",
+      "label":"Bottom border color",
+      "default":"#C8A64D"
+    },
+    {
+      "type":"range",
+      "id":"padding-block-start",
+      "label":"Top padding",
+      "min":0,
+      "max":100,
+      "step":1,
+      "default":0,
+      "unit":"px"
+    },
+    {
+      "type":"range",
+      "id":"padding-block-end",
+      "label":"Bottom padding",
+      "min":0,
+      "max":100,
+      "step":1,
+      "default":0,
+      "unit":"px"
     }
   ],
-  "presets": [
+  "presets":[
     {
-      "name": "t:names.announcement_bar",
-      "blocks": {
-        "announcement_1": {
-          "type": "_announcement"
+      "name":"Royal Announcement Studio",
+      "blocks":{
+        "announcement_1":{
+          "type":"_announcement"
         }
       },
-      "block_order": ["announcement_1"]
+      "block_order":["announcement_1"]
     }
   ]
 }
