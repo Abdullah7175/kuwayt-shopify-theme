@@ -100,6 +100,52 @@
  #kwpc-{{ section.id }}.kwpc-motion .kwpc-card:hover .kwpc-image{transform:scale(1.07);}
  #kwpc-{{ section.id }}.kwpc-motion .kwpc-card:hover .kwpc-arrow{transform:translateX(3px);}
 }
+
+/* Royal budget-inspired finishing: preserve existing collection blocks. */
+#kwpc-{{ section.id }}{
+  width:94%;max-width:var(--pc-width);margin:0 auto;
+  padding:var(--pc-pad) clamp(18px,3.6vw,58px);
+  border:1px solid color-mix(in srgb,var(--pc-gold) 45%,transparent);
+  border-radius:calc(var(--pc-radius) + 10px);
+  background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,#008C95 54%,var(--pc-bg)),transparent 72%),var(--pc-bg);
+  box-shadow:0 6px 18px #002e3514,inset 0 1px 0 #ffffff18;
+}
+#kwpc-{{ section.id }} .kwpc-head{
+  text-align:left;max-width:none;margin:0 0 18px;
+  border-left:4px solid var(--pc-gold);padding-left:14px;
+}
+#kwpc-{{ section.id }} .kwpc-head h2{font-size:clamp(22px,2.6vw,var(--pc-heading));}
+#kwpc-{{ section.id }} .kwpc-kicker{margin-bottom:5px;}
+#kwpc-{{ section.id }} .kwpc-rule{justify-content:flex-start;margin:9px 0 0;gap:0;}
+#kwpc-{{ section.id }} .kwpc-rule span:first-child{width:46px;height:4px;border-radius:10px;background:linear-gradient(90deg,#fff0b0,var(--pc-gold));}
+#kwpc-{{ section.id }} .kwpc-rule i,#kwpc-{{ section.id }} .kwpc-rule span:last-child{display:none;}
+#kwpc-{{ section.id }} .kwpc-description{margin-top:7px;}
+#kwpc-{{ section.id }} .kwpc-card{
+  padding:0;border:1px solid #f4dfa1;border-radius:var(--pc-radius);
+  background:linear-gradient(130deg,#fff0b5 0%,var(--pc-gold) 36%,#c69b32 72%,#ffeab0 100%);
+  box-shadow:inset 0 1px 1px #fff8da,0 5px 16px #0002;
+}
+#kwpc-{{ section.id }} .kwpc-media{border-radius:0;}
+#kwpc-{{ section.id }} .kwpc-copy{
+  position:relative;overflow:hidden;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:7px;min-height:86px;padding:12px 9px;border-top:1px solid #fff5d28a;
+}
+#kwpc-{{ section.id }} .kwpc-label{flex:0 0 auto;width:100%;}
+#kwpc-{{ section.id }} .kwpc-copy h3,#kwpc-{{ section.id }} .kwpc-copy p{color:#002E35;}
+#kwpc-{{ section.id }} .kwpc-cta{color:#002E35;background:transparent;padding:0;max-width:100%;border-radius:0;font-weight:800;font-size:12px;}
+@media(prefers-reduced-motion:no-preference){
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-copy::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,#fffce56b 50%,transparent 68%);transform:translateX(-120%);animation:kwpcSignatureSweep var(--pc-speed) ease-in-out infinite;}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-item:nth-child(4n+2) .kwpc-copy::after{animation-delay:1s;}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-item:nth-child(4n+3) .kwpc-copy::after{animation-delay:2s;}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-item:nth-child(4n+4) .kwpc-copy::after{animation-delay:3s;}
+}
+@media(max-width:749px){
+ #kwpc-{{ section.id }}{width:calc(100% - 20px);padding:16px 12px;border-radius:18px;}
+ #kwpc-{{ section.id }} .kwpc-head{padding-left:10px;margin-bottom:15px;}
+ #kwpc-{{ section.id }} .kwpc-copy{min-height:78px;padding:9px 6px;gap:5px;}
+ #kwpc-{{ section.id }} .kwpc-cta{font-size:10px;}
+}
+
 </style>
 {% endif %}
 {% schema %}
