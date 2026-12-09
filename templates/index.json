@@ -553,7 +553,7 @@
       "name": "Popular Categories Elite",
       "settings": {
         "enabled": true,
-        "eyebrow": "THE QUWAYT EDIT",
+        "eyebrow": "",
         "heading": "Popular Categories",
         "description": "Discover your next favorite collection",
         "show_cta": true,
