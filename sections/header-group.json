@@ -232,11 +232,85 @@
         "icons": true,
         "animation": true
       }
+    },
+    "quwayt_royal_mobile_menu_hxwwMQ": {
+      "type": "quwayt-royal-mobile-menu",
+      "blocks": {
+        "budget_r6Mrki": {
+          "type": "budget",
+          "settings": {
+            "label": "SHOP UNDER",
+            "amount": 499,
+            "link": ""
+          }
+        },
+        "budget_yNcGXe": {
+          "type": "budget",
+          "settings": {
+            "label": "SHOP UNDER",
+            "amount": 999,
+            "link": ""
+          }
+        },
+        "budget_NPTCpn": {
+          "type": "budget",
+          "settings": {
+            "label": "SHOP UNDER",
+            "amount": 1499,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "budget_r6Mrki",
+        "budget_yNcGXe",
+        "budget_NPTCpn"
+      ],
+      "name": "Royal Mobile Studio",
+      "settings": {
+        "enabled": true,
+        "category_menu": "categories",
+        "main_menu": "royal-header-menu",
+        "hide_royal": true,
+        "logo": "shopify://shop_images/QUWAYT__One_Stop_for_All.png",
+        "brand": "QUWAYT",
+        "tagline": "ONE STOP FOR ALL",
+        "categories_label": "Categories",
+        "menu_label": "Menu",
+        "all_title": "All Categories",
+        "menu_heading": "Explore QUWAYT",
+        "show_flash": true,
+        "flash_link": "",
+        "flash_kicker": "THE ROYAL SALE",
+        "flash_title": "FLASH DEALS",
+        "flash_cta": "Explore Deals",
+        "show_budget": true,
+        "budget_title": "Shop by Budget",
+        "budget_base": "",
+        "currency_label": "Rs.",
+        "phone": "",
+        "whatsapp": "",
+        "tracking_link": "",
+        "show_account": true,
+        "wishlist_link": "",
+        "show_policies": true,
+        "background": "#002E35",
+        "accent": "#FFD126",
+        "ink": "#002E35",
+        "surface": "#F6F8F5",
+        "drawer_width": 420,
+        "radius": 12,
+        "columns": "3",
+        "card_gap": 8,
+        "label_size": 12,
+        "motion": true
+      }
     }
   },
   "order": [
     "header_announcements_9jGBFp",
     "header_section",
-    "quwayt_royal_navigation_CFHgUF"
+    "quwayt_royal_navigation_CFHgUF",
+    "quwayt_royal_mobile_menu_hxwwMQ"
   ]
 }
