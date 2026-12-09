@@ -1038,6 +1038,251 @@ if (!customElements.get('kw-royal-navigation')) {
 
 <!-- END QUWAYT VVIP SMART CATEGORY HOVER -->
 
+<!-- QUWAYT VVIP SIDE SUBCATEGORY HOVER -->
+
+<style>
+.kwrn-side-panel[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 750px) {
+
+  .kwrn-categories {
+    overflow: visible !important;
+  }
+
+  .kwrn-side-panel {
+    position: absolute;
+    top: calc(100% + 3px);
+    left: min(300px, calc(100vw - 32px));
+    width: 290px;
+    max-height: 60vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 14px;
+    background: #FFFFFF;
+    border: 1px solid #D4B45F;
+    border-left: 3px solid #FFD126;
+    border-radius: 0 13px 13px 0;
+    box-shadow: 12px 15px 35px #002e3525;
+    z-index: 40;
+    scrollbar-width: thin;
+  }
+
+  .kwrn-categories:not([open]) > .kwrn-side-panel {
+    display: none !important;
+  }
+
+  .kwrn-side-title {
+    color: #002E35;
+    font-size: 15px;
+    font-weight: 750;
+    padding: 12px 8px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #D4B45F;
+  }
+
+  .kwrn-side-panel a {
+    display: block;
+    padding: 12px 13px;
+    margin-bottom: 5px;
+    background: #F4F8F6;
+    border-radius: 7px;
+    color: #002E35 !important;
+    font-size: 14px;
+    font-weight: 550;
+    text-decoration: none !important;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  .kwrn-side-panel a:hover {
+    background: #FFF1C4;
+    color: #008C95 !important;
+  }
+
+  .kwrn-side-panel .kwrn-grandchild {
+    padding-left: 26px;
+    font-size: 13px;
+  }
+
+  .kwrn-cat-row.kwrn-side-active {
+    background: linear-gradient(
+      90deg, #FFF0BA, #FFF9E7
+    ) !important;
+    box-shadow: inset 3px 0 #D4B45F;
+  }
+
+  .kwrn-cat-row.kwrn-side-active > a {
+    color: #008C95 !important;
+  }
+
+  .kwrn-side-panel .kwrn-view-all {
+    background: #002E35;
+    color: #FFD126 !important;
+    text-align: center;
+    font-weight: 700;
+    margin-top: 12px;
+  }
+
+  .kwrn-motion .kwrn-side-panel:not([hidden]) {
+    animation: kwSideReveal .18s ease-out;
+  }
+
+  @keyframes kwSideReveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+}
+
+@media (max-width: 749px) {
+  .kwrn-side-panel {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kwrn-side-panel,
+  .kwrn-side-panel a {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<script>
+(function () {
+
+  if (window.kwRoyalSideHoverV1) return;
+  window.kwRoyalSideHoverV1 = true;
+
+  const desktop = matchMedia(
+    '(min-width:750px) and (any-hover:hover) and (any-pointer:fine)'
+  );
+
+  function clearPanel(menu) {
+    const panel = menu.querySelector('.kwrn-side-panel');
+
+    if (panel) {
+      panel.hidden = true;
+    }
+
+    menu.querySelectorAll('.kwrn-side-active')
+      .forEach(row => {
+        row.classList.remove('kwrn-side-active');
+      });
+  }
+
+  function showPanel(row) {
+
+    const menu = row.closest('.kwrn-categories');
+    if (!menu || !menu.open) return;
+
+    const source = row.querySelector('.kwrn-sub-links');
+    const category = row.querySelector(':scope > a');
+
+    if (!source || !source.querySelector('a') || !category) {
+      clearPanel(menu);
+      return;
+    }
+
+    let panel = menu.querySelector('.kwrn-side-panel');
+
+    if (panel && !panel.hidden &&
+        row.classList.contains('kwrn-side-active')) {
+      return;
+    }
+
+    clearPanel(menu);
+
+    menu.querySelectorAll('.kwrn-sub-details[open]')
+      .forEach(item => item.open = false);
+
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.className = 'kwrn-side-panel';
+      panel.hidden = true;
+      menu.appendChild(panel);
+    }
+
+    panel.replaceChildren();
+
+    const heading = document.createElement('div');
+    heading.className = 'kwrn-side-title';
+    heading.textContent = category.textContent.trim();
+    panel.appendChild(heading);
+
+    source.querySelectorAll('a').forEach(link => {
+      panel.appendChild(link.cloneNode(true));
+    });
+
+    const viewAll = document.createElement('a');
+    viewAll.className = 'kwrn-view-all';
+    viewAll.href = category.href;
+    viewAll.textContent = 'View All Products →';
+    panel.appendChild(viewAll);
+
+    row.classList.add('kwrn-side-active');
+    panel.hidden = false;
+    panel.scrollTop = 0;
+
+  }
+
+  document.addEventListener('pointerover', function(e) {
+
+    if (!desktop.matches || e.pointerType !== 'mouse') {
+      return;
+    }
+
+    const row = e.target.closest('.kwrn-cat-row');
+
+    if (row && row.closest('.kwrn-categories')) {
+      showPanel(row);
+    }
+
+  });
+
+  document.addEventListener('click', function(e) {
+
+    const arrow = e.target.closest(
+      '.kwrn-sub-details > summary'
+    );
+
+    if (!arrow) return;
+
+    const row = arrow.closest('.kwrn-cat-row');
+    const menu = arrow.closest('.kwrn-categories');
+
+    if (!row || !menu) return;
+
+    if (desktop.matches && e.pointerType === 'mouse') {
+      e.preventDefault();
+      showPanel(row);
+    } else {
+      clearPanel(menu);
+    }
+
+  });
+
+  document.addEventListener('toggle', function(e) {
+
+    if (e.target.matches('.kwrn-categories') &&
+        !e.target.open) {
+      clearPanel(e.target);
+    }
+
+  }, true);
+
+  desktop.addEventListener('change', function() {
+    document.querySelectorAll('.kwrn-categories')
+      .forEach(clearPanel);
+  });
+
+})();
+</script>
+
+<!-- END QUWAYT VVIP SIDE SUBCATEGORY HOVER -->
+
 {% schema %}
 {
   "name": "Royal Navigation Studio",
