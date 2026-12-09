@@ -11,6 +11,78 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "quwayt_royal_pages_studio_tkWc4h": {
+      "type": "quwayt-royal-pages-studio",
+      "blocks": {
+        "value_XUHBzC": {
+          "type": "value",
+          "settings": {
+            "title": "Discover more",
+            "text": "Explore different product categories in one place."
+          }
+        },
+        "value_Wd9XtW": {
+          "type": "value",
+          "settings": {
+            "title": "Shop smarter",
+            "text": "Browse products and find options that suit your budget."
+          }
+        },
+        "value_NatWmC": {
+          "type": "value",
+          "settings": {
+            "title": "Customer care",
+            "text": "Get in touch when you need help with your order."
+          }
+        }
+      },
+      "block_order": [
+        "value_XUHBzC",
+        "value_Wd9XtW",
+        "value_NatWmC"
+      ],
+      "name": "Royal Pages Studio",
+      "settings": {
+        "enabled": true,
+        "about_enabled": true,
+        "contact_enabled": true,
+        "refund_enabled": true,
+        "motion": true,
+        "brand": "#002E35",
+        "gold": "#FFD126",
+        "surface": "#F5F8F6",
+        "ink": "#233D40",
+        "radius": 18,
+        "width": 1320,
+        "body_size": 16,
+        "about_label": "THE QUWAYT STORY",
+        "about_title": "One Stop for All.",
+        "about_sub": "Discover more, shop smarter and explore everyday essentials in one place.",
+        "contact_label": "QUWAYT CUSTOMER CARE",
+        "contact_title": "We’re here to help.",
+        "contact_sub": "Questions about your order or shopping experience? Get in touch with our team.",
+        "refund_label": "QUWAYT SHOPPING GUIDE",
+        "refund_title": "Returns & refunds.",
+        "refund_sub": "Read our current return and refund policy before requesting a return.",
+        "show_values": true,
+        "shop_label": "Explore collections",
+        "contact_card_title": "How can we help?",
+        "contact_card_text": "Choose the contact option that works for you.",
+        "phone": "+92-309-2838539",
+        "whatsapp": "+923092838539",
+        "email": "info@quwyat.com",
+        "hours": "",
+        "message_label": "Send a message",
+        "help_label": "Contact customer care",
+        "contact_link": "",
+        "refund_link": "",
+        "track_link": "",
+        "show_contents": true,
+        "show_bottom": true,
+        "bottom_title": "Here to support your shopping journey.",
+        "bottom_text": "Explore QUWAYT or get in touch if you need help."
+      }
+    },
     "quwayt_animation_studio_mCFUcR": {
       "type": "quwayt-animation-studio",
       "name": "VVIP Animation Studio",
@@ -582,6 +654,7 @@
     }
   },
   "order": [
+    "quwayt_royal_pages_studio_tkWc4h",
     "quwayt_animation_studio_mCFUcR",
     "quwayt_back_to_top_Bzx7Ye",
     "kuwayt_mobile_studio_mPNKy9",
