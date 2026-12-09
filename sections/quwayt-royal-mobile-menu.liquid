@@ -1,0 +1,520 @@
+{% comment %} QUWAYT Royal Mobile Studio V4 — independent mobile drawer. Add once to Header group. No search in drawer. {% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign cats = s.category_menu.links
+  for candidate in cats
+    assign candidate_name = candidate.title | handleize
+    if candidate_name == 'categories' or candidate_name == 'browse-categories' or candidate_name == 'all-categories' or candidate_name == 'explore-categories'
+      if candidate.links.size > 0
+        assign cats = candidate.links
+        break
+      endif
+    endif
+  endfor
+  assign royal_menu = s.main_menu
+  if royal_menu == blank
+    assign royal_menu = linklists['royal-header-menu']
+  endif
+  assign phone = s.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+  assign wa = s.whatsapp | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+  assign budget_base = s.budget_base | default: routes.all_products_collection_url
+  assign budget_separator = '?'
+  if budget_base contains '?'
+    assign budget_separator = '&'
+  endif
+  assign flash_url = s.flash_link
+  if flash_url == blank and collections['flash-sale'] != blank
+    assign flash_url = collections['flash-sale'].url
+  endif
+%}
+{% if s.enabled and cats.size > 0 %}
+<kw-royal-mobile class="kwrm-root" data-hide-royal="{{ s.hide_royal }}" data-ready="false" style="--rm-bg:{{ s.background }};--rm-gold:{{ s.accent }};--rm-ink:{{ s.ink }};--rm-paper:{{ s.surface }};--rm-radius:{{ s.radius }}px;--rm-width:{{ s.drawer_width }}px;--rm-cols:{{ s.columns }};--rm-gap:{{ s.card_gap }}px;--rm-font:{{ s.label_size }}px;">
+  <button type="button" class="kwrm-launch" data-rm-open hidden><span aria-hidden="true">☰</span> {{ s.categories_label | escape }}</button>
+  {% if request.design_mode %}<button type="button" class="kwrm-preview" data-rm-open>Preview Royal Mobile Menu</button>{% endif %}
+  <dialog class="kwrm-dialog{% if s.motion %} kwrm-motion{% endif %}" aria-label="QUWAYT mobile shopping menu">
+    <div class="kwrm-shell">
+      <header class="kwrm-top">
+        <a href="{{ routes.root_url }}" class="kwrm-logo" aria-label="QUWAYT home">
+          {% if s.logo != blank %}{{ s.logo | image_url: width: 300 | image_tag: widths: '120,180,240,300', loading: 'eager', alt: 'QUWAYT' }}{% else %}<strong>{{ s.brand | escape }}</strong><small>{{ s.tagline | escape }}</small>{% endif %}
+        </a>
+        <button type="button" class="kwrm-close" data-rm-close aria-label="Close menu" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="kwrm-tabs" role="tablist" aria-label="Shopping navigation">
+        <button type="button" role="tab" id="rm-cat-{{ section.id }}" aria-selected="true" aria-controls="rm-categories-{{ section.id }}" data-rm-tab="categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>{{ s.categories_label | escape }}</button>
+        <button type="button" role="tab" id="rm-menu-{{ section.id }}" aria-selected="false" aria-controls="rm-menu-panel-{{ section.id }}" tabindex="-1" data-rm-tab="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>{{ s.menu_label | escape }}</button>
+      </div>
+      <div class="kwrm-scroll" tabindex="0">
+        <div data-rm-panel="categories" id="rm-categories-{{ section.id }}" role="tabpanel" aria-labelledby="rm-cat-{{ section.id }}">
+          {% if s.show_flash and flash_url != blank %}
+          <a class="kwrm-flash{% if s.flash_image != blank %} kwrm-flash-image{% endif %}" href="{{ flash_url | escape }}">
+            {% if s.flash_image != blank %}{{ s.flash_image | image_url: width: 800 | image_tag: widths: '320,480,640,800', sizes: '420px', loading: 'lazy', alt: s.flash_title }}{% else %}
+              <span class="kwrm-flash-copy"><small>{{ s.flash_kicker | escape }}</small><strong>{{ s.flash_title | escape }}</strong><span class="kwrm-flash-cta">{{ s.flash_cta | escape }} <span aria-hidden="true">→</span></span></span>
+              <svg class="kwrm-bolt" viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="60" r="42" fill="none" stroke="currentColor" opacity=".28"/><circle cx="50" cy="60" r="32" fill="none" stroke="currentColor" opacity=".3"/><path d="M57 4 13 67h35l-9 49 51-70H56z" fill="currentColor"/><path d="M12 16v12M6 22h12M87 90v12M81 96h12" stroke="currentColor" stroke-width="2"/></svg>
+            {% endif %}
+          </a>
+          {% endif %}
+          {% if s.show_budget and section.blocks.size > 0 %}
+          <h2 class="kwrm-heading"><span aria-hidden="true">✦</span>{{ s.budget_title | escape }}</h2>
+          <div class="kwrm-budgets">
+            {% for block in section.blocks %}
+              {% assign budget_url = block.settings.link %}
+              {% if budget_url == blank %}{% capture budget_url %}{{ budget_base }}{{ budget_separator }}filter.v.price.lte={{ block.settings.amount }}{% endcapture %}{% endif %}
+              <a href="{{ budget_url | strip | escape }}" class="kwrm-budget" {{ block.shopify_attributes }}><small>{{ block.settings.label | default: 'SHOP UNDER' | escape }}</small><strong>{{ s.currency_label | escape }} {{ block.settings.amount }}</strong><span aria-hidden="true">→</span></a>
+            {% endfor %}
+          </div>
+          {% endif %}
+          <h2 class="kwrm-heading kwrm-cat-heading"><span aria-hidden="true">✦</span>{{ s.all_title | escape }}</h2>
+          <div class="kwrm-grid">
+{% for cat in cats %}{% assign ci = forloop.index %}{% assign card_image = nil %}
+{% if cat.type == 'collection_link' %}
+  {% assign card_image = cat.object.image %}
+  {% if card_image == blank %}{% assign card_image = cat.object.products.first.featured_image %}{% endif %}
+{% elsif cat.type == 'product_link' %}{% assign card_image = cat.object.featured_image %}{% endif %}
+{% if cat.links.size > 0 %}<button type="button" class="kwrm-card" data-rm-go="cat-{{ ci }}" aria-label="Browse {{ cat.title | escape }} subcategories">{% else %}<a class="kwrm-card" href="{{ cat.url | escape }}">{% endif %}
+  <span class="kwrm-image">
+    {% if card_image != blank %}{{ card_image | image_url: width: 320 | image_tag: widths: '120,180,240,320', sizes: '140px', loading: 'lazy', alt: '' }}{% else %}<span class="kwrm-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>{% endif %}
+    {% if cat.links.size > 0 %}<span class="kwrm-next" aria-hidden="true">›</span>{% endif %}
+  </span><span class="kwrm-card-label">{{ cat.title | escape }}</span>
+{% if cat.links.size > 0 %}</button>{% else %}</a>{% endif %}
+{% endfor %}
+          </div>
+        </div>
+        {% for cat in cats %}
+          {% assign ci = forloop.index %}
+          {% if cat.links.size > 0 %}
+          <div data-rm-panel="cat-{{ ci }}" hidden>
+            <button type="button" class="kwrm-back" data-rm-back aria-label="Back to categories">← Back</button>
+            <h2 class="kwrm-heading">{{ cat.title | escape }}</h2>
+            {% if cat.url != blank and cat.url != '#' %}<a class="kwrm-parent-link" href="{{ cat.url | escape }}">Shop {{ cat.title | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+            <div class="kwrm-grid">
+              {% for child in cat.links %}{% assign si = forloop.index %}{% assign card_image = nil %}
+{% if child.type == 'collection_link' %}
+  {% assign card_image = child.object.image %}
+  {% if card_image == blank %}{% assign card_image = child.object.products.first.featured_image %}{% endif %}
+{% elsif child.type == 'product_link' %}{% assign card_image = child.object.featured_image %}{% endif %}
+{% if child.links.size > 0 %}<button type="button" class="kwrm-card" data-rm-go="sub-{{ ci }}-{{ si }}" aria-label="Browse {{ child.title | escape }} subcategories">{% else %}<a class="kwrm-card" href="{{ child.url | escape }}">{% endif %}
+  <span class="kwrm-image">
+    {% if card_image != blank %}{{ card_image | image_url: width: 320 | image_tag: widths: '120,180,240,320', sizes: '140px', loading: 'lazy', alt: '' }}{% else %}<span class="kwrm-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>{% endif %}
+    {% if child.links.size > 0 %}<span class="kwrm-next" aria-hidden="true">›</span>{% endif %}
+  </span><span class="kwrm-card-label">{{ child.title | escape }}</span>
+{% if child.links.size > 0 %}</button>{% else %}</a>{% endif %}
+{% endfor %}
+            </div>
+          </div>
+          {% for child in cat.links %}{% assign si = forloop.index %}{% if child.links.size > 0 %}
+          <div data-rm-panel="sub-{{ ci }}-{{ si }}" hidden>
+            <button type="button" class="kwrm-back" data-rm-back aria-label="Back to parent category">← Back</button>
+            <h2 class="kwrm-heading">{{ child.title | escape }}</h2>
+            {% if child.url != blank and child.url != '#' %}<a class="kwrm-parent-link" href="{{ child.url | escape }}">Shop {{ child.title | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+            <div class="kwrm-grid">{% for leaf in child.links %}{% assign card_image = nil %}
+{% if leaf.type == 'collection_link' %}
+  {% assign card_image = leaf.object.image %}
+  {% if card_image == blank %}{% assign card_image = leaf.object.products.first.featured_image %}{% endif %}
+{% elsif leaf.type == 'product_link' %}{% assign card_image = leaf.object.featured_image %}{% endif %}
+<a class="kwrm-card" href="{{ leaf.url | escape }}">
+  <span class="kwrm-image">
+    {% if card_image != blank %}{{ card_image | image_url: width: 320 | image_tag: widths: '120,180,240,320', sizes: '140px', loading: 'lazy', alt: '' }}{% else %}<span class="kwrm-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>{% endif %}
+    
+  </span><span class="kwrm-card-label">{{ leaf.title | escape }}</span>
+</a>
+{% endfor %}</div>
+          </div>
+          {% endif %}{% endfor %}
+          {% endif %}
+        {% endfor %}
+        <div data-rm-panel="menu" id="rm-menu-panel-{{ section.id }}" role="tabpanel" aria-labelledby="rm-menu-{{ section.id }}" hidden>
+          <h2 class="kwrm-heading"><span aria-hidden="true">✦</span>{{ s.menu_heading | escape }}</h2>
+          <div class="kwrm-menu-list">
+            {% for item in royal_menu.links %}
+              <a href="{{ item.url | escape }}"{% if item.current %} aria-current="page"{% endif %}><span>{{ item.title | escape }}</span><span aria-hidden="true">›</span></a>
+              {% for nested in item.links %}<a class="kwrm-menu-child" href="{{ nested.url | escape }}"><span>{{ nested.title | escape }}</span><span aria-hidden="true">›</span></a>{% endfor %}
+            {% endfor %}
+            {% if s.show_flash and flash_url != blank %}<a href="{{ flash_url | escape }}"><span>{{ s.flash_title | escape }}</span><span aria-hidden="true">›</span></a>{% endif %}
+            {% if s.show_budget and section.blocks.size > 0 %}<button type="button" data-rm-budget><span>{{ s.budget_title | escape }}</span><span aria-hidden="true">›</span></button>{% endif %}
+            {% if s.tracking_link != blank %}<a href="{{ s.tracking_link | escape }}"><span>Track Your Order</span><span aria-hidden="true">›</span></a>{% endif %}
+            {% if s.show_account %}<a href="{{ routes.account_url }}"><span>My Account</span><span aria-hidden="true">›</span></a>{% endif %}
+            {% if s.wishlist_link != blank %}<a href="{{ s.wishlist_link | escape }}"><span>My Wishlist</span><span aria-hidden="true">›</span></a>{% endif %}
+            {% if s.show_policies %}
+              {% if shop.shipping_policy != blank %}<a href="{{ shop.shipping_policy.url }}"><span>Shipping Policy</span><span aria-hidden="true">›</span></a>{% endif %}
+              {% if shop.privacy_policy != blank %}<a href="{{ shop.privacy_policy.url }}"><span>Privacy Policy</span><span aria-hidden="true">›</span></a>{% endif %}
+              {% if shop.terms_of_service != blank %}<a href="{{ shop.terms_of_service.url }}"><span>Terms &amp; Conditions</span><span aria-hidden="true">›</span></a>{% endif %}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% if phone != blank or wa != blank %}<footer class="kwrm-care">
+        {% if wa != blank %}<a class="kwrm-wa" href="https://wa.me/{{ wa | escape }}" aria-label="Contact QUWAYT on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-12 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M9 8c-2 1 2 6 4 6l2-2"/></svg>WhatsApp</a>{% endif %}
+        {% if phone != blank %}<a class="kwrm-call" href="tel:{{ phone | escape }}" aria-label="Call QUWAYT customer care"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4c0 5-9 0-13-4S0 3 5 3Z"/></svg>Call Us</a>{% endif %}
+      </footer>{% endif %}
+    </div>
+  </dialog>
+</kw-royal-mobile>
+{% elsif request.design_mode %}<p style="padding:12px;text-align:center">Royal Mobile Studio: enable the section and select your existing Categories menu to preview.</p>{% endif %}
+
+<style>
+.kwrm-root{display:none!important}.kwrm-root [hidden]{display:none!important}
+@media(max-width:749px){
+.kwrm-root{display:contents!important}.kwrm-root *{box-sizing:border-box}.kwrm-root a{text-decoration:none}.kwrm-root button{font:inherit;cursor:pointer}.kwrm-root svg{width:20px;height:20px;flex:none}.kwrm-root :is(a,button):focus-visible{outline:2px solid var(--rm-gold);outline-offset:-3px}
+.kwrm-root .kwrm-launch,.kwrm-root .kwrm-preview{background:var(--rm-bg);color:var(--rm-gold);border:1px solid var(--rm-gold);border-radius:9px;margin:5px 12px;padding:10px 16px;min-height:44px}.kwrm-launch span{margin-right:8px}
+/* Re-enable native hamburger only when the replacement drawer is available. */
+html body:has(kw-royal-mobile.kwrm-root[data-ready="true"][data-hide-royal]) #header-component .menu-drawer-container > summary,html body:has(kw-royal-mobile.kwrm-root[data-ready="true"][data-hide-royal]) #header-group .menu-drawer-container > summary{visibility:visible!important;pointer-events:auto!important}
+body:has(kw-royal-mobile[data-ready="true"][data-hide-royal="true"]) kw-royal-navigation{display:none!important}
+html:has(.kwrm-dialog[open]),body:has(.kwrm-dialog[open]){overflow:hidden!important;overscroll-behavior:none}
+.kwrm-root .kwrm-dialog{position:fixed!important;inset:0 auto 0 0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0 15px 15px 0!important;max-width:none!important;width:min(100vw,var(--rm-width))!important;max-height:none!important;height:100vh!important;height:100dvh!important;overflow:hidden!important;background:var(--rm-paper);color:var(--rm-ink);box-shadow:10px 0 48px #001f2555;transform:none!important;opacity:1!important;visibility:visible!important}
+.kwrm-root .kwrm-dialog:not([open]){display:none!important}.kwrm-root .kwrm-dialog[open]{display:block!important}.kwrm-dialog::backdrop{background:#001c26a6;backdrop-filter:blur(4px)}
+.kwrm-shell{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}.kwrm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:var(--rm-bg);border-bottom:1px solid #d4b45f55}.kwrm-logo{display:block;min-width:0;color:var(--rm-gold)!important}.kwrm-logo strong{display:block;font-family:Georgia,serif;font-size:clamp(24px,7.5vw,32px);font-weight:800;line-height:1.08;letter-spacing:.8px}.kwrm-logo small{display:block;color:#f8eac1;font-size:8px;letter-spacing:2px;margin-top:4px}.kwrm-logo img{display:block;width:auto;max-width:180px;max-height:48px;object-fit:contain}.kwrm-close{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d4b45f80;border-radius:50%;background:#ffffff08;color:var(--rm-gold);padding:0;flex:none}
+.kwrm-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--rm-bg);padding:8px 12px 11px;flex:none}.kwrm-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d4b45f55;border-radius:9px;min-height:44px;background:#ffffff0c;color:white;font-size:13px;font-weight:750;text-transform:uppercase;letter-spacing:.45px;padding:7px}.kwrm-tabs button svg{color:var(--rm-gold);width:18px;height:18px}.kwrm-tabs button[aria-selected=true]{background:linear-gradient(120deg,#fff1af,var(--rm-gold) 70%,#d2a74b);color:#002e35;border-color:var(--rm-gold);box-shadow:inset 0 1px #ffffff88}.kwrm-tabs button[aria-selected=true] svg{color:#002e35}
+.kwrm-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 12px 20px;scrollbar-width:thin;scrollbar-color:#d4b45f transparent}.kwrm-scroll [data-rm-panel]{min-width:0}.kwrm-flash{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;min-height:126px;background:radial-gradient(ellipse at 90% 20%,#0c6664,transparent 66%),var(--rm-bg);border:1px solid #d4b45f;box-shadow:0 6px 16px #002e3518;border-radius:var(--rm-radius);color:var(--rm-gold)!important;padding:13px 15px;gap:6px}.kwrm-flash-copy{position:relative;z-index:1;display:grid;gap:7px;min-width:0;flex:1}.kwrm-flash-copy small{font-size:9px;letter-spacing:1.6px;color:#f4e5b3;font-weight:700}.kwrm-flash-copy strong{font-size:clamp(24px,7.5vw,36px);font-weight:900;line-height:1;max-width:100%;overflow-wrap:anywhere}.kwrm-flash-cta{justify-self:start;background:linear-gradient(120deg,#fff0af,var(--rm-gold));color:#002e35;font-size:11px;font-weight:800;padding:9px 12px;border-radius:999px}.kwrm-flash .kwrm-bolt{width:26%;height:auto;max-width:95px;filter:drop-shadow(0 0 9px #ffd12645)}.kwrm-flash-image{padding:0;min-height:0}.kwrm-flash-image img{display:block;width:100%;height:auto}.kwrm-motion .kwrm-flash:after{content:"";position:absolute;inset:0 auto 0 -40%;width:25%;background:linear-gradient(90deg,transparent,#ffffff32,transparent);transform:skewX(-25deg);pointer-events:none;animation:kwrm-shine 5s ease-in-out infinite}.kwrm-motion[open] .kwrm-shell{animation:kwrm-in .28s cubic-bezier(.2,.7,.2,1)}@keyframes kwrm-in{from{transform:translateX(-100%)}to{transform:translateX(0)}}@keyframes kwrm-shine{0%,65%{left:-45%}90%,100%{left:120%}}
+.kwrm-heading{display:flex;align-items:center;gap:7px;font-size:17px;line-height:1.3;color:var(--rm-ink);font-weight:800;margin:18px 0 10px;overflow-wrap:anywhere}.kwrm-heading>span{color:#a87e27;font-size:15px}.kwrm-cat-heading{border-bottom:1px solid #d4b45f80;padding-bottom:9px}.kwrm-budgets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.kwrm-budget{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:8px 3px;border:1px solid #d4b45f;border-radius:11px;background:linear-gradient(145deg,#fff9e6,#f5e4b2);color:#002e35!important;text-align:center}.kwrm-budget:nth-child(3n+2){background:var(--rm-bg);color:var(--rm-gold)!important}.kwrm-budget small{font-size:8px;line-height:1.3;letter-spacing:.45px}.kwrm-budget strong{font-size:clamp(12px,4vw,17px);line-height:1.2;font-weight:800;overflow-wrap:anywhere}.kwrm-budget>span{font-size:15px;line-height:1}
+.kwrm-grid{display:grid;grid-template-columns:repeat(var(--rm-cols),minmax(0,1fr));gap:var(--rm-gap);align-items:stretch}.kwrm-card{display:flex!important;flex-direction:column;align-items:stretch;gap:0;min-width:0;margin:0;padding:5px!important;background:#fff!important;border:1px solid #dbe5df!important;border-radius:var(--rm-radius);color:var(--rm-ink)!important;box-shadow:0 3px 8px #002e3507;text-align:center;font-weight:650;line-height:1.25;white-space:normal!important}.kwrm-card:active{border-color:var(--rm-gold)!important}.kwrm-image{display:grid;place-items:center;position:relative;aspect-ratio:1;overflow:hidden;border-radius:calc(var(--rm-radius) - 4px);background:#f3f5f2}.kwrm-image img{display:block;width:100%;height:100%;object-fit:cover}.kwrm-placeholder{display:grid;place-items:center;width:100%;height:100%;color:#a58a49;background:linear-gradient(145deg,#f7f1df,#e8efeb)}.kwrm-placeholder svg{width:37%;height:37%}.kwrm-next{position:absolute;right:3px;bottom:3px;display:grid;place-items:center;background:var(--rm-bg);color:var(--rm-gold);width:22px;height:22px;border-radius:50%;font-size:19px;line-height:1}.kwrm-card-label{display:flex;align-items:center;justify-content:center;flex:1;padding:8px 1px 5px;min-height:36px;font-size:var(--rm-font);overflow-wrap:anywhere}
+.kwrm-back{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;background:var(--rm-bg);color:var(--rm-gold);border:0;border-radius:9px;font-size:13px;font-weight:700}.kwrm-parent-link{display:flex;justify-content:space-between;gap:8px;padding:12px;margin:0 0 13px;border:1px solid #d4b45f;border-radius:9px;color:var(--rm-ink)!important;background:#f9edca;font-size:13px;font-weight:700;overflow-wrap:anywhere}.kwrm-menu-list{border:1px solid #dbe5df;border-radius:var(--rm-radius);overflow:hidden;background:white}.kwrm-menu-list :is(a,button){display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;width:100%;padding:12px 14px;border:0;border-bottom:1px solid #e6ece8;background:transparent;color:var(--rm-ink)!important;text-align:left;font-size:14px;font-weight:650}.kwrm-menu-list :last-child{border-bottom:0}.kwrm-menu-list :is(a,button)>span:last-child{color:#a87e27;font-size:22px}.kwrm-menu-list .kwrm-menu-child{padding-left:25px;font-size:12px}.kwrm-menu-list [aria-current=page]{background:#fff5d4!important}
+.kwrm-care{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--rm-bg);border-top:1px solid #d4b45f;flex:none}.kwrm-care a{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-width:0;min-height:44px;border:1px solid var(--rm-gold);border-radius:9px;font-size:13px;font-weight:800;color:var(--rm-gold)!important;white-space:nowrap}.kwrm-care .kwrm-call{background:linear-gradient(130deg,#fff0ad,var(--rm-gold));color:#002e35!important}.kwrm-care svg{width:17px;height:17px}
+@media(max-width:340px){.kwrm-scroll{padding-inline:8px}.kwrm-grid{gap:6px}.kwrm-card-label{font-size:11px}.kwrm-flash{padding:10px}.kwrm-budgets{gap:5px}.kwrm-tabs{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.kwrm-root *, .kwrm-root *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+}
+</style>
+<script>
+if (!customElements.get('kw-royal-mobile')) {
+  customElements.define('kw-royal-mobile', class extends HTMLElement {
+    connectedCallback(){
+      if(this.abort) return;
+      this.dialog=this.querySelector('.kwrm-dialog');this.scroll=this.querySelector('.kwrm-scroll');this.launch=this.querySelector('.kwrm-launch');
+      if(!this.dialog){if(!this.pending){this.pending=true;queueMicrotask(()=>{this.pending=false;if(this.isConnected&&this.querySelector('.kwrm-dialog'))this.connectedCallback();});}return;}
+      if(typeof this.dialog.showModal!=='function') return;
+      this.abort=new AbortController();const opts={signal:this.abort.signal};
+      this.mobile=matchMedia('(max-width:749px)');this.stack=[];this.panel='categories';
+      this.nativeSelector='#header-component .menu-drawer-container > summary, #header-group .menu-drawer-container > summary';
+      this.bottomSelector='.kwm-tab[data-kw-action="categories"]';
+      this.dataset.ready='true';
+      this.update=()=>{if(!this.mobile.matches){if(this.dialog.open)this.dialog.close();this.launch.hidden=true;return;}const visible=el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).display!=='none';this.launch.hidden=[...document.querySelectorAll(this.nativeSelector+','+this.bottomSelector)].some(visible);};
+      this.mobile.addEventListener('change',this.update,opts);
+      window.addEventListener('resize',this.update,opts);window.addEventListener('load',this.update,opts);
+      document.addEventListener('shopify:section:load',this.update,opts);
+      document.addEventListener('click',e=>{
+        if(!this.mobile.matches||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!(e.target instanceof Element))return;
+        const trigger=e.target.closest(this.nativeSelector+','+this.bottomSelector+',.kwrn-cat-button');
+        if(!trigger || this.dialog.contains(trigger))return;
+        if(this.open(trigger)){e.preventDefault();e.stopImmediatePropagation();}
+      },{capture:true,...opts});
+      this.addEventListener('click',e=>{
+        if(!(e.target instanceof Element))return;
+        if(e.target.closest('[data-rm-open]')){this.open(e.target.closest('[data-rm-open]'));return;}
+        if(e.target.closest('[data-rm-close]')){this.dialog.close();return;}
+        const tab=e.target.closest('[data-rm-tab]');if(tab){this.stack=[];this.show(tab.dataset.rmTab);return;}
+        const go=e.target.closest('[data-rm-go]');if(go){this.stack.push({panel:this.panel,scroll:this.scroll.scrollTop,focus:go});this.show(go.dataset.rmGo);this.dialog.querySelector('[data-rm-panel]:not([hidden]) .kwrm-back')?.focus({preventScroll:true});return;}
+        if(e.target.closest('[data-rm-back]')){const last=this.stack.pop();this.show(last?.panel||'categories',last?.scroll||0);last?.focus?.focus({preventScroll:true});return;}
+        if(e.target.closest('[data-rm-budget]')){this.stack=[];this.show('categories');this.dialog.querySelector('.kwrm-budgets')?.scrollIntoView({block:'start'});return;}
+        if(e.target===this.dialog){const r=this.dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)this.dialog.close();}
+      },opts);
+      this.dialog.addEventListener('keydown',e=>{const tab=e.target.closest?.('[data-rm-tab]');if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?'categories':e.key==='End'?'menu':tab.dataset.rmTab==='categories'?'menu':'categories';this.stack=[];this.show(next);this.dialog.querySelector('[data-rm-tab="'+next+'"]')?.focus();},opts);
+      this.dialog.addEventListener('close',()=>{const opener=this.opener;this.opener=null;if(opener?.isConnected&&opener.getClientRects().length)opener.focus({preventScroll:true});},opts);
+      requestAnimationFrame(()=>{if(this.isConnected)this.update();});
+    }
+    show(name,y=0){const panels=[...this.dialog.querySelectorAll('[data-rm-panel]')];if(!panels.some(p=>p.dataset.rmPanel===name))return;this.panel=name;panels.forEach(p=>p.hidden=p.dataset.rmPanel!==name);this.dialog.querySelectorAll('[data-rm-tab]').forEach(t=>{const active=t.dataset.rmTab===(name==='menu'?'menu':'categories');t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});this.scroll.scrollTop=y;}
+    open(trigger){if(!this.mobile.matches)return false;if(this.dialog.open)return true;this.opener=trigger;this.stack=[];this.show('categories');try{this.dialog.showModal();}catch(e){this.opener=null;return false;}this.dialog.querySelector('[data-rm-close]')?.focus({preventScroll:true});return true;}
+    disconnectedCallback(){if(this.dialog?.open)this.dialog.close();this.abort?.abort();this.abort=null;this.dataset.ready='false';}
+  });
+}
+</script>
+{% schema %}
+{
+  "name": "Royal Mobile Studio",
+  "limit": 1,
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable mobile drawer",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "category_menu",
+      "label": "Existing categories menu"
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Royal Header Menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_royal",
+      "label": "Hide desktop-style royal row on mobile",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Drawer logo (optional)"
+    },
+    {
+      "type": "text",
+      "id": "brand",
+      "label": "Brand name",
+      "default": "QUWAYT"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "ONE STOP FOR ALL"
+    },
+    {
+      "type": "text",
+      "id": "categories_label",
+      "label": "Categories tab",
+      "default": "Categories"
+    },
+    {
+      "type": "text",
+      "id": "menu_label",
+      "label": "Menu tab",
+      "default": "Menu"
+    },
+    {
+      "type": "text",
+      "id": "all_title",
+      "label": "Category heading",
+      "default": "All Categories"
+    },
+    {
+      "type": "text",
+      "id": "menu_heading",
+      "label": "Menu heading",
+      "default": "Explore QUWAYT"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_flash",
+      "label": "Show Flash Deals",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "flash_link",
+      "label": "Flash Deals link"
+    },
+    {
+      "type": "image_picker",
+      "id": "flash_image",
+      "label": "Custom Flash Deals banner"
+    },
+    {
+      "type": "text",
+      "id": "flash_kicker",
+      "label": "Flash banner small text",
+      "default": "THE ROYAL SALE"
+    },
+    {
+      "type": "text",
+      "id": "flash_title",
+      "label": "Flash Deals title",
+      "default": "FLASH DEALS"
+    },
+    {
+      "type": "text",
+      "id": "flash_cta",
+      "label": "Flash button text",
+      "default": "Explore Deals"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_budget",
+      "label": "Show budget cards",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "budget_title",
+      "label": "Budget heading",
+      "default": "Shop by Budget"
+    },
+    {
+      "type": "url",
+      "id": "budget_base",
+      "label": "Budget collection URL (optional)"
+    },
+    {
+      "type": "text",
+      "id": "currency_label",
+      "label": "Currency label",
+      "default": "Rs."
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Customer care phone (+92...)"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp",
+      "label": "WhatsApp number (+92...)"
+    },
+    {
+      "type": "url",
+      "id": "tracking_link",
+      "label": "Order tracking link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show My Account",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "wishlist_link",
+      "label": "Wishlist link (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "Show shipping and legal policies",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Dark teal",
+      "default": "#002E35"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Gold accent",
+      "default": "#FFD126"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text color",
+      "default": "#002E35"
+    },
+    {
+      "type": "color",
+      "id": "surface",
+      "label": "Drawer background",
+      "default": "#F6F8F5"
+    },
+    {
+      "type": "range",
+      "id": "drawer_width",
+      "label": "Drawer maximum width",
+      "min": 300,
+      "max": 460,
+      "step": 10,
+      "default": 420,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Card radius",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Category columns",
+      "options": [
+        {
+          "value": "2",
+          "label": "Two"
+        },
+        {
+          "value": "3",
+          "label": "Three"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Category card spacing",
+      "min": 4,
+      "max": 14,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Category text size",
+      "min": 10,
+      "max": 14,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "motion",
+      "label": "Enable luxury animations",
+      "default": true
+    }
+  ],
+  "max_blocks": 24,
+  "blocks": [
+    {
+      "type": "budget",
+      "name": "Budget card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Small label",
+          "default": "SHOP UNDER"
+        },
+        {
+          "type": "number",
+          "id": "amount",
+          "label": "Maximum price (PKR)",
+          "default": 499
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom budget link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Royal Mobile Studio",
+      "blocks": [
+        {
+          "type": "budget",
+          "settings": {
+            "amount": 499
+          }
+        },
+        {
+          "type": "budget",
+          "settings": {
+            "amount": 999
+          }
+        },
+        {
+          "type": "budget",
+          "settings": {
+            "amount": 1499
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
