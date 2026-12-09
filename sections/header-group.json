@@ -98,18 +98,29 @@
         "announcement_Wpjd8B"
       ],
       "custom_css": [
-        ".announcement-bar{background-image:linear-gradient(110deg,#fff4,transparent,#0001)}",
-        ".announcement-bar__slider{grid-column:1/-1!important;width:100%!important;max-width:none!important}",
-        ".announcement-bar__slides{width:100%!important;max-width:none!important;padding-inline:80px}",
-        ".announcement-bar__slide{justify-content:center!important}",
-        ".announcement-bar__text{width:100%!important;text-align:center!important;font-weight:700}",
-        ".slideshow-control--next{transform:translateX(-36px)!important}"
+        ".announcement-bar {background-image: linear-gradient(110deg, #fff4, transparent, #0001);}",
+        ".announcement-bar__slider {grid-column: 1/-1 !important; width: 100% !important; max-width: none !important;}",
+        ".announcement-bar__slides {width: 100% !important; max-width: none !important; padding-inline: 80px;}",
+        ".announcement-bar__slide {justify-content: center !important;}",
+        ".announcement-bar__text {width: 100% !important; text-align: center !important; font-weight: 700;}",
+        ".slideshow-control--next {transform: translateX(-36px) !important;}"
       ],
       "name": "t:names.announcement_bar",
       "settings": {
+        "kw_design": "gold",
+        "kw_edge": "#bd9135",
+        "kw_center": "#fff1bd",
+        "kw_text_color": "#002e35",
+        "kw_height": 44,
+        "kw_text_size": 14,
+        "kw_mobile_text": 12,
+        "kw_autoplay": true,
+        "kw_motion": "slide",
+        "kw_shine": true,
+        "kw_stars": true,
         "speed": 5,
         "section_width": "full-width",
-        "background_color": "#FFD126",
+        "background_color": "#ffd126",
         "divider_width": 0,
         "divider_color": "",
         "padding-block-start": 0,
@@ -200,10 +211,31 @@
         "collection_inverse_logo": false,
         "text_color_transparent_collection": ""
       }
+    },
+    "quwayt_royal_navigation_CFHgUF": {
+      "type": "quwayt-royal-navigation",
+      "name": "Royal Navigation Studio",
+      "settings": {
+        "enabled": true,
+        "menu": "royal-header-menu",
+        "desktop": true,
+        "mobile": true,
+        "phone": "+92-309-2838539",
+        "call_label": "Call Us",
+        "background": "#002E35",
+        "accent": "#FFD126",
+        "text_color": "#FFFFFF",
+        "font_size": 14,
+        "bar_height": 56,
+        "spacing": 12,
+        "icons": true,
+        "animation": true
+      }
     }
   },
   "order": [
     "header_announcements_9jGBFp",
-    "header_section"
+    "header_section",
+    "quwayt_royal_navigation_CFHgUF"
   ]
 }
