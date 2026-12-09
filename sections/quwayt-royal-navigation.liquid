@@ -22,6 +22,70 @@
       --kwrn-gap:{{ s.spacing }}px;
     ">
 
+{% assign cats = s.category_menu.links %}
+
+{% if cats.size == 1 %}
+  {% assign root_cat = cats | first %}
+  {% assign root_name = root_cat.title | downcase %}
+  {% if root_name contains 'categories' and root_cat.links.size > 0 %}
+    {% assign cats = root_cat.links %}
+  {% endif %}
+{% endif %}
+
+{% if cats.size > 0 %}
+<details class="kwrn-categories">
+  <summary class="kwrn-cat-button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="23" height="23" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1"/>
+      <rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/>
+      <rect x="14" y="14" width="7" height="7" rx="1"/>
+    </svg>
+    <span>
+      <small>EXPLORE</small>
+      <strong>Categories</strong>
+    </span>
+    <span class="kwrn-cat-arrow">⌄</span>
+  </summary>
+
+  <div class="kwrn-cat-dropdown">
+    <div class="kwrn-cat-heading">
+      SHOP BY CATEGORY
+    </div>
+
+    {% for category in cats %}
+      <div class="kwrn-cat-row">
+        <a href="{{ category.url | escape }}">
+          {{ category.title | escape }}
+        </a>
+
+        {% if category.links.size > 0 %}
+        <details class="kwrn-sub-details">
+          <summary aria-label="Subcategories of {{ category.title | escape }}">›</summary>
+
+          <div class="kwrn-sub-links">
+            {% for child in category.links %}
+              <a href="{{ child.url | escape }}">
+                {{ child.title | escape }}
+              </a>
+
+              {% for grandchild in child.links %}
+                <a class="kwrn-grandchild" href="{{ grandchild.url | escape }}">
+                  {{ grandchild.title | escape }}
+                </a>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        </details>
+        {% endif %}
+
+      </div>
+    {% endfor %}
+  </div>
+</details>
+{% endif %}
+
+
     <div class="kwrn-links">
 
       {% for link in royal_menu.links %}
@@ -379,6 +443,259 @@ kw-royal-navigation {
   }
 }
 
+/* QUWAYT ROYAL NAVIGATION V2 */
+
+.kwrn-bar {
+  gap: 16px;
+  padding: 7px 16px;
+  background:
+    linear-gradient(110deg,
+      #ffffff08,
+      transparent 35%,
+      #ffffff06),
+    var(--kwrn-bg);
+  border-color: #d4b45f65;
+  box-shadow: inset 0 1px 0 #ffffff15,
+    0 5px 18px #002e3518;
+}
+
+.kwrn-links {
+  justify-content: safe center;
+  gap: var(--kwrn-gap);
+}
+
+.kwrn-link {
+  padding: 14px 14px;
+}
+
+.kwrn-link:hover {
+  box-shadow: inset 0 0 15px #ffd1260c;
+}
+
+.kwrn-categories {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 20;
+}
+
+.kwrn-cat-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  min-height: 46px;
+  min-width: 185px;
+  border-radius: 9px;
+  color: #002E35;
+  background: linear-gradient(
+    120deg,
+    #C59B42,
+    #FFF0AC 32%,
+    var(--kwrn-gold) 66%,
+    #D3A84F
+  );
+  box-shadow: inset 0 1px 0 #ffffff80,
+    0 3px 12px #00000020;
+  cursor: pointer;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+.kwrn-cat-button::-webkit-details-marker,
+.kwrn-sub-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.kwrn-cat-button small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 2px;
+  line-height: 1.3;
+}
+
+.kwrn-cat-button strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 750;
+}
+
+.kwrn-cat-arrow {
+  margin-left: auto;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.kwrn-motion .kwrn-cat-arrow {
+  transition: transform .25s ease;
+}
+
+.kwrn-categories[open] .kwrn-cat-arrow {
+  transform: rotate(180deg);
+}
+
+.kwrn-cat-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(300px, calc(100vw - 32px));
+  max-height: 60vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 1px solid #D4B45F;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px #002e3530;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.kwrn-bar:has(.kwrn-categories[open]):not(.kwrn-mounted) {
+  z-index: 30;
+}
+
+.kwrn-cat-heading {
+  padding: 13px;
+  background: #002E35;
+  color: #FFD126;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  border-radius: 7px;
+}
+
+.kwrn-cat-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  position: relative;
+  border-bottom: 1px solid #edf1f0;
+}
+
+.kwrn-cat-row > a {
+  display: block;
+  padding: 13px;
+  color: #002E35 !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kwrn-cat-row:hover {
+  background: #F2F8F5;
+}
+
+.kwrn-sub-details {
+  display: contents;
+}
+
+.kwrn-sub-details summary {
+  cursor: pointer;
+  list-style: none;
+  color: #008C95;
+  font-size: 24px;
+  line-height: 1;
+  padding: 10px 15px;
+}
+
+.kwrn-sub-links {
+  grid-column: 1 / -1;
+  background: #F5F8F7;
+  border-left: 2px solid #D4B45F;
+  padding: 5px 8px;
+}
+
+.kwrn-sub-links a {
+  display: block;
+  padding: 10px;
+  color: #002E35 !important;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.kwrn-sub-links a:hover {
+  color: #008C95 !important;
+  background: #E7F2ED;
+}
+
+.kwrn-sub-links .kwrn-grandchild {
+  padding-left: 25px;
+}
+
+.kwrn-categories :focus-visible {
+  outline: 2px solid #008C95;
+  outline-offset: -2px;
+}
+
+@media (min-width: 750px) {
+  .kwrn-mounted .kwrn-categories {
+    display: none !important;
+  }
+}
+
+@media (min-width: 750px) and (max-width: 1200px) {
+  .kwrn-bar {
+    gap: 8px;
+    padding: 6px 9px;
+  }
+
+  .kwrn-cat-button {
+    min-width: 140px;
+    padding: 8px 10px;
+    gap: 7px;
+  }
+
+  .kwrn-link {
+    padding: 10px 7px;
+  }
+}
+
+@media (max-width: 749px) {
+  .kwrn-bar {
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 0;
+  }
+
+  .kwrn-categories {
+    position: static;
+  }
+
+  .kwrn-cat-button {
+    min-width: 0;
+    padding: 9px;
+    gap: 6px;
+    min-height: 40px;
+  }
+
+  .kwrn-cat-button small {
+    display: none;
+  }
+
+  .kwrn-cat-button strong {
+    font-size: 11px;
+  }
+
+  .kwrn-cat-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .kwrn-cat-dropdown {
+    left: 8px;
+    width: calc(100% - 16px);
+  }
+
+  .kwrn-links {
+    justify-content: flex-start;
+  }
+
+  .kwrn-link {
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+}
+
+/* END QUWAYT ROYAL NAVIGATION V2 */
+
 </style>
 
 <script>
@@ -564,6 +881,13 @@ if (!customElements.get('kw-royal-navigation')) {
       "id": "menu",
       "label": "Navigation menu"
     },
+
+{
+  "type": "link_list",
+  "id": "category_menu",
+  "label": "Select categories menu"
+},
+
     {
       "type": "checkbox",
       "id": "desktop",
