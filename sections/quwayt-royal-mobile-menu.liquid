@@ -213,6 +213,68 @@ if (!customElements.get('kw-royal-mobile')) {
   });
 }
 </script>
+
+<!-- QUWAYT ROYAL HAMBURGER VVIP -->
+<style>
+@media screen and (max-width: 749px) {
+
+  body:has(.kwrm-root[data-ready="true"])
+  #header-component .menu-drawer-container > summary {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    border: 1px solid #D4B45F !important;
+    border-radius: 12px !important;
+
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 8h20M6 16h15M6 24h20' stroke='%23002E35' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='26' cy='16' r='2' fill='%23002E35'/%3E%3C/svg%3E")
+      center / 27px 27px no-repeat,
+      linear-gradient(
+        135deg,
+        #FFF1B8,
+        #FFD126 55%,
+        #C69A42
+      ) !important;
+
+    box-shadow:
+      inset 0 1px 1px #ffffff90,
+      0 3px 12px #FFD12620 !important;
+
+    transition: transform .2s ease,
+      box-shadow .2s ease;
+  }
+
+  body:has(.kwrm-root[data-ready="true"])
+  #header-component .menu-drawer-container
+  > summary svg {
+    opacity: 0 !important;
+  }
+
+  body:has(.kwrm-root[data-ready="true"])
+  #header-component .menu-drawer-container
+  > summary:active {
+    transform: scale(.94);
+    box-shadow: 0 0 18px #FFD12655 !important;
+  }
+
+  /* Categories-only drawer */
+
+  .kwrm-dialog[data-rm-mode="categories-only"]
+  [data-rm-tab="menu"] {
+    display: none !important;
+  }
+
+  .kwrm-dialog[data-rm-mode="categories-only"]
+  .kwrm-tabs {
+    grid-template-columns: 1fr !important;
+  }
+
+}
+</style>
+<!-- END QUWAYT ROYAL HAMBURGER VVIP -->
+
 {% schema %}
 {
   "name": "Royal Mobile Studio",
