@@ -858,6 +858,186 @@ if (!customElements.get('kw-royal-navigation')) {
 </script>
 {% endif %}
 
+<!-- QUWAYT VVIP SMART CATEGORY HOVER -->
+
+<style>
+@media (min-width: 750px) and (hover: hover) {
+
+  .kwrn-cat-button {
+    transition: box-shadow .25s ease,
+      filter .25s ease;
+  }
+
+  .kwrn-cat-button:hover,
+  .kwrn-categories[open] > .kwrn-cat-button {
+    filter: brightness(1.06);
+    box-shadow:
+      0 0 18px #FFD12645,
+      inset 0 1px 0 #ffffff90;
+  }
+
+  .kwrn-cat-dropdown {
+    top: calc(100% + 3px);
+    border: 1px solid #D4B45F;
+    border-radius: 13px;
+    box-shadow:
+      0 20px 45px #002e3530,
+      0 0 15px #FFD12615;
+  }
+
+  .kwrn-motion .kwrn-categories[open]
+  > .kwrn-cat-dropdown {
+    animation: kwRoyalDropdownIn .22s ease-out both;
+  }
+
+  .kwrn-cat-row {
+    transition: background .18s ease;
+  }
+
+  .kwrn-cat-row:hover {
+    background: #FFF8DE;
+  }
+
+  .kwrn-cat-row > a {
+    transition: color .18s ease,
+      padding .18s ease;
+  }
+
+  .kwrn-cat-row > a:hover {
+    color: #008C95 !important;
+    padding-left: 18px;
+  }
+
+}
+
+@keyframes kwRoyalDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kwrn-categories *,
+  .kwrn-categories[open] > .kwrn-cat-dropdown {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<script>
+(function () {
+
+  if (window.kwRoyalHoverV1) return;
+  window.kwRoyalHoverV1 = true;
+
+  const desktop = window.matchMedia(
+    '(min-width:750px) and (any-hover:hover) and (any-pointer:fine)'
+  );
+
+  const timers = new WeakMap();
+  let pointerType = '';
+
+  function clearClose(menu) {
+    clearTimeout(timers.get(menu));
+  }
+
+  function closeMenu(menu) {
+    clearClose(menu);
+    menu.open = false;
+  }
+
+  document.addEventListener('pointerdown', function(e) {
+    pointerType = e.pointerType;
+  }, true);
+
+  document.addEventListener('pointerover', function(e) {
+
+    if (!desktop.matches || e.pointerType !== 'mouse') return;
+
+    const menu = e.target.closest('.kwrn-categories');
+    if (!menu) return;
+
+    clearClose(menu);
+    menu.open = true;
+
+  });
+
+  document.addEventListener('pointerout', function(e) {
+
+    if (!desktop.matches || e.pointerType !== 'mouse') return;
+
+    const menu = e.target.closest('.kwrn-categories');
+    if (!menu) return;
+
+    if (e.relatedTarget instanceof Node &&
+        menu.contains(e.relatedTarget)) return;
+
+    clearClose(menu);
+
+    timers.set(menu, setTimeout(function() {
+      if (!menu.matches(':hover') &&
+          !menu.querySelector(':focus-visible')) {
+        closeMenu(menu);
+      }
+    }, 180));
+
+  });
+
+  document.addEventListener('click', function(e) {
+
+    const button = e.target.closest('.kwrn-cat-button');
+
+    if (button && desktop.matches &&
+        e.detail > 0 &&
+        (e.pointerType || pointerType) === 'mouse') {
+
+      e.preventDefault();
+
+      const menu = button.closest('.kwrn-categories');
+
+      if (menu) {
+        clearClose(menu);
+        menu.open = true;
+      }
+
+    }
+
+    document.querySelectorAll('.kwrn-categories[open]')
+      .forEach(function(menu) {
+        if (!menu.contains(e.target)) closeMenu(menu);
+      });
+
+  });
+
+  document.addEventListener('keydown', function(e) {
+
+    if (e.key !== 'Escape') return;
+
+    document.querySelectorAll('.kwrn-categories[open]')
+      .forEach(function(menu) {
+
+        const focused = menu.contains(document.activeElement);
+        closeMenu(menu);
+
+        if (focused) {
+          menu.querySelector('.kwrn-cat-button')?.focus();
+        }
+
+      });
+
+  });
+
+})();
+</script>
+
+<!-- END QUWAYT VVIP SMART CATEGORY HOVER -->
+
 {% schema %}
 {
   "name": "Royal Navigation Studio",
