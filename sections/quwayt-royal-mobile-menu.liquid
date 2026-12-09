@@ -124,22 +124,19 @@
         {% endfor %}
         <div data-rm-panel="menu" id="rm-menu-panel-{{ section.id }}" role="tabpanel" aria-labelledby="rm-menu-{{ section.id }}" hidden>
           <h2 class="kwrm-heading"><span aria-hidden="true">✦</span>{{ s.menu_heading | escape }}</h2>
-          <div class="kwrm-menu-list">
-            {% for item in royal_menu.links %}
-              <a href="{{ item.url | escape }}"{% if item.current %} aria-current="page"{% endif %}><span>{{ item.title | escape }}</span><span aria-hidden="true">›</span></a>
-              {% for nested in item.links %}<a class="kwrm-menu-child" href="{{ nested.url | escape }}"><span>{{ nested.title | escape }}</span><span aria-hidden="true">›</span></a>{% endfor %}
-            {% endfor %}
-            {% if s.show_flash and flash_url != blank %}<a href="{{ flash_url | escape }}"><span>{{ s.flash_title | escape }}</span><span aria-hidden="true">›</span></a>{% endif %}
-            {% if s.show_budget and section.blocks.size > 0 %}<button type="button" data-rm-budget><span>{{ s.budget_title | escape }}</span><span aria-hidden="true">›</span></button>{% endif %}
-            {% if s.tracking_link != blank %}<a href="{{ s.tracking_link | escape }}"><span>Track Your Order</span><span aria-hidden="true">›</span></a>{% endif %}
-            {% if s.show_account %}<a href="{{ routes.account_url }}"><span>My Account</span><span aria-hidden="true">›</span></a>{% endif %}
-            {% if s.wishlist_link != blank %}<a href="{{ s.wishlist_link | escape }}"><span>My Wishlist</span><span aria-hidden="true">›</span></a>{% endif %}
-            {% if s.show_policies %}
-              {% if shop.shipping_policy != blank %}<a href="{{ shop.shipping_policy.url }}"><span>Shipping Policy</span><span aria-hidden="true">›</span></a>{% endif %}
-              {% if shop.privacy_policy != blank %}<a href="{{ shop.privacy_policy.url }}"><span>Privacy Policy</span><span aria-hidden="true">›</span></a>{% endif %}
-              {% if shop.terms_of_service != blank %}<a href="{{ shop.terms_of_service.url }}"><span>Terms &amp; Conditions</span><span aria-hidden="true">›</span></a>{% endif %}
-            {% endif %}
-          </div>
+          
+<div class="kwrm-menu-list">
+  {% for item in royal_menu.links %}
+    <a href="{{ item.url | escape }}"
+      {% if item.current %}
+        aria-current="page"
+      {% endif %}>
+      <span>{{ item.title | escape }}</span>
+      <span aria-hidden="true">›</span>
+    </a>
+  {% endfor %}
+</div>
+
         </div>
       </div>
       {% if phone != blank or wa != blank %}<footer class="kwrm-care">
