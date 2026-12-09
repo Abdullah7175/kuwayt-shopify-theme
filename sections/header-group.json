@@ -271,7 +271,7 @@
         "enabled": true,
         "category_menu": "categories",
         "main_menu": "royal-header-menu",
-        "hide_royal": true,
+        "hide_royal": false,
         "logo": "shopify://shop_images/QUWAYT__One_Stop_for_All.png",
         "brand": "QUWAYT",
         "tagline": "ONE STOP FOR ALL",
