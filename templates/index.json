@@ -500,6 +500,83 @@
         "categories_per_row": 4
       }
     },
+    "quwayt_popular_categories_UbBRcG": {
+      "type": "quwayt-popular-categories",
+      "blocks": {
+        "category_7rAMcR": {
+          "type": "category",
+          "settings": {
+            "collection": "fashion-apperal",
+            "title": "",
+            "subtitle": "",
+            "badge": "",
+            "link": ""
+          }
+        },
+        "category_KjPByX": {
+          "type": "category",
+          "settings": {
+            "collection": "beauty-personal-care-1",
+            "title": "",
+            "subtitle": "",
+            "badge": "",
+            "link": ""
+          }
+        },
+        "category_3UVzjn": {
+          "type": "category",
+          "settings": {
+            "collection": "electronic-appliances",
+            "title": "",
+            "subtitle": "",
+            "badge": "",
+            "link": ""
+          }
+        },
+        "category_A3HpLC": {
+          "type": "category",
+          "settings": {
+            "collection": "books-stationary",
+            "title": "",
+            "subtitle": "",
+            "badge": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_7rAMcR",
+        "category_KjPByX",
+        "category_3UVzjn",
+        "category_A3HpLC"
+      ],
+      "name": "Popular Categories Elite",
+      "settings": {
+        "enabled": true,
+        "eyebrow": "THE QUWAYT EDIT",
+        "heading": "Popular Categories",
+        "description": "Discover your next favorite collection",
+        "show_cta": true,
+        "cta": "Explore",
+        "background": "#002E35",
+        "card_color": "#10454B",
+        "gold": "#FFD126",
+        "text_color": "#FFFFFF",
+        "max_width": 1400,
+        "columns": 4,
+        "mobile_columns": "2",
+        "image_ratio": "4 / 3",
+        "card_height": 220,
+        "mobile_height": 160,
+        "gap": 14,
+        "radius": 16,
+        "padding": 20,
+        "heading_size": 32,
+        "card_font": 17,
+        "motion": true,
+        "shine_speed": 8
+      }
+    },
     "trending_products": {
       "type": "product-list",
       "blocks": {
@@ -2069,6 +2146,7 @@
     "kuwayt_flash_sale_nbJ7Ag",
     "shop_by_department",
     "shop_by_price",
+    "quwayt_popular_categories_UbBRcG",
     "trending_products",
     "best_sellers",
     "product_list_UUxXMX",
