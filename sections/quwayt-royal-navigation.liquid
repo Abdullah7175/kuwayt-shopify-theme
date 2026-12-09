@@ -755,82 +755,9 @@ if (!customElements.get('kw-royal-navigation')) {
       }
 
       mountNavigation() {
-
-        if (!this.bar || !this.isConnected) return;
-
-        if (
-          window.innerWidth < 750 ||
-          this.dataset.desktop !== 'true'
-        ) {
-          this.restoreNavigation();
-          return;
-        }
-
-        const row = document.querySelector(
-          '#header-component .header__row--bottom'
-        );
-
-        if (!row) {
-          this.restoreNavigation();
-          return;
-        }
-
-        const links = Array.from(
-          row.querySelectorAll('.menu-list__link')
-        ).filter(el => {
-          const rect = el.getBoundingClientRect();
-          return rect.width > 0 && rect.height > 0;
-        });
-
-        const trigger = links.find(el =>
-          /^(browse\s+)?categories\b/i.test(
-            el.textContent.trim()
-          )
-        );
-
-        if (!trigger || links.length !== 1) {
-          this.restoreNavigation();
-          return;
-        }
-
-        const categoryBox = trigger.getBoundingClientRect();
-        const rowBox = row.getBoundingClientRect();
-
-        const left = Math.ceil(
-          categoryBox.right - rowBox.left + 18
-        );
-
-        const available = rowBox.width - left - 16;
-
-        if (
-          rowBox.height < 42 ||
-          available < 460
-        ) {
-          this.restoreNavigation();
-          return;
-        }
-
-        if (this.host && this.host !== row) {
-          this.host.classList.remove('kwrn-position-host');
-        }
-
-        this.host = row;
-
-        if (getComputedStyle(row).position === 'static') {
-          row.classList.add('kwrn-position-host');
-        }
-
-        this.bar.style.setProperty(
-          '--kwrn-left', left + 'px'
-        );
-
-        this.bar.classList.add('kwrn-mounted');
-
-        if (this.bar.parentElement !== row) {
-          row.appendChild(this.bar);
-        }
-      }
-
+  if (!this.bar || !this.isConnected) return;
+  this.restoreNavigation();
+}
       disconnectedCallback() {
 
         cancelAnimationFrame(this.frame);
@@ -1282,6 +1209,32 @@ if (!customElements.get('kw-royal-navigation')) {
 </script>
 
 <!-- END QUWAYT VVIP SIDE SUBCATEGORY HOVER -->
+
+<!-- QUWAYT UNIVERSAL ROYAL HEADER -->
+<style>
+@media screen and (min-width: 750px) {
+
+  body:has(kw-royal-navigation[data-desktop="true"] .kwrn-categories)
+  #header-component .header__row--bottom {
+    display: none !important;
+  }
+
+  .kwrn-bar .kwrn-categories {
+    display: block !important;
+  }
+
+  .kwrn-bar {
+    width: 100% !important;
+    position: relative !important;
+    transform: none !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+  }
+
+}
+</style>
+<!-- END QUWAYT UNIVERSAL ROYAL HEADER -->
 
 {% schema %}
 {
