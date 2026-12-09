@@ -219,7 +219,7 @@
         "enabled": true,
         "menu": "royal-header-menu",
         "desktop": true,
-        "mobile": true,
+        "mobile": false,
         "phone": "+92-309-2838539",
         "call_label": "Call Us",
         "background": "#002E35",
