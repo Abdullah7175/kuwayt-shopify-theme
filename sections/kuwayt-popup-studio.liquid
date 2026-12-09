@@ -767,6 +767,25 @@ if (!customElements.get('kw-royal-campaign')) {
 
 {% endjavascript %}
 
+<style>
+@media screen and (max-width: 749px) {
+
+  .kwrc-art .kwrc-art-title {
+    font-size: clamp(22px, 7vw, 32px) !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    width: fit-content !important;
+    max-width: 65% !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+}
+</style>
+
+
 {% schema %}
 {
   "name": "Royal Campaign Studio",
