@@ -1,0 +1,555 @@
+{% comment %} QUWAYT Royal Pages Studio V1. Add ONCE to global Footer group. Preserves native page, policy and contact form. {% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign mode = ''
+  if request.page_type == 'page'
+    if page.handle == 'about-us' and s.about_enabled
+      assign mode = 'about'
+    elsif page.handle == 'contact' and s.contact_enabled
+      assign mode = 'contact'
+    endif
+  elsif request.page_type == 'policy' and s.refund_enabled
+    assign path_tail = request.path | split: '/' | last
+    if path_tail == 'refund-policy'
+      assign mode = 'refund'
+    endif
+  endif
+  assign contact_url = s.contact_link | default: '/pages/contact'
+  assign refund_url = s.refund_link | default: '/policies/refund-policy'
+  assign tracker_url = s.track_link | default: 'https://quwayt-order-tracker.umarfarooq561486.workers.dev/'
+  assign phone_clean = s.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+  assign wa_clean = s.whatsapp | remove: ' ' | remove: '-' | remove: '+' | remove: '(' | remove: ')'
+%}
+{% if s.enabled and mode != blank %}
+<kw-royal-pages data-mode="{{ mode }}" data-owner="{{ section.id }}" hidden>
+<template>
+  <div class="kwp-shell" style="--kwp-brand:{{ s.brand }};--kwp-gold:{{ s.gold }};--kwp-bg:{{ s.surface }};--kwp-ink:{{ s.ink }};--kwp-radius:{{ s.radius }}px;--kwp-width:{{ s.width }}px;--kwp-text:{{ s.body_size }}px;">
+    <div class="kwp-breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span>{% case mode %}{% when 'about' %}About Us{% when 'contact' %}Contact Us{% else %}Refund &amp; Return Policy{% endcase %}</span></div>
+    {% case mode %}
+      {% when 'about' %}{% assign hero_label = s.about_label %}{% assign hero_title = s.about_title %}{% assign hero_sub = s.about_sub %}{% assign hero_image = s.about_image %}
+      {% when 'contact' %}{% assign hero_label = s.contact_label %}{% assign hero_title = s.contact_title %}{% assign hero_sub = s.contact_sub %}{% assign hero_image = s.contact_image %}
+      {% else %}{% assign hero_label = s.refund_label %}{% assign hero_title = s.refund_title %}{% assign hero_sub = s.refund_sub %}{% assign hero_image = s.refund_image %}
+    {% endcase %}
+    <div class="kwp-hero{% if s.motion %} kwp-motion{% endif %}{% if hero_image != blank %} kwp-has-image{% endif %}">
+      {% if hero_image != blank %}<div class="kwp-hero-image">{{ hero_image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600,1000,1600', sizes: '(max-width:749px) 100vw, 65vw', alt: '' }}</div>{% endif %}
+      <div class="kwp-hero-copy">
+        <span class="kwp-eyebrow"><span aria-hidden="true">✦</span> {{ hero_label | escape }}</span>
+        <p class="kwp-hero-title">{{ hero_title | escape }}</p>
+        <p class="kwp-hero-sub">{{ hero_sub | escape }}</p>
+        {% if mode == 'about' %}<a class="kwp-btn" href="{{ routes.all_products_collection_url }}">{{ s.shop_label | escape }} <span aria-hidden="true">→</span></a>{% elsif mode == 'contact' %}<a class="kwp-btn" href="#kwp-native-{{ section.id }}" data-kwp-form>{{ s.message_label | escape }} <span aria-hidden="true">→</span></a>{% else %}<a class="kwp-btn" href="{{ contact_url | escape }}">{{ s.help_label | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+      </div>
+      <div class="kwp-hero-mark" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        {% case mode %}
+        {% when 'about' %}<path d="M26 46h68l-5 54H31zM43 47V34a17 17 0 0 1 34 0v13M48 66l12 12 22-24"/>
+        {% when 'contact' %}<path d="M25 65V57a35 35 0 0 1 70 0v12M25 60h9a7 7 0 0 1 7 7v15a7 7 0 0 1-7 7h-9a7 7 0 0 1-7-7V67a7 7 0 0 1 7-7ZM95 60h-9a7 7 0 0 0-7 7v15a7 7 0 0 0 7 7h9a7 7 0 0 0 7-7V67a7 7 0 0 0-7-7ZM94 89c-2 13-14 16-27 16h-7"/>
+        {% else %}<path d="M60 17 95 30v29c0 23-16 37-35 45-19-8-35-22-35-45V30zM43 60l12 12 24-28"/>
+        {% endcase %}</svg>
+      </div>
+    </div>
+    {% if mode == 'about' and s.show_values %}
+    <div class="kwp-values">
+      {% for block in section.blocks %}{% if block.type == 'value' %}<div class="kwp-value" {{ block.shopify_attributes }}><span class="kwp-value-icon" aria-hidden="true">{% cycle '✦','◇','✓','♡' %}</span><div><strong>{{ block.settings.title | escape }}</strong><p>{{ block.settings.text | escape }}</p></div></div>{% endif %}{% endfor %}
+    </div>
+    {% endif %}
+    <div class="kwp-layout kwp-layout--{{ mode }}">
+      {% if mode == 'contact' %}
+      <aside class="kwp-aside" aria-label="Contact options">
+        <div class="kwp-aside-heading"><span>✦ CUSTOMER CARE</span><h2>{{ s.contact_card_title | escape }}</h2><p>{{ s.contact_card_text | escape }}</p></div>
+        {% if s.phone != blank %}<a class="kwp-support-link" href="tel:{{ phone_clean | escape }}"><span class="kwp-link-icon" aria-hidden="true">☎</span><span><strong>Call us</strong><small>{{ s.phone | escape }}</small></span><b aria-hidden="true">›</b></a>{% endif %}
+        {% if s.whatsapp != blank %}<a class="kwp-support-link" href="https://wa.me/{{ wa_clean | escape }}"><span class="kwp-link-icon" aria-hidden="true">◉</span><span><strong>WhatsApp</strong><small>Message customer care</small></span><b aria-hidden="true">›</b></a>{% endif %}
+        {% if s.email != blank %}<a class="kwp-support-link" href="mailto:{{ s.email | escape }}"><span class="kwp-link-icon" aria-hidden="true">✉</span><span><strong>Email us</strong><small>{{ s.email | escape }}</small></span><b aria-hidden="true">›</b></a>{% endif %}
+        <a class="kwp-support-link" href="{{ tracker_url | escape }}"><span class="kwp-link-icon" aria-hidden="true">⌖</span><span><strong>Track your order</strong><small>Check available shipment updates</small></span><b aria-hidden="true">›</b></a>
+        <a class="kwp-support-link" href="{{ refund_url | escape }}"><span class="kwp-link-icon" aria-hidden="true">↶</span><span><strong>Returns &amp; refunds</strong><small>Read our current policy</small></span><b aria-hidden="true">›</b></a>
+        {% if s.hours != blank %}<p class="kwp-hours">{{ s.hours | escape }}</p>{% endif %}
+      </aside>
+      {% elsif mode == 'refund' and s.show_contents %}
+      <aside class="kwp-aside kwp-toc" hidden aria-label="Policy contents"><div class="kwp-aside-heading"><span>✦ POLICY GUIDE</span><h2>On this page</h2></div><nav data-kwp-toc></nav></aside>
+      {% endif %}
+      <div class="kwp-native" id="kwp-native-{{ section.id }}"></div>
+    </div>
+    {% if s.show_bottom %}<div class="kwp-bottom"><div><span class="kwp-eyebrow">✦ QUWAYT</span><h2>{{ s.bottom_title | escape }}</h2><p>{{ s.bottom_text | escape }}</p></div><a class="kwp-btn" href="{% if mode == 'contact' %}{{ routes.all_products_collection_url }}{% else %}{{ contact_url | escape }}{% endif %}">{% if mode == 'contact' %}{{ s.shop_label | escape }}{% else %}{{ s.help_label | escape }}{% endif %} <span aria-hidden="true">→</span></a></div>{% endif %}
+  </div>
+</template>
+</kw-royal-pages>
+{% elsif request.design_mode %}
+<div style="padding:10px;text-align:center;font-size:12px;border:1px dashed #d4af37;">Royal Pages Studio — preview About Us, Contact Us or Refund Policy to see the design. This notice is editor-only.</div>
+{% endif %}
+<style>
+#MainContent.kwp-enhanced{display:block!important;min-width:0;max-width:none!important;width:100%;background:var(--kwp-page-bg,#f5f8f6)}
+.kwp-shell,.kwp-shell *{box-sizing:border-box}
+.kwp-shell{width:min(100% - 48px,var(--kwp-width));margin:0 auto;padding:22px 0 48px;color:var(--kwp-ink);font-size:var(--kwp-text);line-height:1.65;min-width:0}
+.kwp-shell [hidden]{display:none!important}
+.kwp-breadcrumb{display:flex;gap:10px;align-items:center;font-size:12px;margin:0 0 15px;color:#526967;flex-wrap:wrap}
+.kwp-breadcrumb a{color:var(--kwp-brand);text-decoration:underline;text-underline-offset:3px}
+.kwp-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:22px;overflow:hidden;min-height:255px;padding:clamp(25px,4.8vw,65px);border:1px solid var(--kwp-gold);border-radius:var(--kwp-radius);background:radial-gradient(ellipse at 90% 50%,#ffffff16,transparent 60%),linear-gradient(120deg,#001e24,var(--kwp-brand) 65%,#12565a);color:white;box-shadow:0 14px 36px #002e351a}
+.kwp-hero:before{content:'';position:absolute;inset:7px;border:1px solid #ffffff1c;border-radius:calc(var(--kwp-radius) - 5px);pointer-events:none;z-index:-1}
+.kwp-hero-image{position:absolute;inset:0 0 0 38%;z-index:-2}
+.kwp-hero-image img{width:100%;height:100%;object-fit:cover;display:block}
+.kwp-has-image:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--kwp-brand) 28%,#002e35e8 49%,#002e3555 100%);z-index:-1}
+.kwp-hero-copy{max-width:720px;min-width:0;position:relative;z-index:1}
+.kwp-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;line-height:1.5;font-weight:700;letter-spacing:.15em;color:var(--kwp-gold);text-transform:uppercase}
+.kwp-shell .kwp-hero-title{font-size:clamp(32px,4.1vw,59px);font-weight:780;letter-spacing:-.035em;line-height:1.1;color:#fff;margin:14px 0 12px;text-wrap:balance;overflow-wrap:anywhere}
+.kwp-shell .kwp-hero-sub{font-size:clamp(14px,1.4vw,18px);color:#eef3f1;max-width:620px;line-height:1.6;margin:0 0 24px}
+.kwp-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px;padding:12px 21px;border:1px solid #ffffff45;border-radius:10px;background:linear-gradient(120deg,#fff0ac,var(--kwp-gold) 60%,#c39a43);color:#002e35!important;font-weight:750;line-height:1.35;text-decoration:none!important;font-size:14px;box-shadow:0 4px 12px #00000015;max-width:100%;overflow-wrap:anywhere}
+.kwp-hero-mark{display:grid;place-items:center;flex:0 0 clamp(120px,18vw,220px);aspect-ratio:1;border:1px solid #ffd12660;border-radius:50%;color:var(--kwp-gold);background:radial-gradient(circle,#ffd12616,transparent 65%);box-shadow:0 0 0 13px #ffd1260b,0 0 0 28px #ffd12608;pointer-events:none}
+.kwp-hero-mark svg{width:65%;height:65%}
+.kwp-has-image .kwp-hero-mark{visibility:hidden}
+.kwp-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:20px 0 0}
+.kwp-value{min-width:0;background:#fff;border:1px solid #dce8e3;border-radius:var(--kwp-radius);padding:20px 16px;display:flex;gap:13px;align-items:flex-start;box-shadow:0 6px 18px #002e3508}
+.kwp-value-icon,.kwp-link-icon{display:grid;place-items:center;background:#fcf1cc;color:#00545a;border:1px solid #e8d396;border-radius:12px;width:42px;height:42px;flex:0 0 42px;font-size:21px;line-height:1}
+.kwp-value strong{color:var(--kwp-brand);font-size:15px;line-height:1.4;display:block}
+.kwp-value p{font-size:13px;color:#526967;line-height:1.5;margin:5px 0 0}
+.kwp-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:24px;align-items:start}
+.kwp-layout--contact,.kwp-layout--refund:has(.kwp-toc:not([hidden])){grid-template-columns:minmax(225px,.72fr) minmax(0,1.8fr)}
+.kwp-layout--about .kwp-native{max-width:1000px;width:100%;margin-inline:auto}
+.kwp-native,.kwp-aside{min-width:0;background:#fff;border:1px solid #dce8e3;border-radius:var(--kwp-radius);box-shadow:0 7px 28px #002e3509;overflow-wrap:anywhere}
+.kwp-native{padding:clamp(18px,3.4vw,40px);scroll-margin-top:160px}
+.kwp-native > .shopify-section,.kwp-native > .shopify-policy__container{width:100%!important;max-width:none!important;margin:0!important;min-width:0!important}
+.kwp-native .shopify-policy__container{padding:0!important;max-width:none!important;width:100%!important;margin:0!important}
+.kwp-native :is(.shopify-policy__title,.shopify-policy__body,.rte,.page-width){max-width:none!important;min-width:0;overflow-wrap:anywhere}
+.kwp-native .shopify-policy__title{text-align:left!important}
+.kwp-native .kwp-flow{width:100%!important;max-width:none!important;min-width:0!important;margin-inline:0!important;grid-column:1/-1!important;justify-self:stretch!important;align-self:start!important}
+.kwp-native .kwp-flow-grid{display:block!important;grid-template-columns:minmax(0,1fr)!important}
+.kwp-native :is(h1,h2,h3,h4){color:var(--kwp-brand)!important;letter-spacing:-.02em;line-height:1.25;scroll-margin-top:160px;overflow-wrap:anywhere;text-wrap:pretty}
+.kwp-native h1{font-size:clamp(25px,3vw,37px)!important;margin:0 0 18px!important}
+.kwp-native h2{font-size:clamp(22px,2.5vw,29px)!important;margin:30px 0 12px!important}
+.kwp-native h3{font-size:clamp(18px,2vw,22px)!important;margin:22px 0 10px!important}
+.kwp-native h4{font-size:18px!important}
+.kwp-native :is(.rte,.shopify-policy__body) :is(h2,h3){border-inline-start:3px solid var(--kwp-gold);padding-inline-start:12px}
+.kwp-native :is(p,li){font-size:var(--kwp-text)!important;line-height:1.75!important;color:var(--kwp-ink)}
+.kwp-native :is(.rte,.shopify-policy__body) a{color:#00747b;text-underline-offset:3px}
+.kwp-native :is(img,video,iframe){max-width:100%}
+.kwp-native table{max-width:100%;display:block;overflow-x:auto}
+.kwp-native :is(form[action*='/contact'],form[id*='ContactForm'],form[id*='contact_form']){width:100%!important;max-width:none!important;min-width:0!important;margin:20px 0 0!important;scroll-margin-top:160px}
+.kwp-native :is(form[action*='/contact'],form[id*='ContactForm'],form[id*='contact_form']) :is(input:not([type='hidden']):not([type='checkbox']):not([type='radio']),textarea,select){width:100%;max-width:100%;min-width:0;border:1px solid #d2dfda!important;border-radius:10px!important;background:#f8faf9!important;color:var(--kwp-ink)!important;padding:13px;font-size:16px!important;min-height:46px;box-shadow:none!important}
+.kwp-native :is(form[action*='/contact'],form[id*='ContactForm'],form[id*='contact_form']) textarea{min-height:140px;resize:vertical}
+.kwp-native :is(form[action*='/contact'],form[id*='ContactForm'],form[id*='contact_form']) :is(input,textarea,select):focus{outline:2px solid #00747b!important;outline-offset:1px}
+.kwp-native :is(form[action*='/contact'],form[id*='ContactForm'],form[id*='contact_form']) :is(button[type='submit'],input[type='submit']){background:var(--kwp-brand)!important;color:var(--kwp-gold)!important;border:1px solid var(--kwp-gold)!important;border-radius:10px!important;min-height:48px;padding:12px 22px;font-weight:700}
+.kwp-native details{border:1px solid #dce8e3;border-radius:10px;margin:8px 0;padding:0 12px}
+.kwp-native summary{padding:14px 0;cursor:pointer;color:var(--kwp-brand);font-weight:650}
+.kwp-aside{padding:18px;display:flex;flex-direction:column;gap:10px}
+.kwp-aside-heading{background:var(--kwp-brand);border-radius:calc(var(--kwp-radius) - 4px);padding:20px;color:#fff;margin-bottom:5px}
+.kwp-aside-heading>span{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--kwp-gold)}
+.kwp-aside-heading h2{font-size:24px;line-height:1.25;margin:8px 0;color:#fff!important}
+.kwp-aside-heading p{color:#e4efeb;margin:5px 0;font-size:13px;line-height:1.5}
+.kwp-support-link{display:flex;align-items:center;gap:10px;padding:11px 8px;border:1px solid #e0ebe6;border-radius:11px;color:var(--kwp-brand)!important;text-decoration:none!important;background:#f9fbfa;min-width:0}
+.kwp-support-link>span:nth-child(2){flex:1;min-width:0}
+.kwp-support-link strong,.kwp-support-link small{display:block;overflow-wrap:anywhere}
+.kwp-support-link strong{font-size:14px;line-height:1.4}
+.kwp-support-link small{font-size:12px;line-height:1.45;margin-top:3px;color:#526967}
+.kwp-support-link b{color:#98752c;font-size:21px}
+.kwp-hours{font-size:13px;color:#526967;margin:4px 0}
+.kwp-toc nav{display:flex;flex-direction:column;gap:6px}
+.kwp-toc nav a{display:block;padding:10px 12px;border-radius:8px;background:#f4f8f6;color:var(--kwp-brand);font-size:13px;line-height:1.45;text-decoration:none;border-inline-start:2px solid var(--kwp-gold)}
+.kwp-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px clamp(20px,4vw,42px);background:var(--kwp-brand);border:1px solid var(--kwp-gold);border-radius:var(--kwp-radius);margin-top:24px;color:#fff}
+.kwp-bottom h2{font-size:clamp(20px,2.6vw,30px);line-height:1.25;margin:8px 0;color:#fff!important}
+.kwp-bottom p{font-size:14px;line-height:1.6;color:#e1ece8;margin:0}
+.kwp-bottom .kwp-btn{flex-shrink:0}
+.kwp-shell a:focus-visible,.kwp-shell button:focus-visible{outline:2px solid #00838b;outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.kwp-btn,.kwp-support-link,.kwp-toc nav a{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}.kwp-btn:hover{transform:translateY(-2px);box-shadow:0 7px 20px #ffd12630}.kwp-support-link:hover,.kwp-toc nav a:hover{background:#fff5d8}}
+@media(prefers-reduced-motion:no-preference){.kwp-motion .kwp-hero-copy{animation:kwp-in .45s ease-out both}@keyframes kwp-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}}
+@media(max-width:749px){.kwp-shell{width:calc(100% - 24px);padding:14px 0 30px}.kwp-breadcrumb{margin-bottom:10px;font-size:11px}.kwp-hero{min-height:0;padding:24px 18px;gap:0}.kwp-hero-title{max-width:100%}.kwp-hero-mark{position:absolute;right:-38px;bottom:-30px;width:145px;opacity:.19}.kwp-hero-copy{max-width:100%}.kwp-hero-image{inset:0}.kwp-has-image:after{background:#002e35c9}.kwp-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.kwp-value{display:block;padding:12px}.kwp-value-icon{width:34px;height:34px;font-size:17px;margin-bottom:8px}.kwp-value strong{font-size:13px}.kwp-value p{font-size:12px}.kwp-layout,.kwp-layout--contact,.kwp-layout--refund:has(.kwp-toc:not([hidden])){grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}.kwp-native{padding:18px 14px}.kwp-aside{padding:12px}.kwp-bottom{flex-direction:column;align-items:flex-start;padding:20px 16px;margin-top:14px}.kwp-bottom .kwp-btn{width:100%}.kwp-native :is(h1,h2,h3,h4),.kwp-native{scroll-margin-top:90px}}
+@media(max-width:340px){.kwp-values{grid-template-columns:1fr}.kwp-shell .kwp-hero-title{font-size:28px}}
+</style>
+<script>
+if(!customElements.get('kw-royal-pages')){
+  customElements.define('kw-royal-pages',class extends HTMLElement{
+    connectedCallback(){
+      this.start=()=>this.mount();
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',this.start,{once:true});else this.mount();
+    }
+    mount(){
+      if(!this.isConnected||this.shell)return;
+      const main=document.querySelector('#MainContent')||document.querySelector('main[role="main"]');
+      const template=this.querySelector('template');
+      if(!main||!template||main.querySelector('.kwp-shell')||main.contains(this))return;
+      const originals=Array.from(main.children).filter(n=>!['SCRIPT','STYLE','LINK','TEMPLATE'].includes(n.tagName));
+      if(!originals.length)return;
+      if(this.dataset.mode==='contact'&&!main.querySelector('form[action*="/contact"],form[id*="ContactForm"],form[id*="contact_form"]'))return;
+      if(this.dataset.mode==='refund'&&!main.querySelector('.shopify-policy__container,.shopify-policy__body,.rte'))return;
+      const shell=template.content.firstElementChild.cloneNode(true);
+      const slot=shell.querySelector('.kwp-native');if(!slot)return;
+      this.main=main;this.shell=shell;this.nativeSlot=slot;this.originals=originals;this.marked=new Map();this.addedIds=[];
+      this.previousBg=main.style.getPropertyValue('--kwp-page-bg');
+      this.previousBgPriority=main.style.getPropertyPriority('--kwp-page-bg');
+      main.insertBefore(shell,originals[0]);
+      originals.forEach(n=>slot.appendChild(n));
+      main.classList.add('kwp-enhanced');main.style.setProperty('--kwp-page-bg',shell.style.getPropertyValue('--kwp-bg'));
+      this.normalize();
+      this.onSection=()=>requestAnimationFrame(()=>{if(this.isConnected&&this.shell)this.normalize();});
+      document.addEventListener('shopify:section:load',this.onSection);
+      shell.querySelector('[data-kwp-form]')?.addEventListener('click',e=>{
+        const form=slot.querySelector('form[action*="/contact"],form[id*="ContactForm"],form[id*="contact_form"]');
+        if(form){e.preventDefault();form.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+      });
+    }
+    mark(el,cls){if(!el.classList.contains(cls)){if(!this.marked.has(el))this.marked.set(el,[]);this.marked.get(el).push(cls);el.classList.add(cls);}}
+    normalize(){
+      const slot=this.nativeSlot;if(!slot)return;
+      const mode=this.dataset.mode;
+      const targets=mode==='contact'?[...slot.querySelectorAll('form[action*="/contact"],form[id*="ContactForm"],form[id*="contact_form"],h1,h2,details')]:[...slot.querySelectorAll('.rte,.shopify-policy__container,.shopify-policy__body,h1')];
+      targets.forEach(t=>{
+        for(let el=t.parentElement;el&&el!==slot;el=el.parentElement){
+          if(el.matches('form,details,summary,ul,ol,table,fieldset'))break;
+          this.mark(el,'kwp-flow');
+          const cs=getComputedStyle(el);
+          if(cs.display.includes('grid')||(cs.display.includes('flex')&&cs.flexDirection==='row'&&el.children.length>1))this.mark(el,'kwp-flow-grid');
+        }
+      });
+      const toc=this.shell.querySelector('[data-kwp-toc]');
+      if(toc){toc.replaceChildren();const headings=slot.querySelectorAll('.shopify-policy__body h2,.shopify-policy__body h3,.shopify-policy__body h4,.rte h2,.rte h3');
+        [...new Set(headings)].forEach((h,i)=>{const title=h.textContent.trim();if(!title)return;if(!h.id){h.id='kwp-policy-'+this.dataset.owner+'-'+i;this.addedIds.push(h);}const a=document.createElement('a');a.href='#'+h.id;a.textContent=title;toc.appendChild(a);});toc.closest('.kwp-toc').hidden=!toc.children.length;
+      }
+    }
+    disconnectedCallback(){
+      document.removeEventListener('DOMContentLoaded',this.start);if(this.onSection)document.removeEventListener('shopify:section:load',this.onSection);
+      if(!this.shell||!this.main)return;
+      this.marked?.forEach((classes,el)=>classes.forEach(c=>el.classList.remove(c)));
+      this.addedIds?.forEach(el=>{if(el.id.startsWith('kwp-policy-'+this.dataset.owner+'-'))el.removeAttribute('id');});
+      if(this.shell.parentNode===this.main){Array.from(this.nativeSlot.children).forEach(n=>this.main.insertBefore(n,this.shell));this.shell.remove();}
+      this.main.classList.remove('kwp-enhanced');if(this.previousBg)this.main.style.setProperty('--kwp-page-bg',this.previousBg,this.previousBgPriority);else this.main.style.removeProperty('--kwp-page-bg');this.shell=null;
+    }
+  });
+}
+</script>
+
+{% schema %}
+{
+  "name": "Royal Pages Studio",
+  "limit": 1,
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Global design controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable Royal Pages Studio",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "about_enabled",
+      "label": "Upgrade About Us",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "contact_enabled",
+      "label": "Upgrade Contact Us",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "refund_enabled",
+      "label": "Upgrade Refund Policy",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "motion",
+      "label": "Enable subtle animation",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "brand",
+      "label": "Royal teal",
+      "default": "#002E35"
+    },
+    {
+      "type": "color",
+      "id": "gold",
+      "label": "Royal gold",
+      "default": "#FFD126"
+    },
+    {
+      "type": "color",
+      "id": "surface",
+      "label": "Page background",
+      "default": "#F5F8F6"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Body text",
+      "default": "#233D40"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Card corner radius",
+      "min": 8,
+      "max": 28,
+      "step": 2,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Maximum page width",
+      "min": 960,
+      "max": 1520,
+      "step": 40,
+      "default": 1320,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text size",
+      "min": 14,
+      "max": 18,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "About page hero"
+    },
+    {
+      "type": "text",
+      "id": "about_label",
+      "label": "Small hero label",
+      "default": "THE QUWAYT STORY"
+    },
+    {
+      "type": "text",
+      "id": "about_title",
+      "label": "Hero headline",
+      "default": "One Stop for All."
+    },
+    {
+      "type": "textarea",
+      "id": "about_sub",
+      "label": "Hero description",
+      "default": "Discover more, shop smarter and explore everyday essentials in one place."
+    },
+    {
+      "type": "image_picker",
+      "id": "about_image",
+      "label": "Optional hero image"
+    },
+    {
+      "type": "header",
+      "content": "Contact page hero"
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "Small hero label",
+      "default": "QUWAYT CUSTOMER CARE"
+    },
+    {
+      "type": "text",
+      "id": "contact_title",
+      "label": "Hero headline",
+      "default": "We’re here to help."
+    },
+    {
+      "type": "textarea",
+      "id": "contact_sub",
+      "label": "Hero description",
+      "default": "Questions about your order or shopping experience? Get in touch with our team."
+    },
+    {
+      "type": "image_picker",
+      "id": "contact_image",
+      "label": "Optional hero image"
+    },
+    {
+      "type": "header",
+      "content": "Refund page hero"
+    },
+    {
+      "type": "text",
+      "id": "refund_label",
+      "label": "Small hero label",
+      "default": "QUWAYT SHOPPING GUIDE"
+    },
+    {
+      "type": "text",
+      "id": "refund_title",
+      "label": "Hero headline",
+      "default": "Returns & refunds."
+    },
+    {
+      "type": "textarea",
+      "id": "refund_sub",
+      "label": "Hero description",
+      "default": "Read our current return and refund policy before requesting a return."
+    },
+    {
+      "type": "image_picker",
+      "id": "refund_image",
+      "label": "Optional hero image"
+    },
+    {
+      "type": "header",
+      "content": "About page values"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_values",
+      "label": "Show value cards",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Shop button label",
+      "default": "Explore collections"
+    },
+    {
+      "type": "header",
+      "content": "Contact and support"
+    },
+    {
+      "type": "text",
+      "id": "contact_card_title",
+      "label": "Support card heading",
+      "default": "How can we help?"
+    },
+    {
+      "type": "textarea",
+      "id": "contact_card_text",
+      "label": "Support card description",
+      "default": "Choose the contact option that works for you."
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Public phone number",
+      "default": "+92-309-2838539"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp",
+      "label": "WhatsApp number including country code"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Public support email"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Support opening hours (optional)"
+    },
+    {
+      "type": "text",
+      "id": "message_label",
+      "label": "Message button label",
+      "default": "Send a message"
+    },
+    {
+      "type": "text",
+      "id": "help_label",
+      "label": "Support button label",
+      "default": "Contact customer care"
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Contact page link"
+    },
+    {
+      "type": "url",
+      "id": "refund_link",
+      "label": "Refund policy link"
+    },
+    {
+      "type": "url",
+      "id": "track_link",
+      "label": "Order tracker link"
+    },
+    {
+      "type": "header",
+      "content": "Policy and closing section"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contents",
+      "label": "Show refund policy contents",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bottom",
+      "label": "Show bottom call-to-action",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bottom_title",
+      "label": "Bottom heading",
+      "default": "Here to support your shopping journey."
+    },
+    {
+      "type": "textarea",
+      "id": "bottom_text",
+      "label": "Bottom description",
+      "default": "Explore QUWAYT or get in touch if you need help."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "About value card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Discover more"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Explore a variety of everyday essentials."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Royal Pages Studio",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "title": "Discover more",
+            "text": "Explore different product categories in one place."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Shop smarter",
+            "text": "Browse products and find options that suit your budget."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Customer care",
+            "text": "Get in touch when you need help with your order."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
