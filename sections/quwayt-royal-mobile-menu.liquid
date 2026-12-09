@@ -203,12 +203,41 @@ if (!customElements.get('kw-royal-mobile')) {
         if(e.target.closest('[data-rm-budget]')){this.stack=[];this.show('categories');this.dialog.querySelector('.kwrm-budgets')?.scrollIntoView({block:'start'});return;}
         if(e.target===this.dialog){const r=this.dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)this.dialog.close();}
       },opts);
-      this.dialog.addEventListener('keydown',e=>{const tab=e.target.closest?.('[data-rm-tab]');if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?'categories':e.key==='End'?'menu':tab.dataset.rmTab==='categories'?'menu':'categories';this.stack=[];this.show(next);this.dialog.querySelector('[data-rm-tab="'+next+'"]')?.focus();},opts);
+      this.dialog.addEventListener('keydown',e=>{if (this.dialog.dataset.rmMode === 'categories-only') return;const tab=e.target.closest?.('[data-rm-tab]');if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?'categories':e.key==='End'?'menu':tab.dataset.rmTab==='categories'?'menu':'categories';this.stack=[];this.show(next);this.dialog.querySelector('[data-rm-tab="'+next+'"]')?.focus();},opts);
       this.dialog.addEventListener('close',()=>{const opener=this.opener;this.opener=null;if(opener?.isConnected&&opener.getClientRects().length)opener.focus({preventScroll:true});},opts);
       requestAnimationFrame(()=>{if(this.isConnected)this.update();});
     }
     show(name,y=0){const panels=[...this.dialog.querySelectorAll('[data-rm-panel]')];if(!panels.some(p=>p.dataset.rmPanel===name))return;this.panel=name;panels.forEach(p=>p.hidden=p.dataset.rmPanel!==name);this.dialog.querySelectorAll('[data-rm-tab]').forEach(t=>{const active=t.dataset.rmTab===(name==='menu'?'menu':'categories');t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});this.scroll.scrollTop=y;}
-    open(trigger){if(!this.mobile.matches)return false;if(this.dialog.open)return true;this.opener=trigger;this.stack=[];this.show('categories');try{this.dialog.showModal();}catch(e){this.opener=null;return false;}this.dialog.querySelector('[data-rm-close]')?.focus({preventScroll:true});return true;}
+
+open(trigger) {
+  if (!this.mobile.matches) return false;
+  if (this.dialog.open) return true;
+
+  this.opener = trigger;
+  this.stack = [];
+
+  const categoriesOnly = trigger?.matches(
+    this.bottomSelector
+  );
+
+  this.dialog.dataset.rmMode = categoriesOnly
+    ? 'categories-only'
+    : 'full';
+
+  this.show('categories');
+
+  try {
+    this.dialog.showModal();
+  } catch (e) {
+    this.opener = null;
+    return false;
+  }
+
+  this.dialog.querySelector('[data-rm-close]')
+    ?.focus({preventScroll:true});
+
+  return true;
+}
     disconnectedCallback(){if(this.dialog?.open)this.dialog.close();this.abort?.abort();this.abort=null;this.dataset.ready='false';}
   });
 }
