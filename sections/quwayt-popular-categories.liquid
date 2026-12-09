@@ -1,0 +1,386 @@
+{% comment %} QUWAYT Popular Categories Elite — balanced signature edition {% endcomment %}
+{% assign s = section.settings %}
+{% if s.enabled %}
+<section id="kwpc-{{ section.id }}" class="kwpc-elite{% if s.motion %} kwpc-motion{% endif %}" aria-labelledby="kwpc-heading-{{ section.id }}" style="--pc-bg:{{ s.background }};--pc-card:{{ s.card_color }};--pc-gold:{{ s.gold }};--pc-text:{{ s.text_color }};--pc-width:{{ s.max_width }}px;--pc-gap:{{ s.gap }}px;--pc-radius:{{ s.radius }}px;--pc-pad:{{ s.padding }}px;--pc-cols:{{ s.columns }};--pc-mobile:{{ s.mobile_columns }};--pc-ratio:{{ s.image_ratio }};--pc-heading:{{ s.heading_size }}px;--pc-font:{{ s.card_font }}px;--pc-height:{{ s.card_height | default: 220 }}px;--pc-mobile-height:{{ s.mobile_height | default: 160 }}px;--pc-speed:{{ s.shine_speed | default: 8 }}s;">
+  <div class="kwpc-inner">
+    <header class="kwpc-head">
+      {% if s.eyebrow != blank %}<p class="kwpc-kicker"><span aria-hidden="true">✦</span> {{ s.eyebrow | escape }} <span aria-hidden="true">✦</span></p>{% endif %}
+      <h2 id="kwpc-heading-{{ section.id }}">{{ s.heading | escape }}</h2>
+      <div class="kwpc-rule" aria-hidden="true"><span></span><i></i><span></span></div>
+      {% if s.description != blank %}<p class="kwpc-description">{{ s.description | escape }}</p>{% endif %}
+    </header>
+    <div class="kwpc-grid">
+      {% for block in section.blocks %}
+        {% liquid
+          assign b = block.settings
+          assign coll = b.collection
+          assign title = b.title | default: coll.title | default: 'Choose a collection'
+          assign photo = b.image | default: coll.image | default: coll.products.first.featured_image
+          assign target = b.link | default: coll.url
+          assign alt = photo.alt | default: title
+        %}
+        {% if target != blank or request.design_mode %}
+          <div class="kwpc-item" {{ block.shopify_attributes }}>
+            {% if target != blank %}<a class="kwpc-card" href="{{ target | escape }}" aria-label="{{ title | escape }}">{% else %}<div class="kwpc-card">{% endif %}
+              <div class="kwpc-media">
+                {% if photo != blank %}
+                  {{ photo | image_url: width: 900 | image_tag: widths: '180,240,360,480,600,750,900', sizes: '(max-width: 749px) 50vw, 25vw', loading: 'lazy', alt: alt, class: 'kwpc-image' }}
+                {% else %}
+                  {{ 'collection-1' | placeholder_svg_tag: 'kwpc-placeholder' }}
+                {% endif %}
+                {% if b.badge != blank %}<span class="kwpc-badge">{{ b.badge | escape }}</span>{% endif %}
+                <div class="kwpc-overlay"></div>
+              </div>
+              <div class="kwpc-copy">
+                <div class="kwpc-label">
+                  <h3>{{ title | escape }}</h3>
+                  {% if b.subtitle != blank %}<p>{{ b.subtitle | escape }}</p>{% endif %}
+                  </div>
+                  {% if s.show_cta %}<span class="kwpc-cta">{{ s.cta | escape }} <span class="kwpc-arrow" aria-hidden="true">→</span></span>{% endif %}
+              </div>
+            {% if target != blank %}</a>{% else %}</div>{% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<style>
+#kwpc-{{ section.id }}{position:relative;isolation:isolate;box-sizing:border-box;padding:var(--pc-pad) clamp(12px,2vw,28px);color:var(--pc-text);background:radial-gradient(ellipse at 50% 0,#ffffff0e,transparent 65%),var(--pc-bg);overflow:hidden;}
+#kwpc-{{ section.id }} *,#kwpc-{{ section.id }} *::before,#kwpc-{{ section.id }} *::after{box-sizing:border-box;}
+#kwpc-{{ section.id }} .kwpc-inner{max-width:var(--pc-width);margin:0 auto;}
+#kwpc-{{ section.id }} .kwpc-head{text-align:center;margin:0 auto 22px;max-width:720px;}
+#kwpc-{{ section.id }} .kwpc-kicker{margin:0 0 6px;color:var(--pc-gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;line-height:1.5;}
+#kwpc-{{ section.id }} .kwpc-head h2{margin:0;color:var(--pc-gold);font-size:clamp(23px,4vw,var(--pc-heading));font-weight:750;line-height:1.2;letter-spacing:-.5px;}
+#kwpc-{{ section.id }} .kwpc-description{margin:8px 0 0;color:var(--pc-text);font-size:13px;line-height:1.5;opacity:.88;}
+#kwpc-{{ section.id }} .kwpc-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;}
+#kwpc-{{ section.id }} .kwpc-rule span{width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--pc-gold));}
+#kwpc-{{ section.id }} .kwpc-rule span:last-child{transform:rotate(180deg);}
+#kwpc-{{ section.id }} .kwpc-rule i{width:6px;height:6px;background:var(--pc-gold);transform:rotate(45deg);}
+#kwpc-{{ section.id }} .kwpc-grid{display:grid;grid-template-columns:repeat(var(--pc-cols),minmax(0,1fr));gap:var(--pc-gap);align-items:stretch;}
+#kwpc-{{ section.id }} .kwpc-item{min-width:0;display:flex;}
+#kwpc-{{ section.id }} .kwpc-card{width:100%;display:flex;flex-direction:column;position:relative;text-decoration:none!important;color:var(--pc-text)!important;padding:2px;border:1px solid var(--pc-gold);border-radius:var(--pc-radius);background:linear-gradient(145deg,#ffffff12,transparent 45%),var(--pc-card);box-shadow:0 6px 18px #0003,inset 0 1px 0 #ffffff22;overflow:hidden;}
+#kwpc-{{ section.id }} .kwpc-media{position:relative;isolation:isolate;aspect-ratio:var(--pc-ratio);max-height:var(--pc-height);min-width:0;width:100%;flex:none;border-radius:calc(var(--pc-radius) - 3px) calc(var(--pc-radius) - 3px) 6px 6px;overflow:hidden;background:var(--pc-card);}
+#kwpc-{{ section.id }} .kwpc-image,#kwpc-{{ section.id }} .kwpc-placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:-2;}
+#kwpc-{{ section.id }} .kwpc-placeholder{fill:#b5c7c4;background:var(--pc-card);}
+#kwpc-{{ section.id }} .kwpc-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#001c2233 100%);z-index:-1;pointer-events:none;}
+#kwpc-{{ section.id }} .kwpc-copy{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 12px;min-height:65px;border-top:1px solid color-mix(in srgb,var(--pc-gold) 30%,transparent);}
+#kwpc-{{ section.id }} .kwpc-label{min-width:0;flex:1;}
+#kwpc-{{ section.id }} .kwpc-copy h3{color:var(--pc-text);font-size:var(--pc-font);font-weight:750;margin:0;line-height:1.3;overflow-wrap:anywhere;}
+#kwpc-{{ section.id }} .kwpc-copy p{margin:4px 0 0;color:var(--pc-text);opacity:.85;font-size:11px;line-height:1.45;overflow-wrap:anywhere;}
+#kwpc-{{ section.id }} .kwpc-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;background:linear-gradient(125deg,#fff0b0,var(--pc-gold));color:#002E35;border-radius:999px;padding:8px 11px;font-weight:750;font-size:11px;line-height:1.3;max-width:45%;overflow-wrap:anywhere;}
+#kwpc-{{ section.id }} .kwpc-arrow{display:inline-block;flex:none;}
+#kwpc-{{ section.id }} .kwpc-badge{position:absolute;top:9px;left:9px;max-width:calc(100% - 18px);border-radius:999px;padding:5px 9px;color:#002E35;background:var(--pc-gold);font-weight:750;font-size:10px;line-height:1.3;overflow-wrap:anywhere;}
+#kwpc-{{ section.id }} a:focus-visible{outline:3px solid var(--pc-text);outline-offset:3px;}
+@media(max-width:749px){
+ #kwpc-{{ section.id }}{padding:calc(var(--pc-pad) * .8) 12px;}
+ #kwpc-{{ section.id }} .kwpc-grid{grid-template-columns:repeat(var(--pc-mobile),minmax(0,1fr));gap:min(var(--pc-gap),14px);}
+ #kwpc-{{ section.id }} .kwpc-head{margin-bottom:17px;}
+ #kwpc-{{ section.id }} .kwpc-media{max-height:var(--pc-mobile-height);}
+ #kwpc-{{ section.id }} .kwpc-copy{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:10px;gap:7px;min-height:76px;}
+ #kwpc-{{ section.id }} .kwpc-copy h3{font-size:clamp(13px,3.7vw,16px);}
+ #kwpc-{{ section.id }} .kwpc-copy p{font-size:10px;}
+ #kwpc-{{ section.id }} .kwpc-cta{font-size:10px;padding:5px 9px;max-width:100%;}
+ #kwpc-{{ section.id }} .kwpc-badge{top:6px;left:6px;font-size:9px;padding:3px 6px;}
+ #kwpc-{{ section.id }} .kwpc-kicker{font-size:9px;letter-spacing:1px;}
+}
+@media(prefers-reduced-motion:no-preference){
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-card{transition:transform .3s ease,box-shadow .3s ease;}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-image{transition:transform .65s cubic-bezier(.2,.75,.2,1);}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-arrow{transition:transform .25s ease;}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-media::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(115deg,transparent 35%,#fff2c22e 47%,#fff9d959 50%,transparent 64%);transform:translateX(-120%);animation:kwpcSignatureSweep var(--pc-speed) ease-in-out infinite;}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-item:nth-child(4n+2) .kwpc-media::after{animation-delay:1s;}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-item:nth-child(4n+3) .kwpc-media::after{animation-delay:2s;}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-item:nth-child(4n+4) .kwpc-media::after{animation-delay:3s;}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-card:active{transform:scale(.985);}
+ @keyframes kwpcSignatureSweep{0%,65%{transform:translateX(-120%);opacity:0;}69%{opacity:1;}87%{transform:translateX(120%);opacity:1;}90%,100%{transform:translateX(120%);opacity:0;}}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px #0005,0 0 18px color-mix(in srgb,var(--pc-gold) 30%,transparent);}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-card:hover .kwpc-image{transform:scale(1.07);}
+ #kwpc-{{ section.id }}.kwpc-motion .kwpc-card:hover .kwpc-arrow{transform:translateX(3px);}
+}
+</style>
+{% endif %}
+{% schema %}
+{
+  "name": "Popular Categories Elite",
+  "max_blocks": 24,
+  "enabled_on": {
+    "templates": [
+      "index",
+      "collection",
+      "search",
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "THE QUWAYT EDIT"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Popular Categories"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover your next favorite collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show Explore button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button text",
+      "default": "Explore"
+    },
+    {
+      "type": "header",
+      "content": "Royal design"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background",
+      "default": "#002E35"
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "Card background",
+      "default": "#10454B"
+    },
+    {
+      "type": "color",
+      "id": "gold",
+      "label": "Royal gold",
+      "default": "#FFD126"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum width",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "One"
+        },
+        {
+          "value": "2",
+          "label": "Two"
+        },
+        {
+          "value": "3",
+          "label": "Three"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Card image shape",
+      "options": [
+        {
+          "value": "4 / 3",
+          "label": "Landscape"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Square"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait"
+        }
+      ],
+      "default": "4 / 3"
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "Desktop maximum card image height",
+      "min": 130,
+      "max": 280,
+      "step": 10,
+      "unit": "px",
+      "default": 220
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile maximum card image height",
+      "min": 110,
+      "max": 220,
+      "step": 5,
+      "unit": "px",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Card spacing",
+      "min": 6,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 8,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Section padding",
+      "min": 12,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 24,
+      "max": 44,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "card_font",
+      "label": "Card title size",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "unit": "px",
+      "default": 17
+    },
+    {
+      "type": "checkbox",
+      "id": "motion",
+      "label": "Luxury shine and hover animation",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "shine_speed",
+      "label": "Golden shine cycle",
+      "min": 5,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom title (optional)"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle (optional)"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Small badge (optional)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom destination (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Popular Categories Elite",
+      "blocks": [
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
